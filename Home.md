@@ -109,11 +109,13 @@ References
 ----------
 
 Articles:
-* The seed article from Bryan Ford: http://bford.info/pub/lang/peg
-* Packrat parsing: http://pdos.csail.mit.edu/~baford/packrat/icfp02/
-* OMeta: www.vpri.org/pdf/tr2007003_ometa.pdf
+
+* [The base PEG article from Bryan Ford](http://bford.info/pub/lang/peg).
+* [Packrat parsing](http://pdos.csail.mit.edu/~baford/packrat/icfp02/).
+* [OMeta](www.vpri.org/pdf/tr2007003_ometa.pdf).
 
 D Code:
+
 * Hisayuki Mima's [CTPG](https://github.com/youkei/ctpg), very similar, also done in D. Have a look!
 * Nick Sabalausky's [Goldie](http://www.dsource.org/projects/goldie).
 * Benjamin Shropshire's [dparser](http://dsource.org/projects/scrapple/browser/trunk/dparser).
@@ -122,6 +124,7 @@ D Code:
     https://gist.github.com/1262321 - complete and fast D lexer
 
 Other languages:
+
 * [pegtl](http://code.google.com/p/pegtl/), the PEG Template Library, in C++.
 * [chilon::parser](http://chilon.net/library.html) in C++ also.
 * [Parslet](http://kschiess.github.com/parslet/) in Ruby and [Treetop](http://treetop.rubyforge.org/), in Ruby also.
