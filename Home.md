@@ -56,7 +56,7 @@ Features
 * Some useful additional operators are there too: a way to discard matches (thus dumping them from the parse tree), to push captures on a stack, to accept matches that are equal to another match: see [PEG Additions](https://github.com/PhilippeSigaud/Pegged/wiki/Peg-Additions).
 * Adding new parsers is easy. See [User-Defined Parsers](https://github.com/PhilippeSigaud/Pegged/wiki/User-Defined-Parsers) to see how to do that.
 * Grammars are composable: you can put different `mixin(grammar(rules));` in a module and then grammars and rules can refer to one another. That way, you can have utility grammars providing their functionalities to other grammars. [Grammar Composition](https://github.com/PhilippeSigaud/Pegged/wiki/Grammar-Composition)
-* That's why Pegged comes with some pre-defined grammars (JSON, etc). See [Grammar Examples](https://github.com/PhilippeSigaud/Pegged/wiki/Grammar-Examples).
+* That's why **Pegged** comes with some pre-defined grammars (JSON, etc). See [Grammar Examples](https://github.com/PhilippeSigaud/Pegged/wiki/Grammar-Examples).
 
 More advanced features, outside the standard PEG perimeter are there to bring more power in the mix:
 
@@ -68,7 +68,7 @@ More advanced features, outside the standard PEG perimeter are there to bring mo
 Limitations
 -----------
 
-* No effort was done to accelerate the parsing or reduce the memory consumption. The main goal was to 1) use the PEG syntax 2) parse at compile-time. Packrat parsing could be done, maybe. Pegged does some basic optimization, though: one-element sequences and choices are replaced by their only element and sequences of sequences are flattened, the same for ordered choices.
+* No effort was done to accelerate the parsing or reduce the memory consumption. The main goal was to 1) use the PEG syntax 2) parse at compile-time. Packrat parsing could be done, maybe. **Pegged** does some basic optimization, though: one-element sequences and choices are replaced by their only element and sequences of sequences are flattened, the same for ordered choices.
 * No left-factorization for now. That's on my todo list, though. But you can do recursive grammars, of course.
 * Only works on strings (no wstrings, dstrings or ranges). That's also on my todo list. I'm not sure ranges will work OK at compile-time and I think I'll need forward ranges at a minimum (or else store the produced elements anyway).
 * Error reporting is the same as for any in-my-own-free-time / just-one-guy parsing project (read: awful). You'll know when it crashes. I ave plans to put an error stack in the mix, to unwind when a grammar cannot parse the provided input.
@@ -128,6 +128,6 @@ Other languages:
 Licence
 -------
 
-Pegged is herein released with the Boost licence (like most D projects). See [here](http://www.boost.org/LICENSE_1_0.txt) for more details.
+**Pegged** is herein released with the Boost licence (like most D projects). See [here](http://www.boost.org/LICENSE_1_0.txt) for more details.
 
 Author: Philippe Sigaud.
