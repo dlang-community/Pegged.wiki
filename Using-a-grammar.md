@@ -19,4 +19,6 @@ void main()
 }
 ```
 
-`line` is the name of the master parser. 
+`line` is the name of the master parser, the one used to call all other rules in the grammar.
+
+To Be Continued...
