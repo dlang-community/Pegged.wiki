@@ -3,7 +3,7 @@ Defining a Grammar
 
 Defining a grammar is quite easy in **Pegged**: just write it in a string:
 
-```
+```d
 "Expr    <- Factor AddExpr*
 AddExpr  <- ('+'/'-') Factor
 Factor   <- Primary MulExpr*
