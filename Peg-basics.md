@@ -29,7 +29,9 @@ Given `a`, `b`, `c`, ... as parsing expressions, you can combine them using oper
 
 - Of course, sequences can have as many elements as you wish: `a b c b a a` is a perfectly valid sequence.
 
-- `a / b` is the 'ordered choice' expression: it tries to match `a`. If `a` matches, it succeeds and consumes the elements needed by `a`. If `a` fails, it tries `b`. In any case (success or failure), it returns `b`'s parsing result. It's 'ordered' in that it always tests sub-expressions in the order they were given. So `a / b / c` will _always_ test first for `a`, then `b` and lastly `c`. That also means that in `a / b / a`, the second `a` is useless: it will be tested with exactly the same input than the first and will fail as well. This ordering make PEG non-ambiguous. A PEG _never_ gives rise to an ambiguous grammar, as can be the case with other formalisms.
+- `a / b` is the 'ordered choice' expression: it tries to match `a`. If `a` matches, it succeeds and consumes the elements needed by `a`. If `a` fails, it tries `b`. In any case (success or failure), it returns `b`'s parsing result. It's 'ordered' in that it always tests sub-expressions in the order they were given. So `a / b / c` will _always_ test first for `a`, then `b` and lastly `c`. That also means that in `a / b / a`, the second `a` is useless: it will be tested with exactly the same input than the first and will fail as well. This ordering make PEG non-ambiguous. A PEG _never_ gives rise to an ambiguous grammar, as can be the case with other formalisms. That's why the '/' character was chosen to denote choice, instead of the more usual '|' (pipe) char, that's not used by PEG. 
+
+- That means that `'<' / '<='` will never match the second choice: if the input does not begin with '<', the choice will fail. And if it begins with '<', the second, longer, member will not be tested. This means in PEG, choices should be ordered from the longer-ones to the shorter ones if you want them to all have a chance to match: `"<<<=" / "<<<" / "<<" / ">>" / "<=" / ">=" / "<" / ">" / "="`, for example.
 
 - Choice has a lower priority than sequence, so `a b / c` is `(a b) / c`. As is commonly the case, parenthesis (`( )`) can be used to group expressions together. So If you meant '`a` and then `b` or `c`', use `a (b / c)`.
 
@@ -46,18 +48,32 @@ Rules are named parsing expressions, that can be used in other parsing expressio
 So: `as <- 'a'*` is a rule name `as` that matches zero or more 'a' chars. `abSequence <- ('a' / 'b')*` is a rule matching any sequence of zero or more char, with 'a' or 'b' as elements. It will parse 'aaaa', but also 'ababbaab' and so on.
 
 Here is a rule matching C-like identifiers: `Identifier <- [a-zA-Z_] [a-zA_Z0-9_]*`
+Another one matching 
+And here is a rule matching end-of-input: `EOI <- !.` (fails if there is any char, succeeds otherwise).
 
 Rules can refer to another rule:
 
-`lowerCase  <- [a-z]
- upperCase  <- [A-Z]
- digit      <- [0-9]
- underscore <- '_'
- Identifier <- (lowerCase / upperCase / underscore) (lowerCase / upperCase / underscore / digit)*`
+`lowerCase  <- [a-z]`
+`upperCase  <- [A-Z]`
+`digit      <- [0-9]`
+`underscore <- '_'`
+`Identifier <- (lowerCase / upperCase / underscore) (lowerCase / upperCase / underscore / digit)*`
 
 This defines five rules, the last one using the four first rules in its definition.
 
-Rule can call themselves, recursively:
+Rule can call themselves, recursively: `Parens <- '(' Parens ')' / Identifier` is a rule matching any identifier, optionally enclosed inside matching parenthesis. It will match "abc", but also "(abc)", "((abc))"", but not "((abc)". Given "(abc))" it matches "(abc)", letting ")" unconsumed in the input. This is one place where PEG shines compared to regexen which cannot parse recursive input like this.
 
-`Parens <- '(' Parens ')' / Identifier
+By the way, if you need a parsing expression that matches the entire input, just put the previously seen `EOI` at the end of its definition. `Parens <- ('(' Parens ')' / Identifier) EOI' will fail on "(abc))".
+
+And yes, for those of you knowing grammar formalism, that means PEG are prey to infinite recursion for left-recursive rules: `A <- A 'a'` really means 'to parse an A, first parse an A, and then...', which is nonsensical as far as PEG are concerned. They are way to refactor a grammar to avoid left recursion, but I won't present them there.
+
+An Example Grammar
+------------------
+
+Here is a grammar 
+
+Next
+----
+
+OK, that's all for PEG themselves for PEG proper. Let's enter **Pegged** now. Go to [[]] for the next lesson.
 
