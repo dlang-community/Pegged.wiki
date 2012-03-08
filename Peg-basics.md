@@ -81,7 +81,7 @@ Factor   <- Primary MulExpr*
 MulExpr  <- ('*'/'/') Primary
 Primary  <- '(' Expr ')' / Number / Variable / '-' Primary
 
-Number   <~ [0-9]+
+Number   <- [0-9]+
 Variable <- Identifier
 ```
 
