@@ -2,7 +2,9 @@ PEG Tutorial
 ============
 
 1) [[PEG Basics]]
+
 2) [[Declaring a Grammar]]
+
 Part 3 : [Using a Grammar] (parsing at CT, parsing at RT, getting captures) 
 Part 4 : [Grammar as a D Module] 
 Part 5 : [Using the Parse Tree] (Input, Output, switching on rule names) 
