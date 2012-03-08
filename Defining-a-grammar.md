@@ -14,7 +14,7 @@ Number   <- [0-9]+
 Variable <- Identifier"
 ```
 
-This is the same grammar than seen in the previous lesson. To generate the **Pegged** mutually recursive parsers, call the `grammar()` method on the string and mix it in your code:
+This is the same grammar than seen in the previous lesson. To generate the **Pegged** mutually recursive parsers, call the `grammar()` method on the string and mix it in your code. By the way, multi-lines rules are OK:
 
 ```d
 mixin(grammar("
@@ -22,7 +22,10 @@ Expr     <- Factor AddExpr*
 AddExpr  <- ('+'/'-') Factor
 Factor   <- Primary MulExpr*
 MulExpr  <- ('*'/'/') Primary
-Primary  <- '(' Expr ')' / Number / Variable / '-' Primary
+Primary  <- '(' Expr ')' 
+          / Number 
+          / Variable 
+          / '-' Primary
 
 Number   <- [0-9]+
 Variable <- Identifier
