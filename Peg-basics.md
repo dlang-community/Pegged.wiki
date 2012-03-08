@@ -53,27 +53,45 @@ And here is a rule matching end-of-input: `EOI <- !.` (fails if there is any cha
 
 Rules can refer to another rule:
 
-`lowerCase  <- [a-z]`
-`upperCase  <- [A-Z]`
-`digit      <- [0-9]`
-`underscore <- '_'`
-`Identifier <- (lowerCase / upperCase / underscore) (lowerCase / upperCase / underscore / digit)*`
+```
+lowerCase  <- [a-z]
+upperCase  <- [A-Z]
+digit      <- [0-9]
+underscore <- '_'
+Identifier <- (lowerCase / upperCase / underscore) (lowerCase / upperCase / underscore / digit)*
+```
 
-This defines five rules, the last one using the four first rules in its definition.
+This defines five rules, the last one using the first four rules in its definition.
 
-Rule can call themselves, recursively: `Parens <- '(' Parens ')' / Identifier` is a rule matching any identifier, optionally enclosed inside matching parenthesis. It will match "abc", but also "(abc)", "((abc))"", but not "((abc)". Given "(abc))" it matches "(abc)", letting ")" unconsumed in the input. This is one place where PEG shines compared to regexen which cannot parse recursive input like this.
+Rule can call themselves, recursively: `Parens <- '(' Parens ')' / Identifier` is a rule matching any identifier, optionally enclosed inside matching parenthesis. It will match "abc", but also "(abc)", "((abc))", but not "((abc)". Given "(abc))" it matches "(abc)", letting ')' unconsumed in the input. This is one place where PEG shine compared to regexen which cannot parse recursive inputs like this.
 
-By the way, if you need a parsing expression that matches the entire input, just put the previously seen `EOI` at the end of its definition. `Parens <- ('(' Parens ')' / Identifier) EOI' will fail on "(abc))".
+By the way, if you need a parsing expression that matches the entire input, just put the previously seen `EOI` at the end of its definition. `Parens <- ('(' Parens ')' / Identifier) EOI` will fail on "(abc))".
 
 And yes, for those of you knowing grammar formalism, that means PEG are prey to infinite recursion for left-recursive rules: `A <- A 'a'` really means 'to parse an A, first parse an A, and then...', which is nonsensical as far as PEG are concerned. They are way to refactor a grammar to avoid left recursion, but I won't present them there.
 
 An Example Grammar
 ------------------
 
-Here is a grammar 
+Here is a grammar for standard arithmetic expressions:
+
+```
+Expr     <- Factor AddExpr*
+AddExpr  <- ('+'/'-') Factor
+Factor   <- Primary MulExpr*
+MulExpr  <- ('*'/'/') Primary
+Primary  <- '(' Expr ')' / Number / Variable / '-' Primary
+
+Number   <~ [0-9]+
+Variable <- Identifier
+```
+
+This is the most complicated grammar we've seen so far: the first five rules are mutually recursive non-terminals: they call one another, as deeply as necessary to parse the input. `Number` and `Variable` are the only terminals in this grammar, representing ... numbers or variables.
+
+Operator precedence is there by the fact that an expression is seen as constituted by '+' or '-' separated factors, themselves containing '*' or '/'. This way, "2 * 3 + 1" is correctly parsed as "(2 * 3)" (a factor) and "1" (another factor, somewhat extreme), separated by a '+'.
+
+OK, I should add a page on [[Parse Trees]].
 
 Next
 ----
 
-OK, that's all for PEG themselves for PEG proper. Let's enter **Pegged** now. Go to [[]] for the next lesson.
-
+OK, that's all for PEG themselves for PEG proper. Let's enter **Pegged** now. Go to [[Defining a Grammar]] for the next lesson.
