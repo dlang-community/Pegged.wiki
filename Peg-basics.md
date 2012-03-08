@@ -14,6 +14,10 @@ Using the PEG formalism, the terminals (parsing expressions that do not depend o
 
 - . (dot) is an expression matching any character. It does _not_ match the empty string.
 
+- As a notation shortcut, regex-like char ranges are there : `[abc]` will match 'a' or 'b' or 'c'. If offered "abc" as input, it will match the first 'a' and then stop. `[a-z]` is a range of chars and will match any char in 'a', 'b', 'c', ..., 'z'. [0-9] will match any decimal digit. You can combine ranges in one expression, like this: [a-zA_Z0-9_]: any lowercase or uppoercase English letter, any digit or an underscore.
+
+Note that parsing expressions begin their parsing at the first character in the input. They do not 'skip' chars to find a match, as regexen do.
+
 Non Terminals:
 --------------
 
@@ -33,4 +37,27 @@ Given `a`, `b`, `c`, ... as parsing expressions, you can combine them using oper
 
 - PEG uses predicates, expressions that succeed or fail but do not consume any input. `&` is the positive lookahead predicate: `&a` succeeds if `a` succeeds and fails if `a` fails. `!a` is the negative lookahead predicate: it succeeds when `a` fails and inversely, never consuming any input. So `!'_' .` is a parsing expression that matches any char but the underscore ('_'). Let's explain this: if the first char is an underscore, `!'_'` fails and the entire `!'_' .` sequence fails, not consuming any input. If the first char is not an underscore, `!'_'` succeeds and the sequence tests its second member, namely `.` that matches any char, thus succeeding globally.
 
-- 
+
+Defining Rules
+--------------
+
+Rules are named parsing expressions, that can be used in other parsing expression, thereby allowing direct or indirect recursion. Rules are defined by a name (any C-like identifier will do), a left-arrow, written like this: `<-` and a parsing expression grammar.
+
+So: `as <- 'a'*` is a rule name `as` that matches zero or more 'a' chars. `abSequence <- ('a' / 'b')*` is a rule matching any sequence of zero or more char, with 'a' or 'b' as elements. It will parse 'aaaa', but also 'ababbaab' and so on.
+
+Here is a rule matching C-like identifiers: `Identifier <- [a-zA-Z_] [a-zA_Z0-9_]*`
+
+Rules can refer to another rule:
+
+`lowerCase  <- [a-z]
+ upperCase  <- [A-Z]
+ digit      <- [0-9]
+ underscore <- '_'
+ Identifier <- (lowerCase / upperCase / underscore) (lowerCase / upperCase / underscore / digit)*`
+
+This defines five rules, the last one using the four first rules in its definition.
+
+Rule can call themselves, recursively:
+
+`Parens <- '(' Parens ')' / Identifier
+
