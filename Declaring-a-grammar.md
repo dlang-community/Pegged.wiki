@@ -1,4 +1,4 @@
-Defining a Grammar
+Declaring a Grammar
 ==================
 
 Defining a grammar is quite easy in **Pegged**: just write it in a string:
@@ -58,4 +58,4 @@ line <- col1 col2 col3 colOpt? colOpt? colOpt? colOpt?
 "));
 ``` 
 
-And bang, your grammar is there. See [[Using]] to continue.
+And bang, your grammar is there. See [[Using a Grammar]] to continue.
