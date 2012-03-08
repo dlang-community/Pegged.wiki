@@ -43,7 +43,7 @@ assert(parseTree2.capture == ["0", "+", "123", "-", "456"]);
 
 By default, the grammars are not space-sensitive, because I found it to be what I want most of the time. There is an opt-out, though. This may change in the future.
 
-Here is a little [tutorial](https://github.com/PhilippeSigaud/Pegged/wiki/Pegged-Tutorial).
+Here is a little [[Pegged Tutorial]]
 
 Features
 --------
