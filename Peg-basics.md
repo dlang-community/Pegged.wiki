@@ -94,4 +94,4 @@ OK, I should add a page on [[Parse Trees]].
 Next
 ----
 
-OK, that's all for PEG themselves for PEG proper. Let's enter **Pegged** now. Go to [[Defining a Grammar]] for the next lesson.
+OK, that's all for PEG themselves for PEG proper. Let's enter **Pegged** now. Go to [[Declaring a Grammar]] for the next lesson.
