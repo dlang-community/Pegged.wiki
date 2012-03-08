@@ -4,14 +4,28 @@ Defining a Grammar
 Defining a grammar is quite easy in **Pegged**: just write it in a string:
 
 ```
-""
+"Expr    <- Factor AddExpr*
+AddExpr  <- ('+'/'-') Factor
+Factor   <- Primary MulExpr*
+MulExpr  <- ('*'/'/') Primary
+Primary  <- '(' Expr ')' / Number / Variable / '-' Primary
+
+Number   <- [0-9]+
+Variable <- Identifier"
 ```
 
-is the same grammar than seen in the previous lesson. To generate the **Pegged** mutually recursive parsers, call the `grammar()` method on the string and mix it in your code:
+This is the same grammar than seen in the previous lesson. To generate the **Pegged** mutually recursive parsers, call the `grammar()` method on the string and mix it in your code:
 
 ```d
 mixin(grammar("
+Expr     <- Factor AddExpr*
+AddExpr  <- ('+'/'-') Factor
+Factor   <- Primary MulExpr*
+MulExpr  <- ('*'/'/') Primary
+Primary  <- '(' Expr ')' / Number / Variable / '-' Primary
 
+Number   <- [0-9]+
+Variable <- Identifier
 "));
 ```
 
@@ -42,4 +56,3 @@ line <- col1 col2 col3 colOpt? colOpt? colOpt? colOpt?
 ``` 
 
 And bang, your grammar is there. See [[Using]] to continue.
-
