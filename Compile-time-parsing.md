@@ -35,5 +35,8 @@ mixin(grammar(`
 `));
 ```
 
-It's a simple grammar
+If you do not know what's with the strange squiggly arrow `<~`, or the '>' or ':' operators, see [[Extended PEG]]. The summary is that they are there to modify the parse tree when it's being created. You can see them as shortcuts for predefined [[Semantic actions]].
+
+When parsing a JSON file, this grammar will generate a parse tree whose nodes will have for names "Pair" or "Value" or "String", all the possible rules in this grammar. Let's use this to create a D function that takes a `ParseTree` as input and produce a `string` representing D code storing the parsed JSON object.
+
 
