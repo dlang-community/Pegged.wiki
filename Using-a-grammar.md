@@ -21,4 +21,30 @@ void main()
 
 `line` is the name of the master parser, the one used to call all other rules in the grammar.
 
-To Be Continued...
+Compile-Time Parsing
+--------------------
+
+**Pegged** can parse input strings and generate a parse tree at compile time. Just force compile-time evaluation like you'd do for any other D value: either by defining them as an `enum` of by using them as a template parameter.
+
+```d
+enum firstLine = line.parse(input[0]);
+pragma(msg, firstLine.capture); // CT message
+```
+
+As you can see in the above example, the parsing, capture, input deconstruction and parse tree assembly are  all done at compile-time without any problem, thanks to D powerful CT evaluation capabilities. See [[Compile-Time Parsing]] for what can be done with it.
+
+The downside is that it's much slower than runtime parsing (more than one order of magnitude slower, in my own tests).
+
+Runtime Parsing
+---------------
+
+To parse at runtime, just call parse in a standard way:
+
+```d
+auto p = line.parse(input[0]);
+```
+
+
+
+
+
