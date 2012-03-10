@@ -103,7 +103,7 @@ assert(!Node.parse("<a> Hello <b> World </c> ! </a>").success); // <b> closed by
 assert(!Node.parse("<a> Hello <b> World </a> ! </b>").success); // <a> and <b> incorrectly nested
 ```
 
-As you can see, correctly nested nodes get parsed, but not incorrectly closed and nested node. 
+As you can see, correctly nested nodes get parsed, but not incorrectly closed and nested nodes. This means actions do validation while parsing and, if the parsing is successful, you can be sure the input is a correctly nested collection of nodes and that the parse tree is also correct for any following function to act upon.
 
 
 Expression-Level or Rule-Level Actions?
