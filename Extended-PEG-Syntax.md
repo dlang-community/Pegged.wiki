@@ -127,8 +127,15 @@ Number <~ Digit+
 Digit  <- [0-9]
 
 Comment <: "/*" (Comment / Text)* "*/"
-Text    <~ (!"*/" .)*
+Text    <~ (!("/*"/"/*") .)*
 ```
 
 That makes `Number` expression a bit more readable (if you use a font that rightly distinguishes between ~ and -, as GitHub does not really do...)
+
+
+Next lesson: [[]]
+
+******
+
+[[PEG Tutorial]]
 
