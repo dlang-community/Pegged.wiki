@@ -27,4 +27,6 @@ Since parse trees are run-of-the-mill N-ary trees, I didn't add tree-walking alg
 
 I'll see. You can find tree-related algorithms in another Github project of mine: https://github.com/PhilippeSigaud/dranges (see for example https://github.com/PhilippeSigaud/dranges/blob/master/treerange.d)
 
+I admit that for now, from a parse tree, I either use a small, directed semantic action, tuned for a particular grammar (see [[Semantic Actions]]) or use a big `switch(p.name) { case "Expr": ... }` construct, as described in [[]].
+
 
