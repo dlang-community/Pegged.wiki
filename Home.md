@@ -53,7 +53,7 @@ Features
 * You can parse at runtime also, you lucky you.
 * Use a standard and readable PEG syntax as a DSL, not a bunch of templates that hide the parser in noise.
 * But you can use expression templates if you want, as parsers are all available as such. **Pegged** is implemented as an expression template, and what's good for the library writer is sure OK for the user too.
-* Some useful additional operators are there too: a way to discard matches (thus dumping them from the parse tree), to push captures on a stack, to accept matches that are equal to another match: see [[PEG Extensions]].
+* Some useful additional operators are there too: a way to discard matches (thus dumping them from the parse tree), to push captures on a stack, to accept matches that are equal to another match: see [[Extended PEG Syntax]].
 * Adding new parsers is easy. See [[User-Defined Parsers]] to see how to do that. **Pegged** comes with a bunch of [[Predefined Parsers]].
 * Grammars are composable: you can put different `mixin(grammar(rules));` in a module and then grammars and rules can refer to one another. That way, you can have utility grammars providing their functionalities to other grammars. [[Grammar Composition]]
 * That's why **Pegged** comes with some pre-defined grammars (JSON, etc). See [[Grammar Examples]].
