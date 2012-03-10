@@ -40,8 +40,8 @@ As said in the main page, this will create the `Expr`, `AddExpr`, `Factor` parse
 import pegged.grammar;
 
 mixin(grammar("
-# This grammar recognizes my input file
-# Format : 7 columns, the last four being optional
+ # This grammar recognizes my input file
+ # Format : 7 columns, the last four being optional
 
 line <- col1 col2 col3 colOpt? colOpt? colOpt? colOpt?
 
