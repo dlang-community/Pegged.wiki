@@ -60,7 +60,7 @@ assert(p.capture == ["Hello World!"];
 The same goes for number-recognizers:
 
 ```
-Number <- Digit+
+Number <- ~(Digit+)
 Digit <- [0-9]
 ```
 
