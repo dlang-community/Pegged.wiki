@@ -10,19 +10,19 @@ The following pages will show you how to use **Pegged** to create grammars and p
 
 3) [[Using a Grammar]]
 
-4) [[Grammars as a D Module]] 
+4) [[Grammars as D Modules]] 
 
 5) [[Using the Parse Tree]]
 
-6) [[Extended Parsing Expressions Grammar]]
+6) [[Extended PEG Syntax]]
 
-7) [[Advanced Pegged Grammars - Parameterized Rules]]
+7) [[Parameterized Rules]]
 
-8) [[Advanced Pegged Grammars - Semantic Actions]]
+8) [[Semantic Actions]]
 
-9) [[Advanced Pegged Grammars - Named Captures]]
+9) [[Named Captures]]
 
-10) [[Using the Parse Tree : Generating Code]]
+10) [[Generating Code]]
 
 11) [[User-Defined Parsers]]
 
