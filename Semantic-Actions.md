@@ -37,7 +37,7 @@ Output cutChildren(Output o)
 }
 ```
 
-`cutChildren` is an parse-tree-pruning action: it just nullify the `children` array in the output's parse tree. Put it after expressions where you don't care for children expressions and just want to keep the captures.
+`cutChildren` is an parse-tree-pruning action: it just nullifies the `children` array in the output's parse tree. Put it after expressions where you don't care for children expressions and just want to keep the captures.
 
 This one keeps only the first capture in a rule:
 
