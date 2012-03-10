@@ -173,5 +173,5 @@ Next Lesson : [[ ]]
 
 * * * *
 
-[[PEG Tutorial]]
+[[Pegged Tutorial]]
 
