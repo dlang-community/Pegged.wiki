@@ -4,7 +4,7 @@ Semantic Actions
 Syntax
 ------
 
-Semantic actions are introduced with the `{ActionName}` syntax, just behind the expression you want to give an action. When the expression returns from parsing, `ActionNamed` is called on the expression `Output`. An action can be any callable, as long as it has a name, accepts an `Output` as argument and returns an `Output`.
+Semantic actions are introduced with the `{ActionName}` syntax, just behind the expression you want to give to action to. When the expression returns from parsing, `ActionNamed` is called on the expression `Output`. An action can be any callable, as long as it has a name, accepts an `Output` as argument and returns an `Output`.
 
 ```
 Rule1 <- Expr1 Expr2 {ActionA} Expr3 {ActionB)
