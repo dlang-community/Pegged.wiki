@@ -23,7 +23,7 @@ That means any repetitive pattern you see in your grammar can be extracted and a
 Rule <~ (!Expr .)*
 ```
 
-Which means 'any char, as long as it's not an `Expr`. To get text up to an end-of-line marker, for example:
+Which means 'any char, as long as it's not an `Expr`'. To get text up to an end-of-line marker, for example:
 
 ```
 Line <~ (!EOL .)* (EOL / EOI)
