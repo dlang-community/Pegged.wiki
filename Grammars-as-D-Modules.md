@@ -32,4 +32,9 @@ That should speed up the compiling, since the grammar is already generated.
 
 
 Now, let's see [[Using the Parse Tree]].
+
+
+* * * *
+
+[[Pegged Tutorial]]
           
