@@ -16,11 +16,11 @@ The following pages will show you how to use **Pegged** to create grammars and p
 
 6) [[Extended PEG Syntax]]
 
-7) [[Parameterized Rules]]
+7) [[Parametrized Rules]]
 
-8) [[Semantic Actions]]
+8) [[Named Captures]]
 
-9) [[Named Captures]]
+9) [[Semantic Actions]]
 
 10) [[Generating Code]]
 
@@ -31,4 +31,3 @@ The following pages will show you how to use **Pegged** to create grammars and p
 13) [[Behind the Curtain : How it Works]]
 
 14) [[Optimizations]]
-
