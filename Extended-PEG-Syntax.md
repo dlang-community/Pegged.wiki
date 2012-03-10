@@ -96,10 +96,39 @@ Semantic actions are enclosed in curly braces and put behind the expression they
 XMLNode <- OpeningTag {OpAction} (Text / Node)* ClosingTag {CloseAction}
 ```
 
+You can use any delegate from `Output` to `Output` as a semantic action. See [[Semantic Actions]].
 
+Other Extensions
+----------------
 
-
-
+**Pegged** has other extensions, such as `@` or `^` but these are in flux right now and I'll wait for the design to stabilize before documenting them.
 
 Rule-Level Extensions
 ---------------------
+
+All the previously-described extensions act upon expressions. When you want an operator to act upon an entire rule, it's possible to enclose it between parenthesis:
+
+```
+Rule <- ~(complicated expression I want to fuse)
+```
+
+This need is common enough for **Pegged** to provide a shortcut: put the operator in the arrow:
+
+`<~` (squiggly arrow) concatenates the captures on the right-hand side of the arrow.
+
+`<:` (colon arrow) drops the entire rule result (useful to ignore comments, for example)
+
+`<{Action}` associates an action with a rule.
+
+For example:
+
+```
+Number <~ Digit+
+Digit  <- [0-9]
+
+Comment <: "/*" (Comment / Text)* "*/"
+Text    <~ (!"*/" .)*
+```
+
+That makes `Number` expression a bit more readable (if you use a font that rightly distinguishes between ~ and -, as GitHub does not really do...)
+
