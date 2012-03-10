@@ -1,5 +1,5 @@
-Pegged Parse Tree
-=================
+Parse Trees
+===========
 
 In **Pegged**, a parse tree is a very simple recursive struct:
 
