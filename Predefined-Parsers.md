@@ -29,7 +29,7 @@ DoubleQuote <- '"'
 Quote       <- "'"
 BackQuote   <- "`"
 Slash       <- "/"
-BackSlash   <- '\'
+BackSlash   <- '\\'
 
 Line  <~  (!EOL .)* (EOL/EOI)
 Lines <- Line+
