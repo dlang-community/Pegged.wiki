@@ -84,7 +84,7 @@ Future features (aka, my todo list)
 * A better error reporting would be good. Maybe with threading some error stack.
 * Better rules to control the parse tree: right now, the 'fuse' (~) and 'discard' (:) rules are there. Maybe something to tell the grammar to simplify a branch or using a policy for the parse tree construction and the level of simplification before presenting it to the user.
 * A way to indicate rule-level space sensitivity.
-* Right now, grammars are 'open' in that you cannot defined multiple rules with the same name in the same module. Use D modules to, well, do modularization of your code. But I intend to put different levels of 'openness'. See [The Four Levels](https://github.com/PhilippeSigaud/Pegged/wiki/Four-Levels). You can use qualified identifiers for the rules names, though.
+* Right now, grammars are 'open' in that you cannot defined multiple rules with the same name in the same module. Use D modules to, well, do modularization of your code. But I intend to put different levels of 'openness'. See [[Four Levels of Openness]]. You can use qualified identifiers for the rules names, though.
 * Parsing wstrings, dstrings and maybe also ranges.
 * [Packrat parsing](http://pdos.csail.mit.edu/~baford/packrat/icfp02/)?
 
