@@ -25,7 +25,7 @@ Anyway, back to **Pegged** proper.
 Parser
 ------
 
-All **Pegged** predefined parsers or parser combinators defined in the `pegged.peg` module are classes that inherit from the `Parser` class. To make a class a **Pegged** parser, derive it from `Parser` and use a static `.parse` method. See [[User-Defined Parsers]] for a more in-depth look at this.
+All **Pegged** predefined parsers or parser combinators defined in the `pegged.peg` module are classes that inherit from the `Parser` class. See [[Predefined Parsers]]]. To make a class a **Pegged** parser, derive it from `Parser` and use a static `.parse` method. See [[User-Defined Parsers]] for a more in-depth look at this.
 
 A grammar rule is a class that inherits from the parsing expression on the arrow's right. So `"Rule <- A B / C"` becomes:
 
@@ -53,6 +53,66 @@ class Parens : Or!(Seq!(Lit!("("), Parens, Lit!(")")), Identifier)
 { ... }
 ```
 
-Yes, that works. (*shameless plug: I wrote a big tutorial on templates, it's another Gtihub project of mine you can find [here](https://github.com/PhilippeSigaud/D-templates-tutorial), just select the pdf).
+Yes, that works, because when the inherited expression is parsed, `Parens` already exists as a class name. (*shameless plug: I wrote a big tutorial on templates, it's another Github project of mine you can find [here](https://github.com/PhilippeSigaud/D-templates-tutorial), just select the pdf*)
+
+This means self-recursive parsers are OK (like the one before), or mutually recursive parsers:
+
+```d
+/*
+Expr     <- Factor AddExpr*
+AddExpr  <- ('+'/'-') Factor
+Factor   <- Primary MulExpr*
+MulExpr  <- ('*'/'/') Primary
+Primary  <- Parens / Number / Variable / '-' Primary"
+*/
+class Expr : Seq!(Factor, ZeroOrMore!(AddExpr)) { ... }
+class AddExpr : Seq!(Or!(Lit!("+"), Lit!("-")), Factor) { ... }
+/// and so on...
+``` 
+
+Inside a Parser
+---------------
+
+Inside a parser, the only real need is to define a static `.parse` method. `parse` takes an `Input` and returns an `Output` (this may change, I'm playing with the idea of a unique `State` struct. These types are structs defined in `pegged.peg`:
+
+```d
+class Rule : Or!(Seq!(A,B), C)
+{
+    static Output parse(Input input)
+    {
+     ...
+    }
+}
+```
+
+An `Input` brings everything a parser could need: an input string, and already named captures, if the parser need them. In a future evolution of **Pegged**, it might contain the current error stack also, for the parser to modify.
+
+```d
+struct Input
+{
+    string text;
+    NamedCaptures namedCaptures;
+    alias text this; // automatic 'conversion' into text, to simplify some expressions
+    // + toString()
+}
+```
+
+The `NamedCaptures` type is just an alias for an associative list of names (strings) and parse trees. You can retrieve a named capture with a `.namedCaptures["name"]` call. I plan to make `NamedCaptures` a stack also (along with being a set and an associative-array-like structure), to allow pushing/popping named captures.
+
+`Output` is build along the same lines. It groups together the unconsumed rest of input (`next`), the named captures and the resulting parse tree.
+
+```d
+struct Output
+{
+    string next;
+    NamedCaptures namedCaptures;
+    
+    ParseResult parseTree;
+    alias parseTree this; // automatic 'conversion' into parseTree, to simplify some expressions
+    // + toString()
+}
+```
+
+
 
 
