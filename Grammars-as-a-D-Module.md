@@ -19,7 +19,7 @@ asModule("arithmetic","
 
 This will create the `arithmetic.d` file, with the necessary infrastructure (not much in fact, just an `import pegged.peg;` expression at the beginning).
 
-Once you're done, you can use you grammar:
+Once you're done, you can use your grammar:
 
 ```d
 import arithmetic;
