@@ -21,6 +21,7 @@ mixin(grammar("
     # Rest of JSON grammar ...
 
 "));
+```
 
 On the first rule, see the colon before the curly braces literals and the comma. That means that when called on `{"Hello":42, "World!":0}`, `JSON` parse tree will contain only the interesting parts, not the syntactic signs necessary to structure the JSON grammar:
 
