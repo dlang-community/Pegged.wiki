@@ -129,9 +129,9 @@ Other languages:
 * [chilon::parser](http://chilon.net/library.html) in C++ also.
 * [Parslet](http://kschiess.github.com/parslet/) in Ruby and [Treetop](http://treetop.rubyforge.org/), in Ruby also.
 
-Licence
+License
 -------
 
-**Pegged** is released with the Boost licence (like most D projects). See [here](http://www.boost.org/LICENSE_1_0.txt) for more details.
+**Pegged** is released with the Boost license (like most D projects). See [here](http://www.boost.org/LICENSE_1_0.txt) for more details.
 
 Author: Philippe Sigaud.
