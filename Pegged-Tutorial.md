@@ -18,16 +18,16 @@ The following pages will show you how to use **Pegged** to create grammars and p
 
 7) [[Parametrized Rules]]
 
-8) [[Named Captures]]
+8) [[Named Captures]] (stub)
 
 9) [[Semantic Actions]]
 
-10) [[Generating Code]]
+10) [[Generating Code]] (stub)
 
-11) [[User-Defined Parsers]]
+11) [[User-Defined Parsers]] (stub)
 
-12) [[Four Levels of Openness]]
+12) [[Four Levels of Openness]] (stub)
 
 13) [[Behind the Curtain: How Pegged Works]]
 
-14) [[Optimizations]]
+14) [[Optimizations]] (todo)
