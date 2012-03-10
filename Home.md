@@ -120,8 +120,8 @@ D Code:
 * Nick Sabalausky's [Goldie](http://www.dsource.org/projects/goldie).
 * Benjamin Shropshire's [dparser](http://dsource.org/projects/scrapple/browser/trunk/dparser).
 * Martin Nowak put these gists on the D newsgroup:
-* * https://gist.github.com/1255439 - lexer generator
-* * https://gist.github.com/1262321 - complete and fast D lexer
+    - https://gist.github.com/1255439 - lexer generator
+    - https://gist.github.com/1262321 - complete and fast D lexer
 
 Other languages:
 
