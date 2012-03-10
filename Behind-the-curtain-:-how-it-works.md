@@ -67,7 +67,7 @@ Primary  <- Parens / Number / Variable / '-' Primary"
 */
 class Expr : Seq!(Factor, ZeroOrMore!(AddExpr)) { ... }
 class AddExpr : Seq!(Or!(Lit!("+"), Lit!("-")), Factor) { ... }
-/// and so on...
+// and so on...
 ``` 
 
 Inside a Parser
