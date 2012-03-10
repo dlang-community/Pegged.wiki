@@ -133,7 +133,7 @@ Text    <~ (!("/*"/"/*") .)*
 That makes `Number` expression a bit more readable (if you use a font that rightly distinguishes between ~ and -, as GitHub does not really do...)
 
 
-Next lesson: [[ ]]
+Next lesson: [[Parametrized Rules]]
 
 * * * *
 
