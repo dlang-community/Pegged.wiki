@@ -28,6 +28,6 @@ The following pages will show you how to use **Pegged** to create grammars and p
 
 12) [[Four Levels of Openness]]
 
-13) [[Behind the Curtain : How Pegged Works]]
+13) [[Behind the Curtain: How Pegged Works]]
 
 14) [[Optimizations]]
