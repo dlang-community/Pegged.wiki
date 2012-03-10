@@ -53,13 +53,13 @@ Output first(Output o)
 Now, let's use actions to validate some XML nodes. First, a grammar:
 
 ```d
-mixin(grammar("
+mixin(grammar(`
     # Simple XML nodes:
     Node       <- OpeningTag (Node / Text)* ClosingTag
     OpeningTag <- :"<" Identifier :">" 
     Closingtag <- :"</" Identifier :">"
     Text       <~ (!OpeningTag !ClosingTag .)*  # Any char, as long as it's not a tag
-"));
+`));
 ```
 
 Suppose we want to validate the tags: any opening tag *must* be closed by an equivalent closing tag. We will use action to push the tag identifier on a stack, which will be popped by closing tags.
@@ -87,9 +87,12 @@ Output closing(Output o)
 And, adding action to the XML grammar:
 
 ```d
-mixin(grammar("
+mixin(grammar(`
     Node       <- OpeningTag{opening} (Node / Text)* ClosingTag{closing}
-    (...)
+    OpeningTag <- :"<" Identifier :">" 
+    Closingtag <- :"</" Identifier :">"
+    Text       <~ (!OpeningTag !ClosingTag .)*  # Any char, as long as it's not a tag
+`));
 ```
 
 Now, let's test it:
