@@ -46,14 +46,14 @@ But not:
 alias Or!(Seq!(Lit!("("), Parens, Lit!(")")), Identifier) Parens; // bzzzt!
 ```
 
-Because in the alias expression, `Parens` is not yet defined and the compiler rightfully complains. But with classes, we can use the [curiouslt recursive template pattern](http://en.wikipedia.org/wiki/Curiously_recurring_template_pattern), which was seen in C++ but works perfectly in D:
+Because in the alias expression, `Parens` is not yet defined and the compiler rightfully complains. But with classes, we can use the [curiously recursive template pattern](http://en.wikipedia.org/wiki/Curiously_recurring_template_pattern), which was seen in C++ but works perfectly in D:
 
 ```d
 class Parens : Or!(Seq!(Lit!("("), Parens, Lit!(")")), Identifier)
-{ ... }
+{ ... } //                         ^^^^^^!
 ```
 
-Yes, that works, because when the inherited expression is parsed, `Parens` already exists as a class name. (*shameless plug: I wrote a big tutorial on templates, it's another Github project of mine you can find [here](https://github.com/PhilippeSigaud/D-templates-tutorial), just select the pdf*)
+Yes that works, because when the inherited expression is parsed, `Parens` already exists as a class name. (*shameless plug: I wrote a big tutorial on templates, it's another Github project of mine you can find [here](https://github.com/PhilippeSigaud/D-templates-tutorial), just select the pdf.*)
 
 This means self-recursive parsers are OK (like the one before), or mutually recursive parsers:
 
@@ -69,10 +69,12 @@ class Expr : Seq!(Factor, ZeroOrMore!(AddExpr)) { ... }
 class AddExpr : Seq!(Or!(Lit!("+"), Lit!("-")), Factor) { ... }
 ```
 
+From this basis, it's easy to define the PEG terminals and operators.
+
 Inside a Parser
 ---------------
 
-Inside a parser, the only real need is to define a static `.parse` method. `parse` takes an `Input` and returns an `Output` (this may change, I'm playing with the idea of a unique `State` struct. These types are structs defined in `pegged.peg`:
+After inheriting from `Parser`, the only real need is to define a static `.parse` method. `parse` takes an `Input` and returns an `Output` (this may change, I'm playing with the idea of a unique `State` struct. These types are structs defined in `pegged.peg`:
 
 ```d
 class Rule : Or!(Seq!(A,B), C)
@@ -98,7 +100,7 @@ struct Input
 
 The `NamedCaptures` type is just an alias for an associative list of names (strings) and parse trees. You can retrieve a named capture with a `.namedCaptures["name"]` call. I plan to make `NamedCaptures` a stack also (along with being a set and an associative-array-like structure), to allow pushing/popping named captures.
 
-`Output` is build along the same lines. It groups together the unconsumed rest of input (`next`), the named captures and the resulting parse tree.
+`Output` is build along the same lines. It groups together the unconsumed rest of input (`next`), the named captures and the resulting parse tree. Parse trees are presented on their own page: [[Parse Trees]].
 
 ```d
 struct Output
@@ -111,6 +113,8 @@ struct Output
     // + toString()
 }
 ```
+
+As of this writing, you'll notice `Input` and `Output` are not templated on the input type. They automatically take a `string`. That may change (or I might use `dstring` internally, I do not know yet).
 
 
 
