@@ -1,7 +1,7 @@
 Compile-Time Parsing
 ====================
 
-So, now, what are the advantages of compile-time parsing? The main one as far as I'm concerned is that the parse tree can be used to produce D code at compile-time. If you do not know about **Pegged** parse trees, see [[Parse Tree]].
+So, now, what are the advantages of compile-time parsing? The main one as far as I'm concerned is that the parse tree can be used to produce D code at compile-time. If you do not know about **Pegged** parse trees, see [[Parse Trees]].
 
 Once you have a parse tree, it's easy to iterate on the tree, generating D code (as strings) as you go, and assembling them at the end.
 
