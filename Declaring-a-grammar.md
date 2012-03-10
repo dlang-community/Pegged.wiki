@@ -54,7 +54,7 @@ col1  <- date
 col2  <- Identifier
 col3  <- digit+
 date  <- digit digit '-' digit digit '-' digit digit digit digit
-digit <- [0-9]+
+digit <- [0-9]
 
 # the optional 4 columns from 4 to 7 will contain codon sequences for the 4 basic nucleotides (A, C, G, T)
 nucleotide <- 'A' / 'C' / 'G' / 'T'
