@@ -25,7 +25,7 @@ Anyway, back to **Pegged** proper.
 Parser
 ------
 
-All **Pegged** predefined parsers or parser combinators defined in the `pegged.peg` module are classes that inherit from the `Parser` class. See [[Predefined Parsers]]]. To make a class a **Pegged** parser, derive it from `Parser` and use a static `.parse` method. See [[User-Defined Parsers]] for a more in-depth look at this.
+All **Pegged** predefined parsers or parser combinators defined in the `pegged.peg` module are classes that inherit from the `Parser` class. See [[Predefined Parsers]]. To make a class a **Pegged** parser, derive it from `Parser` and use a static `.parse` method. See [[User-Defined Parsers]] for a more in-depth look at this.
 
 A grammar rule is a class that inherits from the parsing expression on the arrow's right. So `"Rule <- A B / C"` becomes:
 
@@ -67,7 +67,8 @@ Primary  <- Parens / Number / Variable / '-' Primary"
 */
 class Expr : Seq!(Factor, ZeroOrMore!(AddExpr)) { ... }
 class AddExpr : Seq!(Or!(Lit!("+"), Lit!("-")), Factor) { ... }
-``` 
+int i;
+```
 
 Inside a Parser
 ---------------
