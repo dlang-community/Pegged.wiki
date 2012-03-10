@@ -99,4 +99,4 @@ OK, that's all for PEG themselves for PEG proper. Let's enter **Pegged** now. Go
 
 * * * *
 
-[[PEG Tutorial]]
+[[Pegged Tutorial]]
