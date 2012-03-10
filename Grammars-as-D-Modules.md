@@ -1,5 +1,5 @@
-Grammars a D Module
-===================
+Grammars a D Modules
+====================
 
 Before being mixed-in, grammars output by `grammar` are just a string. If you do not want to generate your grammar anew each time your module is compiled, save the grammar code as a D module and import it. I found I needed this frequently enough to put the functionality in **Pegged**:
 
