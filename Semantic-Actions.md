@@ -6,7 +6,7 @@ This is a stub.
 
 
 
-Next lesson [[ ]]
+Next lesson [[Generating Code]]
 
 
 * * * *
