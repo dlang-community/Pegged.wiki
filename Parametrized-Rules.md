@@ -59,6 +59,26 @@ World");
 assert(p.capture[0] == "Hello");
 ```
 
+That also means it's possible to define parametrized rule with different arities (number of args):
+
+```d
+List(Elem, Sep) <- Elem (Sep Elem)*
+List(Elem)      <- List(Elem, :',') # Comma-sep, drop the commas
+```
+
+Future Extensions
+-----------------
+
+**Todo**: For now, **Pegged** does not recognize template tuple parameters. You _cannot_ do:
+
+```
+# For example
+Rule(Exprs...) <- Exprs[0] !(Exprs[1]) Exprs[$-1]
+```
+
+That would also mean giving a user access to D syntax for calling parameters, $ calls or even slices. I'm not up to it right now, because it'll add another level of complexity to the **Pegged** grammar.
+
+Also, there is no default parameter. That, I might code it as it seems easy to do.
 
 * * * *
 
