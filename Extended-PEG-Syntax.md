@@ -137,5 +137,4 @@ Next lesson: [[Parametrized Rules]]
 
 * * * *
 
-[[PEG Tutorial]]
-
+[[Pegged Tutorial]]
