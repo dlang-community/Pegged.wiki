@@ -39,6 +39,8 @@ Output cutChildren(Output o)
 
 `cutChildren` is an parse-tree-pruning action: it just nullify the `children` array in the output's parse tree. Put it after expressions where you don't care for children expressions and just want to keep the captures.
 
+This one keeps only the first capture in a rule:
+
 ```d
 Output first(Output o)
 {
@@ -47,6 +49,59 @@ Output first(Output o)
     return o;
 }
 ```
+
+Now, let's use actions to validate some XML nodes. First, a grammar:
+
+```d
+mixin(grammar("
+    # Simple XML nodes:
+    Node       <- OpeningTag (Node / Text)* ClosingTag
+    OpeningTag <- :"<" Identifier :">" 
+    Closingtag <- :"</" Identifier :">"
+    Text       <~ (!OpeningTag !ClosingTag .)*  # Any char, as long as it's not a tag
+"));
+```
+
+Suppose we want to validate the tags: any opening tag *must* be closed by an equivalent closing tag. We will use action to push the tag identifier on a stack, which will be popped by closing tags.
+
+```d
+import std.array;
+string[] nameStack;
+
+Output opening(Output o)
+{
+    nameStack ~= o.capture[0];
+    return o;
+}
+
+Output closing(Output o)
+{
+    if (nameStack.back != o.capture[0])
+        o.success = false;
+    else
+        nameStack.popBack;
+    return o;
+}
+```
+
+And, adding action to the XML grammar:
+
+```d
+mixin(grammar("
+    Node       <- OpeningTag{opening} (Node / Text)* ClosingTag{closing}
+    (...)
+```
+
+Now, let's test it:
+
+```d
+assert( Node.parse("<a> Hello <b> World </b> ! </a>").success);
+assert(!Node.parse("<a> Hello <b> World </c> ! </a>").success); // <b> closed by a </c>
+assert(!Node.parse("<a> Hello <b> World </a> ! </b>").success); // <a> and <b> incorrectly nested
+```
+
+As you can see, correctly nested nodes get parsed, but not incorrectly closed and nested node. 
+
 
 Expression-Level or Rule-Level Actions?
 ---------------------------------------
