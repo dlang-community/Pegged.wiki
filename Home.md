@@ -132,6 +132,6 @@ Other languages:
 Licence
 -------
 
-**Pegged** is herein released with the Boost licence (like most D projects). See [here](http://www.boost.org/LICENSE_1_0.txt) for more details.
+**Pegged** is released with the Boost licence (like most D projects). See [here](http://www.boost.org/LICENSE_1_0.txt) for more details.
 
 Author: Philippe Sigaud.
