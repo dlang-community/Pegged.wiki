@@ -119,9 +119,9 @@ D Code:
 * Hisayuki Mima's [CTPG](https://github.com/youkei/ctpg), very similar, also done in D. Have a look!
 * Nick Sabalausky's [Goldie](http://www.dsource.org/projects/goldie).
 * Benjamin Shropshire's [dparser](http://dsource.org/projects/scrapple/browser/trunk/dparser).
-* Martin Nowak put these gists on the D newgroup: 
-    https://gist.github.com/1255439 - lexer generator
-    https://gist.github.com/1262321 - complete and fast D lexer
+* Martin Nowak put these gists on the D newsgroup:
+* * https://gist.github.com/1255439 - lexer generator
+* * https://gist.github.com/1262321 - complete and fast D lexer
 
 Other languages:
 
