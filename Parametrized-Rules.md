@@ -80,6 +80,19 @@ That would also mean giving a user access to D syntax for calling parameters, $ 
 
 Also, there is no default parameter. That, I might code it as it seems easy to do.
 
+
+Another very interesting thing would be to allow numerci argument (2, as opposed to the literal '2'). For example: `Repeat(e, 2,4)`. But it's a Pandora box: to define `Repeat` I'd need to add if expressions. It's doable, but I'm leery of transforming the **Pegged** syntax into a full-fledged programming language syntax. It won't be far from Turin-completeness and that's definitely something I *do not want*. I mean, I already have D for that.
+
+```
+Repeat(Expr, n) <- Expr  if(n > 1)(Repeat(Expr, n-1))
+```
+
+Also, associated to that, guards/constraints on parametrized rules:
+
+```
+Repeat(Expr,n) if (n> 0) <- Expr   if(n > 1)(Repeat(Expr, n-1))
+```
+
 * * * *
 
 Next Lesson: [[Named Captures]]
