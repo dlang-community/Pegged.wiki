@@ -6,7 +6,7 @@ OK, this is *not* implemented right now.
 I want to let a grammar define its 'openness' (for want of a better word). Let me explain:
 
 - Level 0 is 'freeform': a grammar is an anonymous list of rules, the rules do not know one another. There is no parse tree simplification.
-- Level 1 is 'open': a grammar is anonymous, but the rules know one another: they treat sister rules as important enough to be kept in a parse tree. parse trees coming from rules outside the grammar can be dumped, only their captures are interesting. This is what **Pegged** does right now. I should probably explain that in more detail somewhere. External rules can refer to the grammar rules by their names.
+- Level 1 is 'open': a grammar is anonymous, but the rules know one another: they treat sister rules as important enough to be kept in a parse tree. Parse trees coming from rules outside the grammar can be dumped, only their captures are interesting. This is what **Pegged** does right now. I should probably explain that in more detail somewhere. External rules can refer to the grammar rules by their names.
 - Level 2 is 'closed': a grammar is parser in its own right, the rules are defined inside this parser. External rules are cut (like level 1). External rules can only refer to the grammar rules by their qualified names: grammar.rule. Even though you can do that, it's slightly discouraged: the grammar is in effect more closed than the previous level.
 - Level 3 is 'sealed': the rules are a private part of the grammar. External rules *cannot* access the inner rules. Only the grammar itself can be used for a `.parse()` call.
 
