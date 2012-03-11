@@ -9,7 +9,7 @@ Semantic actions are introduced with the `{ActionName}` syntax, just behind the 
 ```
 Rule1 <- Expr1 Expr2 {ActionA} Expr3 {ActionB)
 Rule2 <- (Expr1 / Expr2) {ActionA} Expr3
-Rule3 <{ActionB} Expr2 / Expr 3 (!Expr1 Expr2)*
+Rule3 <{ActionB} Expr2 / Expr3 (!Expr1 Expr2)*
 Rule4 <- (Expr1 {ActionA} Expr2 {ActionB}) {ActionC}
 ```
 
