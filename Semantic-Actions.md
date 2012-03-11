@@ -62,7 +62,7 @@ mixin(grammar(`
 `));
 ```
 
-Suppose we want to validate the tags: any opening tag *must* be closed by an equivalent closing tag. We will use action to push the tag identifier on a stack, which will be popped by closing tags.
+Suppose we want to validate the tags: any opening tag *must* be closed by an equivalent closing tag. We will use actions to push the tag identifier on a stack, which will be popped by closing tags.
 
 ```d
 import std.array;
@@ -154,8 +154,11 @@ I'm playing with the following ideas concerning actions:
 
 * Defining some standard actions. The drop (`:`) and fuse (`~`) operators should be accessible as actions and also other basic tree operations.
 
-Next lesson [[Generating Code]]
+* For now, actions are what I'd call *internal* actions: they act on the parse tree and any external action is a side-effect (assigning to external variables, for example). I could introduce 'external actions', for example with `<ActionName>` . These would return any D type and plug into one another during parsing.  This would allow **Pegged** to have the same run-of-the-mill example of calculus on arithmetic expressions. We'll se...
 
+* * * *
+
+Next lesson [[Generating Code]]
 
 * * * *
 
