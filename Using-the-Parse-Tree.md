@@ -137,29 +137,29 @@ string toLaTeX(Output o)
         switch(p.name)
         {
             case "Document":
-                string result = "\\documentclass{article}\n\\begin{document}\n";
+                string result = "\\documentclass{article}\n\\begin{document}";
                 foreach(child; p.children) // child is a ParseTree
                     result ~= parseToCode(child);
-                return result ~ "\\end{document}\n";
+                return result ~ "\n\\end{document}\n";
             case "Element":
                 return parseToCode(p.children[0]); // one child only
             case "Section":
-                return "\n\\section{" 
+                return "\\section{" 
                        ~ p.capture[0] // the capture contains the title
-                       ~ "}\n";
+                       ~ "}";
             case "Subsection":
-                return "\n\\subsection{" 
+                return "\\subsection{" 
                        ~ p.capture[0] // the capture contains the title
-                       ~ "}\n"; 
+                       ~ "}"; 
             case "Emph":
                 return "\\emph{" 
                        ~ p.capture[0] // the capture contains the text to emphasize
                        ~ "}";
             case "List":
-                string result = "\n\\begin{itemize}\n";
+                string result = "\\begin{itemize}\n";
                 foreach(child; p.children)
                     result ~= parseToCode(child);
-                return result ~ "\n\\end{itemize}\n";
+                return result ~ "\\end{itemize}";
             case "ListElement":
                 return "\\item " ~ p.capture[0] ~ "\n";
             case "Text":
@@ -193,8 +193,18 @@ And a list:
 \begin{itemize}
 \item A
 \item B
-\end{itemize}\end{document}
+\end{itemize}
+\end{document}
 ```
+
+Which is ready to be compiled by LaTeX.
+
+This is all there is to it:
+
+1) Write a grammar
+
+2) Write a tree-to-code function and call it on the grammar output.
+
 
 * * * *
 
