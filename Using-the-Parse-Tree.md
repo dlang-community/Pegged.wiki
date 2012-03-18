@@ -173,8 +173,28 @@ string toLaTeX(Output o)
 }
 ```
 
+Using this, `input` is transformed into LaTeX:
 
+```latex
+\documentclass{article}
+\begin{document}
+\section{This is the Title}
 
+A \emph{very} important introductory text.
+
+\subsection{A nice small section }
+
+And some text.
+
+\subsection{Another section }
+
+And a list:
+
+\begin{itemize}
+\item A
+\item B
+\end{itemize}\end{document}
+```
 
 * * * *
 
