@@ -39,13 +39,14 @@ ParseTree("JSON",
 Fusing Captures
 ---------------
 
-The `~` (tilde) operator concatenate an expression captures in one string. I chose it for its proximity with the equivalent D operator. It's useful when an expression would otherwise return a long list of individual parses, whereas you're interested only in the global result:
+The `~` (tilde) operator concatenates an expression's captures in one string. It was chosen for its proximity with the equivalent D operator. It's useful when an expression would otherwise return a long list of individual parses, whereas you're interested only in the global result:
 
 ```d
 mixin(grammar("
     # See the ':' before DoubleQuote
     # And the '~' before (Char*)
-    String <- :DoubleQuote ~(Char*) :DoubleQuote 
+    String <- :DoubleQuote ~(Char*) :DoubleQuote
+    Char <- !DoubleQuote . # Anything but a double quote
 "));
 ```
 
@@ -93,7 +94,7 @@ Semantic Actions
 Semantic actions are enclosed in curly braces and put behind the expression they act upon:
 
 ```
-XMLNode <- OpeningTag {OpAction} (Text / Node)* ClosingTag {CloseAction}
+XMLNode <- OpeningTag {OpeningAction} (Text / Node)* ClosingTag {ClosingAction}
 ```
 
 You can use any delegate from `Output` to `Output` as a semantic action. See [[Semantic Actions]].
@@ -126,8 +127,9 @@ For example:
 Number <~ Digit+
 Digit  <- [0-9]
 
+# Nested comments
 Comment <: "/*" (Comment / Text)* "*/"
-Text    <~ (!("/*"/"*/") .)*
+Text    <~ (!("/*"/"*/") .)* # Anything but begin/end markers
 ```
 
 That makes `Number` expression a bit more readable (if you use a font that rightly distinguishes between ~ and -, as GitHub does not really do...)
