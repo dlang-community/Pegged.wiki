@@ -14,8 +14,6 @@ The following pages will show you how to use **Pegged** to create grammars and p
 
 5) [[Using the Parse Tree]]
 
-6) [[Walking the Tree]]
-
 6) [[Extended PEG Syntax]]
 
 7) [[Parametrized Rules]]
