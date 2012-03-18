@@ -30,7 +30,7 @@ I'll see. You can find tree-related algorithms in another Github project of mine
 I admit that for now, from a parse tree, I either use a small, directed semantic action, tuned for a particular grammar (see [[Semantic Actions]]) or use a big `switch(p.name) { case "Expr": ... }` construct, as described in [[Compile-Time Parsing]].
 
 
-Next lesson: [[Extended PEG Syntax]]
+Next lesson: [[Walking the Tree]]
 
 
 * * * *
