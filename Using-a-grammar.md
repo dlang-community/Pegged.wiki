@@ -31,7 +31,7 @@ enum firstLine = line.parse(input[0]);
 pragma(msg, firstLine.capture); // CT message
 ```
 
-As you can see in the above example, the parsing, capture, input deconstruction and parse tree assembly are  all done at compile-time without any problem, thanks to D powerful CT evaluation capabilities. See [[Compile-Time Parsing]] for what can be done with it.
+As you can see in the above example, the parsing, capture, input deconstruction and parse tree assembly are  all done at compile-time without any problem, thanks to D powerful CT evaluation capabilities. See [[Generating Code]] for what can be done with it.
 
 The downside is that it's much slower than runtime parsing (more than one order of magnitude slower, in my own tests).
 
