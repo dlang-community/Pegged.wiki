@@ -5,8 +5,12 @@ Once a grammar is defined and a parse tree generated, how can it be used? We alr
 
 This is *exactly* what **Pegged** itself does with the input you give it.
 
+So, what's the difference with what we saw in lesson [[Using the Parse Tree]]?
 
-(to be continued)
+None whatsoever, except be sure to do everything at compile-time, since you cannot mix runtime strings in.
+
+
+
 
 
 * * * *
