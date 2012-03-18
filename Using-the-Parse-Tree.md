@@ -205,6 +205,16 @@ This is all there is to it:
 
 2) Write a tree-to-code function and call it on the grammar output.
 
+3) Success!
+
+In fact, I keep finding myself writing this kind of code. I might be seeing a pattern emerge, there.
+
+More Than Just Pushing Strings
+------------------------------
+
+Of course, the tree-walking function can do much more than concatenating strings. It could for example increment a counter each time a certain kind of node is found.
+
+If [[Semantic Actions]] are examples of *internal* actions (from `Output` to `Output`, used internally during the parsing process), the functions presented here are *external* actions. You can use them to construct any D value from the parse tree. 
 
 At Compile-Time?
 ----------------
