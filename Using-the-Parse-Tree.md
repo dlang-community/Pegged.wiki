@@ -42,6 +42,7 @@ Once you have a parse tree, an external function can be called to transform the 
 And so on... First, let's define a small grammar for such a wiki syntax:
 
 ```d
+a
 ```
 
 I'll use the following input:
@@ -68,6 +69,7 @@ And a list:
 Used on `input`, `Wiki` gives the following parse tree:
 
 ```d
+a
 ```
 
 Now, to generate the wanted LaTeX code, we will switch on the nodes names:
