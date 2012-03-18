@@ -206,6 +206,18 @@ This is all there is to it:
 2) Write a tree-to-code function and call it on the grammar output.
 
 
+At Compile-Time?
+----------------
+
+What's mightily cool with D is its powerful evaluation capabilities at compile-time. In fact *everything* I presented previously can be done at compile time:
+
+```d
+enum p = Document.parse(input); // CT-parsing
+enum code = toLaTeX(p); // CT-treewalking and transformation
+```
+
+I admit that for the previous example, it's in the vast 'fun-but-not-really-useful' category. But just think for a moment: given a flat input, **Pegged** create a structured entity (the parse tree) at compile-time and offered a transformation on it, at CT also. Which means it can be used to create D code... which can be fluidly mixed in D code. See [[Generating Code]] for more on that.
+
 * * * *
 
 Next lesson: [[Extended PEG Syntax]]
