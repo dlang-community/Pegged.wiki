@@ -13,8 +13,8 @@ Alpha      <- letter / Letter / '_'
 Digit      <- [0-9]
 Alphanum   <- Alpha / Digit
 
-Identifier <~ Alpha Alphanum*
-QualifiedIdentifier <~ Identifier ('.' Identifier)*
+Identifier <~ Alpha>Alphanum* # No space between Alpha and Alphanum
+QualifiedIdentifier <~ Identifier>('.'>Identifier)*
 
 Space   <- " "
 Blank   <- Space / '\t'
@@ -22,8 +22,8 @@ LF      <- '\n'
 CR      <- '\r'
 CRLF    <- "\r\n"
 EOL     <- CRLF / LF / CR
-Spacing <: (Blank / EOL)* 
-Spaces  <~ (Blank / EOL)*
+Spacing <: (Blank / EOL)*  # Drops captured spaces
+Spaces  <~ (Blank / EOL)*  # Keeps captured spaces
 
 DoubleQuote <- '"'
 Quote       <- "'"
