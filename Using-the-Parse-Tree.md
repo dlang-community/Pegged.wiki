@@ -27,11 +27,75 @@ Since parse trees are run-of-the-mill N-ary trees, I didn't add tree-walking alg
 
 I'll see. You can find tree-related algorithms in another Github project of mine: https://github.com/PhilippeSigaud/dranges (see for example https://github.com/PhilippeSigaud/dranges/blob/master/treerange.d)
 
-I admit that for now, from a parse tree, I either use a small, directed semantic action, tuned for a particular grammar (see [[Semantic Actions]]) or use a big `switch(p.name) { case "Expr": ... }` construct, as described in [[Compile-Time Parsing]].
+* * * *
 
+Once you have a parse tree, an external function can be called to transform the tree into user-defined input. Say for example we want a parser to transform a wiki-like syntax into LaTeX code:
+
+* From `===Title===` to `\section{Title}`
+
+* From `==Title==` to `\subsection{Title}`
+
+* From `_text_` to `\emph{text}`
+
+* From `* Text1 (LF) * Text2 (LF) * Text3(LF)` to `begin{itemize}\item Text1 \item Text2 \item Text3 \end{itemize}
+
+And so on... First, let's define a small grammar for such a wiki syntax:
+
+```d
+```
+
+I'll use the following input:
+
+```d
+enum input = "
+=== This is the Title===
+
+A _very_ important introductory text.
+
+== A nice small section ==
+
+And some text.
+
+== Another section ==
+
+And a list:
+
+* A
+* B
+";
+```
+
+Used on `input`, `Wiki` gives the following parse tree:
+
+```d
+```
+
+Now, to generate the wanted LaTeX code, we will switch on the nodes names:
+
+```d
+string toLaTeX(Output o)
+{
+    string parseToCode(ParseTree p)
+    {
+        string result;
+        switch(p.name)
+        {
+            case "Section":
+
+        }
+        return result;
+    }
+
+    return parseToCode(o.parseTree);
+}
+```
+
+(to be continued)
+
+
+* * * *
 
 Next lesson: [[Extended PEG Syntax]]
-
 
 * * * *
 
