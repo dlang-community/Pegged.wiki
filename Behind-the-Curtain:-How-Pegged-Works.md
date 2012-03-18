@@ -138,17 +138,20 @@ The only missing part is how to convert a *grammar-as-a-string* into the previou
 Since PEG come with their own PEG-defined grammar, bootstrapping was easy: I just ate my own dogfood and followed the process described in [[Compile-Time Parsing]]
 
 1) I encoded the PEG grammar as a string
+
 2) I generated the equivalent D code and dumped it in a module (see [[Grammar as Modules]])
+
 3) I added a semantic action (though they were not included in **Pegged** at this time, but the idea is the same) that took the new grammar `Output` and generated D code.
+
 4) small wrappers to simplify and user code, and voilà, a complete, extensible, easy to understand PEG grammar.
 
-The manual parser is still there, for my shame: it's `pegged.utils.manual`. The bootstrapping process was done in two steps: first with the standard PEG grammar (`pegged.utils.bootstrap`) and then with the [[Extended PEG Syntax]] **Pegged** uses (`pegged.utils.bootstrap2`).
+The manual parser is still there, for my shame: it's `pegged.utils.manual`. The bootstrapping process was done in two steps: first with the standard PEG grammar and then with the [[Extended PEG Syntax]] **Pegged** uses.
 
-When I add new functionalities in the **Pegged** grammar, I change the grammar in `pegged.utils.bootstrap2`, parse it with **Pegged** and dump the resulting *grammar-to-make-grammars* in a new file, that becomes the new `pegged.grammar`.
+When I add new functionalities in the **Pegged** grammar, I change the grammar in `pegged.utils.bootstrap`, parse it with **Pegged** and dump the resulting *grammar-to-make-grammars* in a new file, that becomes the new `pegged.grammar`.
 
 Yes, most of `pegged.grammar` was written by the D compiler, not by a human being. That's bootstrapping for you.
 
-That means you can do so also: I, say, you do not like the PEG way to denote rules: `ruleName <- Expression` and want an EBNF-like syntax: `ruleName := Expression`, just change the corresponding line in `pegged.utils.bootstrap2`:
+That means you can do so also: Say you do not like the PEG way to denote rules: `ruleName <- Expression` and want an EBNF-like syntax: `ruleName := Expression`, just change the corresponding line in `pegged.utils.bootstrap`:
 
 ```d
 Definition <- RuleName Arrow Expression
