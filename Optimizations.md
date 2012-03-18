@@ -4,7 +4,7 @@ Optimizations
 Big subject...
 
 
-I won't write here about **Pegged** internal optimizations since, as of this writing, there aren't many of them. **Pegged** simplify sequences and choices when they are one element or are sequences of sequences or choices or choices. That's about it.
+I won't write here about **Pegged** internal optimizations since, as of this writing, there aren't many of them. **Pegged** simplify sequences and choices when they have one element or are sequences of sequences or choices or choices. That's about it.
 
 The thematic of this page is more 'how can I make my grammar faster?'.
 
