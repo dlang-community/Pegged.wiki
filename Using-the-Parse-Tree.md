@@ -7,7 +7,7 @@ As you could see, there are a deliberately simple structure. There are not multi
 
 Since parse trees are structs, they are easy to use at compile-time (classes are a bit trickier for now, so I chose structs): you can iterate on them, search for specific nodes, delete nodes or simplify them, etc.
 
-See [[Semantic Actions]], [[User-Defined Parsers]] and [[Compile-Time Parsing]] for more on this.
+See [[Semantic Actions]], [[User-Defined Parsers]] and [[Generating Code]] for more on this.
 
 An `Output` contains a `ParseTree` member called `parseTree`. Since `Output` uses `alias this`, the parse tree is directly accessible:
 
