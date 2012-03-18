@@ -27,7 +27,9 @@ Since parse trees are run-of-the-mill N-ary trees, I didn't add tree-walking alg
 
 I'll see. You can find tree-related algorithms in another Github project of mine: https://github.com/PhilippeSigaud/dranges (see for example https://github.com/PhilippeSigaud/dranges/blob/master/treerange.d)
 
-* * * *
+
+Transforming Wiki Syntax into LaTeX Code
+----------------------------------------
 
 Once you have a parse tree, an external function can be called to transform the tree into user-defined input. Say for example we want a parser to transform a wiki-like syntax into LaTeX code:
 
