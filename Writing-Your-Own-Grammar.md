@@ -26,7 +26,7 @@ That means an arithmetic expression is first a list of additive terms:
 Arithmetic <- Add (("+"/"-") Add)*
 ```
 
-Notice how an `Arithmetic` can be only a lone `Add`, without any second member. This process will continue farther down:
+Notice how an `Arithmetic` can be a lone `Add`, without any second member. This process will continue farther down:
 
 ```
 Add <- Mul (("*"/"/"/"%") Mul)*
@@ -37,6 +37,22 @@ Unary <- "(" Arithmetic ")"  # Recursion
 ```
 
 Note how the lowest level ties it into a coherent whole: there is either an end case: `Number` or a branch going up to the higher level, namely `Arithmetic`, to allow nesting expression within expressions.
+
+
+The same process can be applied to logical (boolean) expression using || (or), && (and) and ! (not):
+
+```
+Logical <- OrExpr
+OrExpr <- AndExpr ("||" AndExpr)*
+AndExpr <- NotExpr ("&&" NotExpr)*
+NotExpr <- "!" Logical 
+         / Atom
+Atom <- ...
+```
+
+Where `Atom` is the atomic element in a boolean expression: identifiers, entire D expressions, what have you.
+
+
 
 -----------
 
