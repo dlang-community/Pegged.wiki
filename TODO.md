@@ -20,6 +20,8 @@ Infrastructure
 
 - Autosimplification of the parse tree: for any parse result with only one child, cut one level
 
+- Implement the four levels of encapsulation ([[Four Levels]])
+
 - Grammar optimization: inlining, for example
 
 - parse `wstring`s and `dstring`s
