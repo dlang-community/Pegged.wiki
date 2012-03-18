@@ -33,7 +33,7 @@ The only thing left is to modify the **Pegged** grammar to accept a new syntax t
 
 * * * *
 
-Next lesson [[Four Levels of Openness]]
+Next lesson [[Four Levels of Encapsulation]]
 
 * * * *
 
