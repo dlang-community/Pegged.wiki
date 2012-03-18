@@ -52,11 +52,11 @@ Atom <- ...
 
 Where `Atom` is the atomic element in a boolean expression: identifiers, entire D expressions, what have you.
 
-
+And here is an idea: these small boolean grammar could be parametrized on `Atom` and work on any kind of expression (see [[Parametrized Rules]], though there is no way to parametrized an entire grammar in **Pegged** right now).
 
 -----------
 
-Next Lesson:
+Next Lesson: [[Four Levels of Encapsulation]]
 
 -----------
 
