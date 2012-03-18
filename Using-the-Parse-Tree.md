@@ -39,7 +39,7 @@ Once you have a parse tree, an external function can be called to transform the 
 
 * From `_text_` to `\emph{text}`
 
-* From `* Text1 (LF) * Text2 (LF) * Text3(LF)` to `begin{itemize}\item Text1 \item Text2 \item Text3 \end{itemize}
+* From `* Text1 (LF) * Text2 (LF) * Text3(LF)` to `begin{itemize}\item Text1 \item Text2 \item Text3 \end{itemize}`
 
 And so on... First, let's define a small grammar for such a wiki syntax:
 
@@ -51,12 +51,12 @@ Element  <- Section
           / List
           / Text
 
-Section     <- SEC Title SEC
-Subsection  <- SUBSEC Title SUBSEC
+Section     <- :SEC    Title :SEC
+Subsection  <- :SUBSEC Title :SUBSEC
 Title       <~ (!(SUBSEC / SEC)>.)*
-Emph        <- EMPH Text EMPH
+Emph        <- :EMPH Text :EMPH
 List        <- ListElement+
-ListElement <- LIST (!EOL>.)*>EOL
+ListElement <- :LIST (!EOL>.)*>EOL
 Text        <~ (!MARKUP>.)*
 
 MARKUP <- SUBSEC / SEC / EMPH / LIST
@@ -97,27 +97,35 @@ And a list:
 
 Used on `input`, `Document` gives the following parse tree (just do `writeln(Document.parse(input));`:
 
-```d
-Document: ["\n", "===", "This is the Title", "===", "\n\nA ", "_", "very", "_", " important introductory text.\n\n", "==", "A nice small section ", "==", "\n\nAnd some text.\n\n", "==", "Another section ", "==", "\n\nAnd a list:\n\n", "*", "A", "\n", "*", "B", "\n"]
+```
+Document: ["\n", "This is the Title", "\n\nA ", "very", " important introductory text.\n\n", "A nice small section ", "\n\nAnd some text.\n\n", "Another section ", "\n\nAnd a list:\n\n", "A", "\n", "B", "\n"]
   Element: ["\n"]
       Text: ["\n"]
-  Element: ["===", "This is the Title", "==="]
-      Section: ["===", "This is the Title", "==="]
-          SEC: ["==="]
+  Element: ["This is the Title"]
+      Section: ["This is the Title"]
           Title: ["This is the Title"]
-          SEC: ["==="]
   Element: ["\n\nA "]
       Text: ["\n\nA "]
-  Element: ["_", "very", "_"]
-      Emph: ["_", "very", "_"]
-          EMPH: ["_"]
+  Element: ["very"]
+      Emph: ["very"]
           Text: ["very"]
-          EMPH: ["_"]
   Element: [" important introductory text.\n\n"]
-(...)
+      Text: [" important introductory text.\n\n"]
+  Element: ["A nice small section "]
+      Subsection: ["A nice small section "]
+          Title: ["A nice small section "]
+  Element: ["\n\nAnd some text.\n\n"]
+      Text: ["\n\nAnd some text.\n\n"]
+  Element: ["Another section "]
+      Subsection: ["Another section "]
+          Title: ["Another section "]
+  Element: ["\n\nAnd a list:\n\n"]
+      Text: ["\n\nAnd a list:\n\n"]
+  Element: ["A", "\n", "B", "\n"]
+      List: ["A", "\n", "B", "\n"]
+          ListElement: ["A", "\n"]
+          ListElement: ["B", "\n"]
 ```
-
-And so on. 
 
 Now, to generate the wanted LaTeX code, we will switch on the nodes names and use a D inner function to recurse on the tree elements:
 
@@ -137,15 +145,15 @@ string toLaTeX(Output o)
                 return parseToCode(p.children[0]); // one child only
             case "Section":
                 return "\n\\section{" 
-                       ~ p.capture[1] // second capture: title
+                       ~ p.capture[0] // the capture contains the title
                        ~ "}\n";
             case "Subsection":
                 return "\n\\subsection{" 
-                       ~ p.capture[1] // second capture: title
+                       ~ p.capture[0] // the capture contains the title
                        ~ "}\n"; 
             case "Emph":
                 return "\\emph{" 
-                       ~ p.capture[1] // second capture: text to emphasize
+                       ~ p.capture[0] // the capture contains the text to emphasize
                        ~ "}";
             case "List":
                 string result = "\n\\begin{itemize}\n";
@@ -153,7 +161,7 @@ string toLaTeX(Output o)
                     result ~= parseToCode(child);
                 return result ~ "\n\\end{itemize}\n";
             case "ListElement":
-                return "\\item " ~ p.capture[1] ~ "\n";
+                return "\\item " ~ p.capture[0] ~ "\n";
             case "Text":
                 return p.capture[0];
             default:
