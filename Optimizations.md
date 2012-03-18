@@ -25,4 +25,4 @@ mixin
 
 [[Pegged Tutorial]]
 
-[[Pegged]]
+[[Home]]
