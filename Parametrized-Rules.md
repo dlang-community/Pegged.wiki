@@ -59,7 +59,7 @@ World");
 assert(p.capture[0] == "Hello");
 ```
 
-That also means it's possible to define parametrized rule with different arities (number of args):
+That also means it's possible to define parametrized rules with different arities (number of args):
 
 ```d
 List(Elem, Sep) <- Elem (Sep Elem)*
