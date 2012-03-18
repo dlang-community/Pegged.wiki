@@ -26,8 +26,8 @@ The following pages will show you how to use **Pegged** to create grammars and p
 
 11) [[User-Defined Parsers]]
 
-12) [[Four Levels of Openness]]
+12) [[Four Levels of Encapsulation]]
 
 13) [[Behind the Curtain: How Pegged Works]]
 
-14) [[Optimizations]] (todo)
+14) [[Optimizations]]
