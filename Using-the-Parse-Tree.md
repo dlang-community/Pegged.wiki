@@ -42,8 +42,35 @@ Once you have a parse tree, an external function can be called to transform the 
 And so on... First, let's define a small grammar for such a wiki syntax:
 
 ```d
-a
+Document <- Element*
+Element  <- Section 
+          / Subsection
+          / Emph
+          / List
+          / Text
+
+Section     <- SEC Title SEC
+Subsection  <- SUBSEC Title SUBSEC
+Title       <~ (!(SUBSEC / SEC)>.)*
+Emph        <- EMPH Text EMPH
+List        <- ListElement+
+ListElement <- LIST (!EOL>.)*>EOL
+Text        <~ (!MARKUP>.)*
+
+MARKUP <- SUBSEC / SEC / EMPH / LIST
+SEC    <- "==="
+SUBSEC <- "=="
+EMPH   <- "_"
+LIST   <- "*"
 ```
+
+A wiki document is a bunch of elements, which can be any of (sections, subsection, ...). I put the markup elements in a different part of the grammar instead of inlining them to allow for an easier extension: if you decide that list can be marked by `+` and `-` also, just change `LIST` to:
+
+```
+LIST <- "*" / "+" / "-"
+```
+
+The previous grammar uses some **pegged**-specific PEG extensions showed here: [[Extended PEG Syntax]], to simplify the output.
 
 I'll use the following input:
 
@@ -66,33 +93,77 @@ And a list:
 ";
 ```
 
-Used on `input`, `Wiki` gives the following parse tree:
+Used on `input`, `Document` gives the following parse tree (just do `writeln(Document.parse(input));`:
 
 ```d
-a
+Document: ["\n", "===", "This is the Title", "===", "\n\nA ", "_", "very", "_", " important introductory text.\n\n", "==", "A nice small section ", "==", "\n\nAnd some text.\n\n", "==", "Another section ", "==", "\n\nAnd a list:\n\n", "*", "A", "\n", "*", "B", "\n"]
+  Element: ["\n"]
+      Text: ["\n"]
+  Element: ["===", "This is the Title", "==="]
+      Section: ["===", "This is the Title", "==="]
+          SEC: ["==="]
+          Title: ["This is the Title"]
+          SEC: ["==="]
+  Element: ["\n\nA "]
+      Text: ["\n\nA "]
+  Element: ["_", "very", "_"]
+      Emph: ["_", "very", "_"]
+          EMPH: ["_"]
+          Text: ["very"]
+          EMPH: ["_"]
+  Element: [" important introductory text.\n\n"]
+(...)
 ```
 
-Now, to generate the wanted LaTeX code, we will switch on the nodes names:
+And so on. 
+
+Now, to generate the wanted LaTeX code, we will switch on the nodes names and use a D inner function to recurse on the tree elements:
 
 ```d
 string toLaTeX(Output o)
 {
     string parseToCode(ParseTree p)
     {
-        string result;
         switch(p.name)
         {
+            case "Document":
+                string result = "\\documentclass{article}\n\\begin{document}\n";
+                foreach(child; p.children) // child is a ParseTree
+                    result ~= parseToCode(child);
+                return result ~ "\\end{document}\n";
+            case "Element":
+                return parseToCode(p.children[0]); // one child only
             case "Section":
-
+                return "\n\\section{" 
+                       ~ p.capture[1] // second capture: title
+                       ~ "}\n";
+            case "Subsection":
+                return "\n\\subsection{" 
+                       ~ p.capture[1] // second capture: title
+                       ~ "}\n"; 
+            case "Emph":
+                return "\\emph{" 
+                       ~ p.capture[1] // second capture: text to emphasize
+                       ~ "}";
+            case "List":
+                string result = "\n\\begin{itemize}\n";
+                foreach(child; p.children)
+                    result ~= parseToCode(child);
+                return result ~ "\n\\end{itemize}\n";
+            case "ListElement":
+                return "\\item " ~ p.capture[1] ~ "\n";
+            case "Text":
+                return p.capture[0];
+            default:
+                return "";
         }
-        return result;
     }
 
     return parseToCode(o.parseTree);
 }
 ```
 
-(to be continued)
+
 
 
 * * * *
