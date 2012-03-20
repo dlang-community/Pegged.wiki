@@ -41,7 +41,7 @@ auto parseTree2 = Expr.parse(" 0 + 123 - 456 ");
 assert(parseTree2.capture == ["0", "+", "123", "-", "456"]);
 ```
 
-By default, the grammars are space-sensitive (spaces are not silently consumed), because doing otherwise introduced lots of subtle bugs everywhere in my grammars. Use the 'space-arrow' (`< `) to create a space-consuming rule (see [[PEG Extensions]])
+By default, the grammars are space-sensitive (spaces are not silently consumed), because doing otherwise introduced lots of subtle bugs everywhere in my grammars. Use the 'space-arrow' (`< `) to create a space-consuming rule (see [[Extended PEG Syntax]])
 
 Tutorial
 --------
