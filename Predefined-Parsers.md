@@ -13,8 +13,8 @@ Alpha      <- letter / Letter / '_'
 Digit      <- [0-9]
 Alphanum   <- Alpha / Digit
 
-Identifier <~ Alpha>Alphanum* # No space between Alpha and Alphanum
-QualifiedIdentifier <~ Identifier>('.'>Identifier)*
+Identifier <~ Alpha Alphanum*
+QualifiedIdentifier <~ Identifier ('.' Identifier)*
 
 Space   <- " "
 Blank   <- Space / '\t' / '\v' / '\b' / '\a'
