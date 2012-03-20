@@ -17,13 +17,12 @@ Identifier <~ Alpha>Alphanum* # No space between Alpha and Alphanum
 QualifiedIdentifier <~ Identifier>('.'>Identifier)*
 
 Space   <- " "
-Blank   <- Space / '\t'
+Blank   <- Space / '\t' / '\v' / '\b' / '\a'
 LF      <- '\n'
 CR      <- '\r'
 CRLF    <- "\r\n"
 EOL     <- CRLF / LF / CR
 Spacing <: (Blank / EOL)*  # Drops captured spaces
-Spaces  <~ (Blank / EOL)*  # Keeps captured spaces
 
 DoubleQuote <- '"'
 Quote       <- "'"
