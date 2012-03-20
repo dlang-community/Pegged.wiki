@@ -134,7 +134,30 @@ Text    <~ (!("/*"/"*/") .)* # Anything but begin/end markers
 
 That makes `Number` expression a bit more readable (if you use a font that rightly distinguishes between ~ and -, as GitHub does not really do...)
 
+Space Arrow
+-----------
 
+There is another kind of space-level rule, it's the 'space arrow', just using `< ` as an arrow. Instead of then treating the parsing expression as a standard non-space-consuming PEG sequence, it will consume spaces between elements.
+
+So, given:
+
+```
+Rule1 <- A B C
+Rule2 <  A B C
+
+A <- 'a'
+B <- 'b'
+C <- 'c'
+```
+
+`Rule1` will parse `"abc"` but not `"a   b c"`, where `Rule2` will parse the two inputs (and will output a parse tree holding only an `A` node, a `B` and a `C`, no space node.
+
+The space-consuming is done by the predefined `Spacing` parser (see [[Predefined Parsers]]), which munches blank chars, tabs and co and line terminators.
+
+As a TODO, I plan to let the user define its own `Space` parser (that could for example consume both spaces and comments, as is done in the PEG grammar itself), which the space-sequence would call behind the scene. That way, the space consuming could be customized for each grammar. **Pegged** is not there yet.
+
+
+* * * *
 Next lesson: [[Parametrized Rules]]
 
 * * * *
