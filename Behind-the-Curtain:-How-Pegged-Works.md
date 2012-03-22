@@ -4,9 +4,9 @@ Behind the Curtain: How Pegged Works
 Plumbing
 --------
 
-Basically, **Pegged** constructs [expression templates](http://www10.informatik.uni-erlangen.de/~pflaum/pflaum/ProSeminar/exprtmpl.html) to associate parsers together according to PEG rules. That is to say, `a b / c` is rewritten as `Or!(Seq!(a,b), c)`. By the way, you _can_ assemble **Pegged**  parsers in this way, if you want to. Just import `pegged.peg` (where they are defined) and play. No need for the `pegged.grammar` module. This is what most C++ PEG library do: they give you a  collection of parsers which you can link together to construct complicated expressions.
+Basically, **Pegged** constructs [expression templates](http://www10.informatik.uni-erlangen.de/~pflaum/pflaum/ProSeminar/exprtmpl.html) to associate parsers together according to PEG rules. That is to say, `a b / c` is rewritten as `Or!(Seq!(a,b), c)`. By the way, you _can_ assemble **Pegged**  parsers in this way, if you want to. Just import `pegged.peg` (where they are defined) and play. No need for the `pegged.grammar` module. This is what most C++ PEG library do: they give you a  collection of parsers which you can link together to construct complicated expressions. Just for fun, I did the same for types once, see [this module](http://svn.dsource.org/projects/dranges/trunk/dranges/docs/typepattern.html)). 
 
-I did the same for types once, see [this module](http://svn.dsource.org/projects/dranges/trunk/dranges/docs/typepattern.html). The power is the same than for **Pegged**, it's just expression rapidly become unreadable:
+The power is the same than for **Pegged**, it's just that expressions rapidly become unreadable:
 
 ```d
 (a b c / (d !e f))+
