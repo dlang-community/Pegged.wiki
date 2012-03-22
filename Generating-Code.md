@@ -55,6 +55,8 @@ I'll concentrate on steps 1), 3) and 4).
 
 If you look into `pegged.grammar`, you'll find the `PEGtoCode` function.
 
+(*to be continued*)
+
 
 * * * *
 
