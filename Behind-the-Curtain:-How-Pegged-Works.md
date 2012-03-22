@@ -139,7 +139,7 @@ Since PEG come with their own PEG-defined grammar, bootstrapping was easy: I jus
 
 1) I encoded the PEG grammar as a string
 
-2) I generated the equivalent D code and dumped it in a module (see [[Grammars as Modules]])
+2) I generated the equivalent D code and dumped it in a module (see [[Grammars as D Modules]])
 
 3) I added a semantic action (though they were not included in **Pegged** at this time, but the idea is the same) that took the new grammar `Output` and generated D code.
 
