@@ -1,6 +1,8 @@
 Parse Trees
 ===========
 
+(*To update: write something about indices/lines/cols*)
+
 In **Pegged**, a parse tree is a very simple recursive struct:
 
 ```d
@@ -14,7 +16,7 @@ struct ParseTree
 }
 ```
 
-`name` contains the name of the rule that created the node. "Expr", "line", etc. It's useful to switch on nodes to generate D code, see [[Compile-Time Parsing]].
+`name` contains the name of the rule that created the node. "Expr", "line", etc. It's useful to switch on nodes to generate D code, see [[Generating Code]].
 
 `success` indicates whether or not the parse was successful.
 
