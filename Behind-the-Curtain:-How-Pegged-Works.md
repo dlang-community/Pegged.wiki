@@ -135,11 +135,11 @@ Bootstrapping
 
 The only missing part is how to convert a *grammar-as-a-string* into the previous expression templates. Initially, it was done 'manually', so to speak: a specialized function took the input string and parsed it (with *many* bugs) to produce D code. So, given `"A <- B C / D"`, it recognized the `<-` as a rule definition marker, tokenized `B C / D` into `["B", "C", "OR", "D"] and transformed it into `"Or!(Seq!(B, C), D)"`. The final string, `"class A : Or!(Seq!(B,C),D) { static Output parse(Input) { ... }}"` could be mixed in user code, as is the case right now.
 
-Since PEG come with their own PEG-defined grammar, bootstrapping was easy: I just ate my own dogfood and followed the process described in [[Compile-Time Parsing]]
+Since PEG come with their own PEG-defined grammar, bootstrapping was easy: I just ate my own dogfood and followed the process described in [[Generating Code]]
 
 1) I encoded the PEG grammar as a string
 
-2) I generated the equivalent D code and dumped it in a module (see [[Grammar as Modules]])
+2) I generated the equivalent D code and dumped it in a module (see [[Grammars as Modules]])
 
 3) I added a semantic action (though they were not included in **Pegged** at this time, but the idea is the same) that took the new grammar `Output` and generated D code.
 
@@ -171,6 +171,7 @@ DefSymb <- ":="
 
 And presto, you have your own *grammar-to-make-grammars* to play with.
 
+* * * *
 
 Next Lesson : [[Optimizations]]
 
