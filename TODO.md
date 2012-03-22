@@ -12,11 +12,11 @@ New parsers
 Infrastructure
 --------------
 
-- Add a BeginPos and EndPos member to any parse result (line/col)
+- (DONE) Add a BeginPos and EndPos member to any parse result (line/col)
 
 - Make rule names enumerated results to use `final switch` on them
 
-- Use indices internally
+- (DONE) Use indices internally
 
 - Autosimplification of the parse tree: for any parse result with only one child, cut one level
 
@@ -32,9 +32,9 @@ Infrastructure
 
 - Better rules to control the parse tree: right now, the 'fuse' (~) and 'discard' (:) rules are there. Maybe something to tell the grammar to simplify a branch or using a policy for the parse tree construction and the level of simplification before presenting it to the user.
 
-- A way to indicate rule-level space sensitivity.
+- (DONE) A way to indicate rule-level space sensitivity.
 
-- Right now, grammars are 'open' in that you cannot defined multiple rules with the same name in the same module. Use D modules to, well, do modularization of your code. But I intend to put different levels of 'openness'. See [[Four Levels of Encapsulation]]. You can use qualified identifiers for the rules names, though.
+- (DONE, but differently) Right now, grammars are 'open' in that you cannot defined multiple rules with the same name in the same module. Use D modules to, well, do modularization of your code. But I intend to put different levels of 'openness'. See [[Four Levels of Encapsulation]]. You can use qualified identifiers for the rules names, though.
 
 Documentation
 -------------
@@ -43,7 +43,7 @@ Documentation
 
 - Explain the D grammar
 
-- Explain how to do compile-time parsing and tree-walking
+- (DONE) Explain how to do compile-time parsing and tree-walking
 
-- Example on how to generate code/string
+- (DONE) Example on how to generate code/string
 
