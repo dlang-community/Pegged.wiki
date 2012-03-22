@@ -1,7 +1,9 @@
 The Four Levels of Encapsulation
 ================================
 
-OK, this is *not* implemented right now.
+OK, this is *not* implemented right now, because I played with it in a branch and found it was not such a good idea.
+
+Here is the original idea:
 
 I want to let a grammar define encapsulation (for want of a better word). Let me explain:
 
@@ -34,6 +36,32 @@ enum p3 = Rule1.parse(input); // NOK!
 enum p4 = MyGrammar2.parse(input); // OK, the only call possible for a sealed grammar
 enum p5 = MyGrammar2.Rule3.parse(input); // NOK!
 ```
+
+What is Really Implemented
+--------------------------
+
+After playing for a while with the previous idea, I found out it was not so handy on real grammars. What I implemented is named grammars. A grammar can have a name, which is an identifier on the first line, followed by a colon:
+
+```
+MyGramm:
+A <- Some Rule
+B <- Another Rule
+```
+
+The rules are then enclosed in a `MyGramm` class, which inherits from `Parser`. As such, it's a Parser also and can be called by other grammars. Inner rules can be called with `MyGramm.A`. It's very near what is called a 'closed' grammar further up the page.
+
+When parsing on `MyGramm`, the first inner rule is considered the root rule (as is usually the case in PEGs) and called on the input. So `MyGramm.parse(input)` is equivalent to `MyGramm.A.parse(input)`.
+
+When a grammar is anonymous, the enclosing class is *still* created, but its name is the root rule name. So all the grammars presented in this tutorial (which are all anonymous) can still be used unchanged (whew!).
+
+The only change that entails is that for:
+
+```
+A <- Some Rule
+B <- Another Rule
+```
+
+Calling `B` directly is not possible anymore, you *must* use `A.B.parse(input)`.
 
 * * * *
 
