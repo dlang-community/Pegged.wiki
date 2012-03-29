@@ -49,6 +49,17 @@ Tutorial
 
 Here is a [[Pegged Tutorial]]. It's about 15 lessons gradually introducing **Pegged** features.
 
+As a Library
+------------
+
+The only modules you need are `pegged.peg`, `pegged.grammar` and `pegged.utils.associative`. To compile **Pegged** as a library, do:
+
+```
+>  dmd -lib -oflibpegged.a pegged/peg.d pegged/grammar.d pegged/utils/associative.d
+```
+
+(FWIW, I use `rdmd` personally)
+
 Features
 --------
 
