@@ -36,3 +36,5 @@ Expr: [[index: 0, line: 0, col: 0] - [index: 17, line: 0, col: 17]]["1", "+", "2
                   Number: [[index: 16, line: 0, col: 16] - [index: 17, line: 0, col: 17]]["6"]
 "
 ```
+
+As you can see, even with a simple grammar, a parse tree can become a big beast quite rapidly. See [[PEG Extensions]] to learn how to drop from branches.
