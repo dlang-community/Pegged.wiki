@@ -4,7 +4,7 @@ The grammar is the same than the one in `pegged.examples.arithmetic`.
 
 ```d
 // Expr.parse("1 + 2 - (3*x-5)*6");
-Parse output: success
+"Parse output: success
 named captures: []
 position: [index: 17, line: 0, col: 17]
 parse tree:
@@ -34,4 +34,5 @@ Expr: [[index: 0, line: 0, col: 0] - [index: 17, line: 0, col: 17]]["1", "+", "2
           MulExpr: [[index: 15, line: 0, col: 15] - [index: 17, line: 0, col: 17]]["*", "6"]
               Primary: [[index: 16, line: 0, col: 16] - [index: 17, line: 0, col: 17]]["6"]
                   Number: [[index: 16, line: 0, col: 16] - [index: 17, line: 0, col: 17]]["6"]
+"
 ```
