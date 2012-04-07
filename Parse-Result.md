@@ -2,7 +2,7 @@ Here is the parse tree resulting from the main page grammar:
 
 The grammar is the same than the one in `pegged.examples.arithmetic`.
 
-```
+```d
 // Expr.parse("1 + 2 - (3*x-5)*6");
 Parse output: success
 named captures: []
