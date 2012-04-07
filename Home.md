@@ -42,6 +42,8 @@ auto parseTree2 = Expr.parse(" 0 + 123 - 456 ");
 assert(parseTree2.capture == ["0", "+", "123", "-", "456"]);
 ```
 
+Even for such a simple grammar and such a simple expression, the resulting parse tree is a bit long to be shown here. See [the result here](https://github/PhilippeSigaud/Pegged/wiki/Parse-Result)
+
 By default, the grammars are space-sensitive (spaces are not silently consumed), because doing otherwise introduced lots of subtle bugs everywhere in my grammars. Use the 'space-arrow' (`< `) to create a space-consuming rule (see [[Extended PEG Syntax]])
 
 Tutorial
