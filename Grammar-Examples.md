@@ -12,7 +12,7 @@ These grammars have about a dozen rules (say, from 5 to 20 rules):
 
 * [numbers.d](https://github.com/PhilippeSigaud/Pegged/blob/master/pegged/examples/numbers.d). Parses different kind of numbers: integral, floating point, hexadecimal.
 
-* [csv.d](https://github.com/PhilippeSigaud/Pegged/blob/master/pegged/examples/csv.d). Comma-separated values, in files. **TODO : add unit tests.**
+* [csv.d](https://github.com/PhilippeSigaud/Pegged/blob/master/pegged/examples/csv.d). Comma-separated values, in files.
 
 * [json.d](https://github.com/PhilippeSigaud/Pegged/blob/master/pegged/examples/json.d). The standard JSON grammar, taken from [http://json.org]. Only 12 rules!
 
