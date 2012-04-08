@@ -62,7 +62,7 @@ colOpt <- nucleotide+
 "));
 ``` 
 
-And bang, your grammar is there. See [[Using a Grammar]] to continue.
+And bang, your grammar is there. See [[Using a Grammar]] to continue. You can also have a look at the [[Grammar Examples]].
 
 
 * * * *
