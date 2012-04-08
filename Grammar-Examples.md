@@ -34,7 +34,7 @@ Large grammars:
 
 I'll call *large* grammars that have hundreds of rules:
 
-* [dgrammar.d](https://github.com/PhilippeSigaud/Pegged/blob/master/pegged/examples/dgrammar.d). **DO NOT USE:** it's a first pass through the http://dlang.org online spec. It's about 500 rules long! **Pegged** generates the module in a few seconds alright, but the resulting module do not compile any more (it used to) :-( I'll have to dismantle the beast and test it part by part. But I'll do the C grammar first.
+* [dgrammar.d](https://github.com/PhilippeSigaud/Pegged/blob/master/pegged/examples/dgrammar.d). **DO NOT USE:** it's a first pass through the http://dlang.org online spec. It's about 500 rules long! **Pegged** generates the module in a few seconds alright, but the resulting module does not compile any more (it used to with the first Github commits) :-( I'll have to dismantle the beast and test it part by part. But I'll do the C grammar first.
 
 
 To Be Added:
