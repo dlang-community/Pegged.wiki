@@ -24,11 +24,11 @@ Infrastructure
 
 - parse `wstring`s and `dstring`s
 
-- Add unit-tests. I tend to write docs and unittests as I go, D making that so easy. **Pegged** is an exception, which I'll kill with extreme prejudice.
+- (PARTIALLY DONE) Add unit-tests. I tend to write docs and unittests as I go, D making that so easy. **Pegged** is an exception, which I'll kill with extreme prejudice.
 
 - Directly reading a grammar from a file.
 
-- A better error reporting would be good. Maybe with threading some error stack.
+- (DONE, sort of) A better error reporting would be good. Maybe with threading some error stack.
 
 - Better rules to control the parse tree: right now, the 'fuse' (~) and 'discard' (:) rules are there. Maybe something to tell the grammar to simplify a branch or using a policy for the parse tree construction and the level of simplification before presenting it to the user.
 
