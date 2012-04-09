@@ -107,9 +107,7 @@ The characters `-` (dash), `[` (opening square brackets) and `]` (closing square
 
 * `[+\-]` Escape '-'
 
-* [-\[\]] Escape '-', '[' and ']' (example deliberately left as 'non-code' (pb in Markdown syntax?)
-
-* `[\\\-]`  Matches '\' and '-'
+* `[-\\\]]` Matches '-', `\` and ']' (example deliberately left as 'non-code' (pb in Markdown syntax?)
 
 * `[\r\n\t]` Standard escapes are there, too.
 
