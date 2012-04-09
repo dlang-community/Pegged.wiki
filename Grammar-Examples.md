@@ -31,7 +31,7 @@ These are intermediate grammars. They have about 20 - 100 rules.
 
 * [markdown.d](https://github.com/PhilippeSigaud/Pegged/blob/master/pegged/examples/markdown.d). The markdown language grammar. The PEG file comes from [this Github project](https://github.com/jgm/peg-markdown). You can find the official *description* of Markdown syntax [here](http://daringfireball.net/projects/markdown/syntax). **TODO: add unit tests**.
 
-* [c.d]((https://github.com/PhilippeSigaud/Pegged/blob/master/pegged/examples/c.d). A simple C grammar, most probably full of bugs. I'll change some rule structure as time permit (for example, `JumpStatement` is too wide for my taste). Btw, that's about 50 rules.
+* [c.d](https://github.com/PhilippeSigaud/Pegged/blob/master/pegged/examples/c.d). A simple C grammar, most probably full of bugs. I'll change some rule structure as time permit (for example, `JumpStatement` is too wide for my taste). Btw, that's about 50 rules.
 
 * [oberon2.d](https://github.com/PhilippeSigaud/Pegged/blob/master/pegged/examples/oberon2.d). The Oberon-2 programming language grammar. This grammar was written by Bjoern Lietz-Spendig. You can fin the Oberon-2 description [here](http://www-vs.informatik.uni-ulm.de:81/projekte/Oberon-2.Report/index.html).
 
