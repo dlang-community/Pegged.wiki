@@ -19,7 +19,6 @@ mixin(grammar("
     Pair   <- String :':' Value
 
     # Rest of JSON grammar ...
-
 "));
 ```
 
@@ -108,7 +107,7 @@ The characters `-` (dash), `[` (opening square brackets) and `]` (closing square
 
 * `[+\-]` Escape '-'
 
-* `[-\[\]]` Escape '-', '[' and ']'
+* [-\[\]] Escape '-', '[' and ']' (example deliberately left as 'non-code' (pb in Markdown syntax?)
 
 * `[\\\-]`  Matches '\' and '-'
 
