@@ -14,7 +14,7 @@ These grammars have about a dozen rules (say, from 5 to 20 rules):
 
 * [strings.d](https://github.com/PhilippeSigaud/Pegged/blob/master/pegged/examples/strings.d). Parses double-quoted strings. An example of how to do escaping and looking for an end marker.
 
-* [parameterized.d](https://github.com/PhilippeSigaud/Pegged/blob/master/pegged/examples/parameterized.d). Examples of parameterized rules, as described on the [[Parameterized Rules]] page.  
+* [parameterized.d](https://github.com/PhilippeSigaud/Pegged/blob/master/pegged/examples/parameterized.d). Examples of parameterized rules, as described on the [[Parametrized Rules]] page.  
 
 * [csv.d](https://github.com/PhilippeSigaud/Pegged/blob/master/pegged/examples/csv.d). Comma-separated values, in files.
 
@@ -22,7 +22,7 @@ These grammars have about a dozen rules (say, from 5 to 20 rules):
 
 * [PEG.d](https://github.com/PhilippeSigaud/Pegged/blob/master/pegged/examples/PEG.d) the basic PEG grammar, as described by [Ford](http://bford.info/pub/lang/peg).
 
-* [PEGGED.d](https://github.com/PhilippeSigaud/Pegged/blob/master/pegged/examples/PEGGED.d) the somewhat extended PEG grammar used by **Pegged** itself, as described in [[Extended PEG Grammar]].
+* [PEGGED.d](https://github.com/PhilippeSigaud/Pegged/blob/master/pegged/examples/PEGGED.d) the somewhat extended PEG grammar used by **Pegged** itself, as described in [[Extended PEG Syntax]].
 
 Medium-size Grammars:
 ---------------------
