@@ -16,6 +16,10 @@ These grammars have about a dozen rules (say, from 5 to 20 rules):
 
 * [json.d](https://github.com/PhilippeSigaud/Pegged/blob/master/pegged/examples/json.d). The standard JSON grammar, taken from [http://json.org]. Only 12 rules!
 
+* [PEG.d](https://github.com/PhilippeSigaud/Pegged/blob/master/pegged/examples/PEG.d) the basic PEG grammar, as described by [Ford](http://bford.info/pub/lang/peg).
+
+* [PEGGED.d](https://github.com/PhilippeSigaud/Pegged/blob/master/pegged/examples/PEGGED.d) the somewhat extended PEG grammar used by **Pegged** itself, as described in [[Extended PEG Grammar]].
+
 Medium-size Grammars:
 ---------------------
 
