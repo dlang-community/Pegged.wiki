@@ -104,13 +104,15 @@ Range of Chars Extension
 
 The characters `-` (dash), `[` (opening square brackets) and `]` (closing square bracket) have special meaning in char ranges (the `[a-z]` syntax). In **Pegged** they can be escaped with `\` to represent themselves. As usual, `\` is thus `\\`. Use them like this:
 
-```
-[-+]     # '-' in first position is OK. Already possible in PEG. 
-[+\-]    # Escape '-'
-[-\[\]]  # Escape '-', '[' and ']'
-[\\\-]   # Matches '\' and '-'
-[\r\n\t] # Standard escapes are there, too.
-```
+* `[-+]`   '-' in first position is OK. Already possible in PEG. 
+
+* `[+\-]` Escape '-'
+
+* `[-\[\]]` Escape '-', '[' and ']'
+
+* `[\\\-]`  Matches '\' and '-'
+
+* `[\r\n\t]` Standard escapes are there, too.
 
 Also, the char semantics were extended to deal with Unicode characters (and not only UTF-8). Basic PEG allows a char to be represented as an ASCII octal sequence: `\040`. **Pegged** also recognizes:
 
