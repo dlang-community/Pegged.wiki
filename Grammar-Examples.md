@@ -14,7 +14,7 @@ These grammars have about a dozen rules (say, from 5 to 20 rules):
 
 * [csv.d](https://github.com/PhilippeSigaud/Pegged/blob/master/pegged/examples/csv.d). Comma-separated values, in files.
 
-* [json.d](https://github.com/PhilippeSigaud/Pegged/blob/master/pegged/examples/json.d). The standard JSON grammar, taken from [http://json.org]. Only 12 rules!
+* [json.d](https://github.com/PhilippeSigaud/Pegged/blob/master/pegged/examples/json.d). The standard JSON grammar, taken from [json.org](http://json.org). Only 12 rules!
 
 * [PEG.d](https://github.com/PhilippeSigaud/Pegged/blob/master/pegged/examples/PEG.d) the basic PEG grammar, as described by [Ford](http://bford.info/pub/lang/peg).
 
