@@ -12,6 +12,10 @@ These grammars have about a dozen rules (say, from 5 to 20 rules):
 
 * [numbers.d](https://github.com/PhilippeSigaud/Pegged/blob/master/pegged/examples/numbers.d). Parses different kind of numbers: integral, floating point, hexadecimal.
 
+* [strings.d](https://github.com/PhilippeSigaud/Pegged/blob/master/pegged/examples/strings.d). Parses double-quoted strings. An example of how to do escaping and looking for an end marker.
+
+* [parameterized.d](https://github.com/PhilippeSigaud/Pegged/blob/master/pegged/examples/parameterized.d). Examples of parameterized rules, as described on the [[Parameterized Rules]] page.  
+
 * [csv.d](https://github.com/PhilippeSigaud/Pegged/blob/master/pegged/examples/csv.d). Comma-separated values, in files.
 
 * [json.d](https://github.com/PhilippeSigaud/Pegged/blob/master/pegged/examples/json.d). The standard JSON grammar, taken from [json.org](http://json.org). Only 12 rules!
