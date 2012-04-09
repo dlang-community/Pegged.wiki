@@ -102,9 +102,16 @@ You can use any delegate from `Output` to `Output` as a semantic action. See [[S
 Range of Chars Extension
 ------------------------
 
-The characters `-` (dash), `[` (opening square brackets) and `]` have special meaning in char ranges (the `[a-z]` syntax). In **Pegged** they can be escaped to represent themselves.
+The characters `-` (dash), `[` (opening square brackets) and `]` (closing square bracket) have special meaning in char ranges (the `[a-z]` syntax). In **Pegged** they can be escaped with `\` to represent themselves. As usual, `\` is thus `\\`. Use them like this:
 
-Also, to char semantics were extended to deal with Unicode characters (and not only UTF-8). Basci PEG allow a char to be represented thus: `\040` with an octal syntax. **Pegged** also recognizes:
+```d
+[-+]     # '-' in first position is OK. Already possible in PEG. 
+[+\-]    # Escape '-'
+[-\[\]]  # Escape '-', '[' and ']'
+[\\\-]   # Matches `\` and `-`
+[\r\n\t] # Standard escapes are there, too.
+
+Also, the char semantics were extended to deal with Unicode characters (and not only UTF-8). Basic PEG allows a char to be represented as an ASCII octal sequence: `\040`. **Pegged** also recognizes:
 
 *  `\x41`: hexadecimal UTF-8 chars.
 
