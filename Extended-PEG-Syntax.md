@@ -99,6 +99,21 @@ XMLNode <- OpeningTag {OpeningAction} (Text / Node)* ClosingTag {ClosingAction}
 
 You can use any delegate from `Output` to `Output` as a semantic action. See [[Semantic Actions]].
 
+Range of Chars Extension
+------------------------
+
+The characters `-` (dash), `[` (opening square brackets) and `]` have special meaning in char ranges (the `[a-z]` syntax). In **Pegged** they can be escaped to represent themselves.
+
+Also, to char semantics were extended to deal with Unicode characters (and not only UTF-8). Basci PEG allow a char to be represented thus: `\040` with an octal syntax. **Pegged** also recognizes:
+
+*  `\x41`: hexadecimal UTF-8 chars.
+
+*  `\u0041`: hexadecimal UTF-16 chars.
+
+*  `\U00000041`: hexadecimal UTF-32 chars.
+
+I added them to deal with the W3C XML spec.
+
 Other Extensions
 ----------------
 
