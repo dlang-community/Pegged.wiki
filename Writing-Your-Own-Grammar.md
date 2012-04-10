@@ -1,7 +1,6 @@
 Writing Your Own Grammar
 ========================
 
-
 **Pegged** allows you to build your grammar easily, using a short notation that alows you to make top-down or bottom-up construction.
 
 My first advice would be to structure your grammar in big chunks and see how they play with one another. You can then refine each of these chunks into smaller parts. If a small part seems useful enough, make it its own grammar. That way, it can be used again in other grammars (see [[Grammar Composition]]).
