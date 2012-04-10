@@ -9,9 +9,7 @@ Now, I felt the need to extend this a little bit. At that time, semantic actions
 Dropping a Node
 ---------------
 
-Given a parsing expression `e`:
-
-- `:e` will drop `e`'s captures. And, due to the way sequences are implemented in **Pegged**, the mother expression will forget `e` result (that's deliberate). It allows one to write:
+Given a parsing expression `e`, `:e` will drop `e`'s captures. And, due to the way sequences are implemented in **Pegged**, the mother expression will forget `e` result (that's deliberate). It allows one to write:
 
 ```d
 mixin(grammar("
