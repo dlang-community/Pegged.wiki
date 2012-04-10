@@ -54,7 +54,7 @@ When parsing on `MyGramm`, the first inner rule is considered the root rule (as 
 
 When a grammar is anonymous, the enclosing class is *still* created, but its name is the root rule name. So all the grammars presented in this tutorial (which are all anonymous) can still be used unchanged (whew!).
 
-The only change that entails is that for:
+The only change that entails, is that for:
 
 ```
 A <- Some Rule
@@ -62,6 +62,11 @@ B <- Another Rule
 ```
 
 Calling `B` directly is not possible anymore, you *must* use `A.B.parse(input)`.
+
+Cutting Nodes
+-------------
+
+Also, as presented in the first section, nodes coming from 'external' rules (the ones not defined in the grammar) are cut from the final parse tree. See [[Extended PEG syntax]] for the `^` operator disabling node's cutting.
 
 * * * *
 
