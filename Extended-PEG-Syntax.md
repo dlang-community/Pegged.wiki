@@ -206,7 +206,7 @@ I added them to deal with the W3C XML spec.
 Other Extensions
 ----------------
 
-**Pegged** has other extensions, such as `@` or `^` but these are in flux right now and I'll wait for the design to stabilize before documenting them.
+I plan to add other extensions, such as `@` or `$` but these are in flux right now and I'll wait for the design to stabilize before documenting them.
 
 Rule-Level Extensions
 ---------------------
@@ -224,6 +224,8 @@ This need is common enough for **Pegged** to provide a shortcut: put the operato
 `<:` (colon arrow) drops the entire rule result (useful to ignore comments, for example)
 
 `<{Action}` associates an action with a rule.
+
+(There is no `<^` (keep arrow) that would distribute the 'keep' operator to all subelements in a rule. I might add it if the needs is strong enough.)
 
 For example:
 
@@ -254,7 +256,7 @@ B <- 'b'
 C <- 'c'
 ```
 
-`Rule1` will parse `"abc"` but not `"a   b c"`, where `Rule2` will parse the two inputs (and will output a parse tree holding only an `A` node, a `B` and a `C`, no space node.
+`Rule1` will parse `"abc"` but not `"a   b c"`, where `Rule2` will parse the two inputs (and will output a parse tree holding only an `A` node, a `B` and a `C` node: no space node.
 
 The space-consuming is done by the predefined `Spacing` parser (see [[Predefined Parsers]]), which munches blank chars, tabs and co and line terminators.
 
