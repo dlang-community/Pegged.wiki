@@ -18,7 +18,7 @@ assert(p.namedCaptures["name"] == "john.doe");
 assert(p.namedCaptures["domain"] == "example.org");
 ```
 
-`namedCaptures` is (by design) a set: if more than one rule take the same name, they will overwrite each other in `namedCaptures`. It's not yet a stack, I plan to add the `=` (just '=' by itself) operator to push anonymous parse trees and maybe a `@` operator to pop and compare. However, see [[Semantic Actions]] to do the same thing and much more.
+`namedCaptures` is (by design) a set: if there is more than one rule with the same name, they will overwrite each other in `namedCaptures`. It's not yet a stack, I plan to add the `=` (just '=' by itself) operator to push anonymous parse trees and maybe a `@` operator to pop and compare. However, see [[Semantic Actions]] to do the same thing and much more.
 
 Also, there is a more general way to name the parse trees: the rules themselves. After all, that's what's PEG are all about.
 
