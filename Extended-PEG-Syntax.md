@@ -9,24 +9,36 @@ Now, I felt the need to extend this a little bit. At that time, semantic actions
 Dropping a Node
 ---------------
 
-The first extensions act on the result of parsing expression. Given 'e' a parsing expression:
+Given a parsing expression `e`:
 
 - `:e` will drop `e`'s captures. And, due to the way sequences are implemented in **Pegged**, the mother expression will forget `e` result (that's deliberate). It allows one to write:
 
 ```d
 mixin(grammar("
-    JSON   <- :'{' (Pair (:',' Pair)*)? :'}'
-    Pair   <- String :':' Value
-
-    # Rest of JSON grammar ...
+    Rule1 <- Rule2 :Spaces Rule3
+    
+    # Rest of grammar ...
 "));
 ```
 
-On the first rule, see the colon before the curly braces literals and the comma. That means that when called on `{"Hello":42, "World!":0}`, `JSON` parse tree will contain only the interesting parts, not the syntactic signs necessary to structure the JSON grammar:
+On the first rule, see the colon before `Spaces`. That means that the parse tree will not contain a `Space` node. It's a way to cut the parse tree so that it contains only the interesting parts, not the syntactic signs necessary to structure grammar.
+
+Note that **Pegged** automatically drops the rules that are outside a grammar. In particular, char and string literals are always dropped unless **Pegged** is told otherwise (see next extension). That allows one to write:
 
 ```
-ParseTree("JSON",
-    ParseTree("Pair",
+JSON:
+    JSONObject <  '{' (Pair (',' Pair)*)? '}'
+    Pair       <  String ':' Value
+    Array      <  '[' (Value (',' Value)* )? ']'
+    
+    # Rest of JSON grammar...
+```
+
+And given an input such as `{"Hello":42, "World":0}`, the parse tree will look like this:
+
+```
+ParseTree("JSONObject",
+    ParseTree("Pair", ...
         ParseTree("String", ...)
         ParseTree("Number", ...)),
      ParseTree("Pair",
@@ -34,6 +46,78 @@ ParseTree("JSON",
         ParseTree("Number", ...))  
 )
 ```
+
+And no '{' nor ':' will be in the final output.  If you want to keep literals (or any other parsing expression), the standard way is to make it a rule, as it's done in the JSON grammar:
+
+```
+    Value  <  String 
+            / Number 
+            / JSONObject 
+            / Array 
+            / True 
+            / False 
+            / Null
+    True   <- "true"
+    False  <- "false"
+    Null   <- "null"
+```
+
+Here, `"true"` and co are kept through the `True`, `False` and `Null` rules.
+
+Another way is the next extension:
+
+Keeping Nodes
+-------------
+
+A recent addition to **Pegged** is the `^` operator, that tells **Pegged** to always keep a node, even when it should be dropped. It's a way to keep calls to external rules, like the predefined ones (`Identifier` for example) or the literals. For examples, given the two grammars `Gram1` and `Gram2`:
+
+```
+Gram1:
+    A <- B*
+    B <- 'b'
+
+Gram2:
+    A <- B*
+    B <- ^'b'
+```
+
+When given `"bbb"` as input, `Gram1` will return a parse tree containing only `A` and `B` nodes:
+
+```
+A ["b", "b", "b"]
+    B ["b"]
+    B ["b"]
+    B ["b"]
+```
+
+Whereas `Gram2` will keep the literal child nodes:
+
+```
+A ["b", "b", "b"]
+    B ["b"]
+        Lit(b) ["b"]
+    B ["b"]
+        Lit(b) ["b"]
+    B ["b"]
+        Lit(b) ["b"]
+```
+
+It's useful when you want the parse tree structure to keep the syntactic structure, with all markers reproduced as nodes. Also, in a programming language, it allows one to keep keywords. For example:
+
+```
+ReturnStatement <- ^"return" Expression? ';'
+```
+
+Given `"return i;"`, the previous rule will return a parse tree with "return" as a node, but the semicolon dropped.
+
+```
+ReturnStatement ["return", "i"]
+    Lit(return) ["return"]
+    Expression ["i"]
+        (... lots of intermediary nodes ...)
+```
+
+Note that, as this is a recent addition, the example grammars given in [[Grammar Examples]] do not integrate this change. The main change will be a net decrease in the `:` operator used, as literals are now dropped from the parse tree.
 
 Fusing Captures
 ---------------
