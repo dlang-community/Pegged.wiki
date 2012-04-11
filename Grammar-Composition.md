@@ -14,7 +14,7 @@ import pegged.examples.strings, pegged.examples.numbers;
 mixin(grammar(`
 LOG:
     LogFile <- LogLine+ EOI
-    LogLine <  String ':' Numbers (',' Numbers)* EOL?
+    LogLine <  String ':' Numbers (',' Numbers)*
 `));
 
 void main()
