@@ -28,7 +28,7 @@ File3: 0.00, 10";
 }
 ```
 
-`Numbers` also define a `Hexa` rule to recognize hexadecimal numbers. It's never invoked directly by `Numbers` itself, but can be called by qualifiying its name: `Numbers.Hexa.parse("A73FEC384CBB")` (see [[Four Levels of Encapsulation]]). If two grammars define each a rule with the same name, you can also use their qualified names to distinguish them. **Pegged** allow rule invokation (the rhs in a rule definition) to contain qualified identifiers:
+`Numbers` also define a `Hexa` rule to recognize hexadecimal numbers. It's never invoked directly by `Numbers` itself, but can be called by qualifiying its name: `Numbers.Hexa.parse("A73FEC384CBB")` (see [[Four Levels of Encapsulation]]). If two grammars define each a rule with the same name, you can also use their qualified names to distinguish them. **Pegged** allows rule invokation (the rhs in a rule definition) to contain qualified identifiers:
 
 ```d
 module my.grammar;
