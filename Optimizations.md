@@ -31,6 +31,7 @@ mixin(grammar("
 ```
 
 to:
+
 ```d
 mixin(grammar(" 
     Expr     <- (Primary (('*'/'/') Primary)*) (('+'/'-') Primary (('*'/'/') Primary)*)*
