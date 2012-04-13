@@ -133,7 +133,7 @@ There are predefined mixins for this kind of thing in `pegged.peg`.
 Bootstrapping
 -------------
 
-The only missing part is how to convert a *grammar-as-a-string* into the previous expression templates. Initially, it was done 'manually', so to speak: a specialized function took the input string and parsed it (with *many* bugs) to produce D code. So, given `"A <- B C / D"`, it recognized the `<-` as a rule definition marker, tokenized `B C / D` into `["B", "C", "OR", "D"] and transformed it into `"Or!(Seq!(B, C), D)"`. The final string, `"class A : Or!(Seq!(B,C),D) { static Output parse(Input) { ... }}"` could be mixed in user code, as is the case right now.
+The only missing part is how to convert a *grammar-as-a-string* into the previous expression templates. Initially, it was done 'manually', so to speak: a specialized function took the input string and parsed it (with *many* bugs) to produce D code. So, given `"A <- B C / D"`, it recognized the `<-` as a rule definition marker, tokenized `B C / D` into `["B", "C", "OR", "D"]` and transformed it into `"Or!(Seq!(B, C), D)"`. The final string, `"class A : Or!(Seq!(B,C),D) { static Output parse(Input) { ... }}"` could be mixed in user code, as is the case right now.
 
 Since PEG come with their own PEG-defined grammar, bootstrapping was easy: I just ate my own dogfood and followed the process described in [[Generating Code]]
 
