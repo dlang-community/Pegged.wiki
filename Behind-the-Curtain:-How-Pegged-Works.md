@@ -147,11 +147,11 @@ Since PEG come with their own PEG-defined grammar, bootstrapping was easy: I jus
 
 The manual parser is still there, for my shame: it's `pegged.utils.manual`. The bootstrapping process was done in two steps: first with the standard PEG grammar and then with the [[Extended PEG Syntax]] **Pegged** uses.
 
-When I add new functionalities in the **Pegged** grammar, I change the grammar in `pegged.utils.bootstrap`, parse it with **Pegged** and dump the resulting *grammar-to-make-grammars* in a new file, that becomes the new `pegged.grammar`.
+When I add new functionalities in the **Pegged** grammar, I change the grammar in `pegged.examples.PEGGED`, parse it with **Pegged** and dump the resulting *grammar-to-make-grammars* in a new file, adding the functions from `pegged.development.grammarfunctions`. That newly-minted module then becomes the new `pegged.grammar`.
 
 Yes, most of `pegged.grammar` was written by the D compiler, not by a human being. That's bootstrapping for you.
 
-That means you can do so also: Say you do not like the PEG way to denote rules: `ruleName <- Expression` and want an EBNF-like syntax: `ruleName := Expression`, just change the corresponding line in `pegged.utils.bootstrap`:
+That means you can do so also: Say you do not like the PEG way to denote rules: `ruleName <- Expression` and want an EBNF-like syntax: `ruleName ::= Expression`, just change the corresponding line in `pegged.examples.PEGGED`:
 
 ```d
 Definition <- RuleName Arrow Expression
@@ -166,7 +166,7 @@ into:
 
 ```d
 Definition <- RuleName DefSymb Expression
-DefSymb <- ":="
+DefSymb <- "::="
 ```
 
 And presto, you have your own *grammar-to-make-grammars* to play with.
