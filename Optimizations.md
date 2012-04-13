@@ -12,9 +12,10 @@ First, if you're satisfied with the way a grammar is, you can compile it and dro
 
 Once written in a file, the grammar-compiling step can be avoided. It won't make the grammar any faster but does prevent recompiling many times something that is stable.
 
-Second, note there is a tension between a very complete grammar (and hence, parse tree) and a fast one: parsing speed depends (at least partially) on the grammar depth, its number of rules. So inlining could maybe be used to accelerate somewhat the parsing:
+Second, note there is a tension between a very complete grammar (and hence, parse tree) and a fast one: parsing speed depends (at least partially) on the grammar depth, its number of rules. So inlining could maybe be used to accelerate the parsing somewhat:
 
 From:
+
 ```d
 mixin(grammar(" 
     Expr     <- Factor AddExpr*
