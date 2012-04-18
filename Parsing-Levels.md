@@ -84,7 +84,7 @@ The only info left (or even computed) is that the input was successfully parsed,
 
 **Bug**: hmm, OK, the rule should be called `Test.A`, not `Seq!(something)`.
 
-For `match`, one gets the (one) match: `"Hello, World!"`:
+For `match`, one gets the two matches: `"` and `Hello, World!`:
 
 ```
 Parse output: success
