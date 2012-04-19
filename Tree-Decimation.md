@@ -53,7 +53,7 @@ Gram.A
 The Five Parsing Levels
 -----------------------
 
-Or course, sometimes you do not want tree decimation. In that case, you can use the `fullParse` method, which disables it. See [[Five Parsing Levels]] for more info on `fullParse` and its brethren.
+Or course, sometimes you do not want tree decimation. In that case, you can use the `fullParse` method, which disables it. See [[Parsing Levels]] for more info on `fullParse` and its brethren.
 
 Keeping Local Nodes / Rules
 ---------------------------
@@ -67,7 +67,7 @@ Discarding Local Nodes / Rules
 
 The `Fuse` operators, `~`, which concatenates the matches also drops the children nodes and acts as a kind of cutting operator. I designed it this way because I realized that everytime I wanted to glue a rule matches, I was only interested in the global match and never needed the child nodes.
 
-Both `:` and `~` are disabled by the fifth parsing level `fullestParse`. See [[Five Parsing Levels]].
+Both `:` and `~` are disabled by the fifth parsing level `fullestParse`. See [[Parsing Levels]].
 
 * * * *
 
