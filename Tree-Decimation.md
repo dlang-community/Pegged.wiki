@@ -16,7 +16,7 @@ Then in a final `Gram` parse tree, there will be only nodes named `Gram.A` or `G
 
 When an external rule is invoked and returns a parse tree, **Pegged** has a look at the grammar name of the returned node. If it's the current grammar name, the node is kept, along with its children. When the node is deemed external to the grammar, **Pegged** has a look at its children and keeps them only if they are from the grammar rules and so on, recursively. If children nodes are kept, they are lifted one level.
 
-This process do *not* affect captures. In any case, if a rule consumed part of the input and produced captures, these are kept. Tree decimation is only concerned with the parse tree proper.
+This process does *not* affect captures. In any case, if a rule consumed part of the input and produced captures, these are kept. Tree decimation is only concerned with the parse tree proper.
 
 I'll try to explain with a diagram. Consider the following parse tree from grammar `Gram`:
 
