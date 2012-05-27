@@ -35,7 +35,7 @@ class A : Seq!(B, C, OneOrMore!(D), Option!(E))
 { 
     /* standard parsing stuff here */
 }
-``` 
+```
 
 So really, to create such a code from a parse tree we have to
 
