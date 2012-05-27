@@ -60,7 +60,7 @@ digit <- [0-9]
 nucleotide <- 'A' / 'C' / 'G' / 'T'
 colOpt <- nucleotide+
 "));
-``` 
+```
 
 And bang, your grammar is there. See [[Using a Grammar]] to continue. You can also have a look at the [[Grammar Examples]].
 
