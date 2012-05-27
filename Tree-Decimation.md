@@ -28,13 +28,13 @@ Gram.A
   |    +--Gram.C
   |
   +--Pegged.Identifier
-  |    
+  |
   +--Pegged.OneOrMore(Gram.D)
        |
        +--Gram.D
        |
        +--Gram.D
-```               
+```
 
 After decimation, the `Gram.B` branch is kept, the `Identifier` node is discarded. When **Pegged** discards `OneOrMore(Gram.D)`, it links the two `Gram.D` nodes to `OneOrMore(Gram.D)`'s parent: `Gram.A`. Which gives us:
 
@@ -48,7 +48,7 @@ Gram.A
   +--Gram.D
   |
   +--Gram.D
-```               
+```
 
 The Five Parsing Levels
 -----------------------
