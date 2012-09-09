@@ -15,10 +15,10 @@ To use a parameterized rule, invoke it with parsing expressions, putting argumen
 ArgList <- '(' List(Identifier, ',') ')'
 ```
 
-So, an `ArgList` is a comma-separated list of identifiers enclosed between parenthesis. **Pegged** is smart enough to produce the correct code for parsing expressions used as arguments, which can be as complicated as you want (any parsing expression will do). In the previous example, `','` is correctly transformed into the comma-matching parser.
+So, an `ArgList` is a comma-separated list of identifiers enclosed between parenthesis. **Pegged** is smart enough to produce the correct code for parsing expressions used as argument, which can be as complicated as you want (any parsing expression will do). In the previous example, `','` is correctly transformed into the comma-matching parser.
 
-What Parameterized Rules Can Do For You
----------------------------------------
+What parameterized Rules Can Do For You
+--------------------------------------
 
 That means any repetitive pattern you see in your grammar can be extracted and abstracted away as a parameterized rule. For example, it's common in PEG to see:
 
@@ -29,12 +29,12 @@ Rule <~ (!Expr .)*
 Which means 'any char, as long as it's not an `Expr`'. To get text up to an end-of-line marker, for example:
 
 ```
-Line <~ (!endOfLine .)* (endOfLine / eoi)
+Line <~ (!EOL .)* (EOL / EOI)
 ```
 
-(`endOfLine` and `eoi` are [[Predefined Parsers]]).
+(`EOL` and `EOI` are [[Predefined Parsers]]).
 
-Let's call this pattern `AllUntil`:
+Let's call this pattern AllUntil:
 
 ```
 AllUntil(Pred) <~ (!Pred .)*
@@ -47,13 +47,19 @@ Until(Expr, Pred) <- (!Pred Expr)*
 AllUntil(Pred)    <~ Until(., Pred)
 ```
 
-**Pegged** parsers are structs or functions (see [[Behind the Curtain: How Pegged Works]]). As you may gather, parameterized rules are just templates, Which means they can be directly invoked by the user, like this:
+**Pegged** parsers are classes (see [[Behind the Curtain: How Pegged Works]]). As you may gather, parameterized rules are just class templates:
 
 ```d
-auto p = AllUntil!(endOfLine)("Hello
+class Until(Expr, Pred) : ZeroOrMore!(Seq!(NegLookAhead!(Pred), Expr)) { ... }
+```
+
+Which means they can be directly invoked by the user, like this:
+
+```d
+auto p = AllUntil!(EOL).parse("Hello
 World");
 
-assert(p.matches[0] == "Hello");
+assert(p.capture[0] == "Hello");
 ```
 
 That also means it's possible to define parameterized rules with different arities (number of args):
@@ -74,10 +80,10 @@ List(Elem, Sep = ',') < Elem (:Sep Elem)*
 
 The default value is internally converted into a standard **Pegged** parser, and then the D engine for template default parameters does the rest of the job.
 
-Parameterized Grammars
-----------------------
+parameterized Grammars
+---------------------
 
-Entire grammars can be parameterized and can use the passed expressions. The syntax is the same as for rules: put a comma-separated list right after the rule name, before the colon:
+Entire grammars can be parameterized and can use the passed expressions. The syntax is the same than for rules: put a comma-separated list right after the rule name, before the colon:
 
 ```d
 mixin(grammar(`
@@ -91,12 +97,11 @@ Arithmetic(Atom) :
 To use the parameterized grammar directly, call it with parsing expressions as arguments:
 
 ```d
-// more or less equivalent to Atom <- Identifier / ~Digit+
-alias or!(identifier, fuse!(oneOrMore!(digit))) Atom; 
-auto tree = Arithmetic!(Atom)("(x-1)*(x+1)");
+alias Or!(Identifier, Fuse!(OneOrMore!(Digit))) Atom; // more or less equivalent to Atom <- Identifier / ~Digit+
+auto tree = Arithmetic!(Atom).parse("(x-1)*(x+1)");
 ```
 
-The previously-defined `Atom` matches both identifiers and simple numbers. That way, `Arithmetic` is now a grammar template (well, duh!) that provides a 'skeleton': it recognizes expressions of the form `[] + ([] - [])*[]`, for any expression filling the slots.
+The previously defined `Atom` matches both identifiers and simple numbers. That way, `Arithmetic` is now a grammar template (well, duh!) that provides a 'skeleton': it recognizes expressions of the form `[] + ([] - [])*[]`, for any expression filling the slots.
 
 This opens a new genericity in grammars: `Arithmetic` can now be used in different contexts and by different grammars. To use it in another grammar, just call it with an argument. Say we have a grammar for relations (`e == f`, `e <= f`, and so on). The compared expression can be arithmetic expressions:
 
@@ -109,7 +114,7 @@ Atom     <- Identifier / ~Digit+
 
 void main()
 {
-    writeln(Relation("(x-1)*(x+1) == x*x -1"));
+    writeln(Relation.parse("(x-1)*(x+1) == x*x -1"));
 }
 ```
 
@@ -143,7 +148,7 @@ Number  <~ [0-9]+
 
 void main()
 {
-    auto tree = Boolean("x < 0 || x+y == 1");
+    auto tree = Boolean.parse("x < 0 || x+y == 1");
     writeln(tree);
 }
 ```
@@ -151,14 +156,12 @@ void main()
 So, `Boolean` calls `Relation`, which in turn calls `Arithmetic`. Isn't that cool?
 
 
-Parameterized First Rules for Anonymous Grammars
-------------------------------------------------
+parameterized First Rules for Anonymous Grammars
+-----------------------------------------------
 
-**TODO** This section needs modifying with the recent (september 2012) changes in **Pegged**.
+parameterized rules are inner class templates in the bigger class (the grammar itself). This means that, according to the D grammar, these definitions must be placed first in the class code else there is a forward reference error. **Pegged** does this automatically for you: it scans the grammar definitions and reorders them accordingly. You do not have to worry about it: just define your grammar in the order you wish.
 
-Parameterized rules are inner class templates in the bigger class (the grammar itself). This means that, according to the D grammar, these definitions must be placed first in the class code else there is a forward reference error. **Pegged** does this automatically for you: it scans the grammar definitions and reorders them accordingly. You do not have to worry about it: just define your grammar in the order you wish.
-
-But there is a catch: **Pegged** considers that the root rule of a grammar (the one that's called when you just use the grammar name in the `.parse()` call) is the very first rule. In case this first rule is parameterized, **Pegged** cleans it up somewhat: it recognized the rule as parametrized and makes the entire grammar parameterized, with an non-parameterized internal first rule.
+But there is a catch: **Pegged** considers that the root rule of a grammar (the one that's called when you just use the grammar name in the `.parse()` call) is the very first rule. In case this first rule is parameterized, **Pegged** cleans it up somewhat: it recognized the rule as parameterized and makes the entire grammar parameterized, with an non-parameterized internal first rule.
 
 ```
 A(B) <- B*
@@ -181,7 +184,7 @@ List(E, Sep) <- E (Sep E)*
 
 void main()
 {
-    List("A BC D"); // Uh? What are E and Sep?
+    List.parse("A BC D"); // Uh? What are E and Sep?
 }
 ```
 
@@ -220,7 +223,7 @@ Repeat(Expr,n) if (n> 0) <- Expr   if(n > 1)(Repeat(Expr, n-1))
 
 * * * *
 
-Next Lesson: [[Named Captures]]
+Next Lesson: [[Semantic Actions]]
 
 
 * * * *
