@@ -17,7 +17,7 @@ ArgList <- '(' List(Identifier, ',') ')'
 
 So, an `ArgList` is a comma-separated list of identifiers enclosed between parenthesis. **Pegged** is smart enough to produce the correct code for parsing expressions used as argument, which can be as complicated as you want (any parsing expression will do). In the previous example, `','` is correctly transformed into the comma-matching parser.
 
-What parameterized Rules Can Do For You
+What Parameterized Rules Can Do For You
 --------------------------------------
 
 That means any repetitive pattern you see in your grammar can be extracted and abstracted away as a parameterized rule. For example, it's common in PEG to see:
@@ -156,7 +156,7 @@ void main()
 So, `Boolean` calls `Relation`, which in turn calls `Arithmetic`. Isn't that cool?
 
 
-parameterized First Rules for Anonymous Grammars
+Parameterized First Rules for Anonymous Grammars
 -----------------------------------------------
 
 parameterized rules are inner class templates in the bigger class (the grammar itself). This means that, according to the D grammar, these definitions must be placed first in the class code else there is a forward reference error. **Pegged** does this automatically for you: it scans the grammar definitions and reorders them accordingly. You do not have to worry about it: just define your grammar in the order you wish.
