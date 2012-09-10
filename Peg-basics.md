@@ -74,7 +74,7 @@ is a rule matching any identifier, optionally enclosed inside matching parenthes
 
 By the way, if you want to force a parsing expression to match the entire input, just put the previously seen `endOfInput` at the end of its definition. `Parens <- ('(' Parens ')' / Identifier) endOfInput` will fail on "(abc))".
 
-And yes, for those of you knowing grammar formalism, that means PEGs are prey to infinite recursion for left-recursive rules: `A <- A 'a'` really means 'to parse an A, first parse an A, and then...', which is nonsensical as far as PEGs are concerned. 
+And yes, for those of you knowing grammar formalism, that means PEGs are prey to infinite recursion for left-recursive rules: `A <- A 'a'` really means 'to parse an `A`, first parse an `A`, and then...', which is nonsensical as far as PEGs are concerned. 
 
 An Example Grammar
 ------------------
@@ -103,7 +103,7 @@ Operator precedence is there implicitly by the fact that an expression is seen a
 Next
 ----
 
-That's all for PEG themselves for PEG proper. Let's enter **Pegged** now. Go to [[Declaring a Grammar]] for the next lesson.
+That's all for PEGs themselves. Let's enter **Pegged** now. Go to [[Declaring a Grammar]] for the next lesson.
 
 * * * *
 
