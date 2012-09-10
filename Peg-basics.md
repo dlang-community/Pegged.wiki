@@ -59,7 +59,7 @@ lowerCase  <- [a-z]
 upperCase  <- [A-Z]
 digit      <- [0-9]
 underscore <- '_'
-Identifier <- (lowerCase / upperCase / underscore) (lowerCase / upperCase / underscore / digit)*
+identifier <- (lowerCase / upperCase / underscore) (lowerCase / upperCase / underscore / digit)*
 ```
 
 This defines five rules, the last one using the first four rules in its definition.
@@ -67,8 +67,8 @@ This defines five rules, the last one using the first four rules in its definiti
 Rule can call themselves, recursively: 
 
 ```
-Parens <- '(' Parens ')' / Identifier
-``` 
+Parens <- '(' Parens ')' / identifier
+```
 
 is a rule matching any identifier, optionally enclosed inside matching parenthesis. It will match "abc", but also "(abc)", "((abc))", but not "((abc)". Given "(abc))" it matches "(abc)", letting the last ')' unconsumed in the input. This is one place where PEGs shine compared to regular expressions which cannot parse recursive inputs like this.
 
