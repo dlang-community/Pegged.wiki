@@ -118,7 +118,7 @@ Yes, most of `pegged/parser.d` was written by the D compiler, not by a human bei
 
 That means you can do so also: Say you do not like the PEG way to denote rules: `ruleName <- Expression` and want an EBNF-like syntax: `ruleName ::= Expression`, just change the corresponding line in `pegged.examples.PEGGED`:
 
-```d
+```
 Definition   <- LhsName Arrow Expression
 Arrow        <- LEFTARROW / FUSEARROW / DISCARDARROW / SPACEARROW
 LEFTARROW    <- '<-' Spacing
