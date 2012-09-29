@@ -69,7 +69,7 @@ Input:
     nucleotide <- 'A' / 'C' / 'G' / 'T'
     colOpt     <- nucleotide+
 "));
-``` 
+```
 
 Rule Names
 ----------
