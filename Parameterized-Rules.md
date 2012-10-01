@@ -62,8 +62,14 @@ Rules Overloads
 That also means it's possible to define parameterized rules with different arities (number of args):
 
 ```d
-List(Elem, Sep) <- Elem (Sep Elem)*
-List(Elem)      <- List(Elem, :',') # Comma-sep, drop the commas
+Lists:
+    List(Elem, Sep) <- Elem (Sep Elem)*
+    List(Elem)      <- List(Elem, :',') # Comma-sep, drop the commas
+```
+
+```d
+ParseTree p1 = Lists.List!(identifier); // Calls the second, 1-argument, version.
+ParseTree p2 = Lists.List!(identifier, literal!"."); // Calls the first version.
 ```
 
 Default Values
@@ -76,6 +82,27 @@ List(Elem, Sep = ',')  <  Elem (:Sep Elem)*
 ```
 
 The default value is internally converted into a standard **Pegged** parser, and then the D engine for template default parameters does the rest of the job.
+
+Note that the standard D disimbiguation rules apply. Given the two following rules:
+ 
+```
+Lists:
+    List(Elem) < Elem (:' '* Elem)*          # Space-separated list
+    List(Elem, Sep =',') < Elem (Sep Elem)* # User-defined separation, defaults to comma-separated
+```
+
+```
+List!(identifier)("abc def");
+```
+
+Will call the first version, because D chooses the 1-parameter version in this case. Translated into a grammar rule, that means:
+
+```
+MyRule <- Lists.List(AnotherRule)
+```
+
+Will also call `Lists.List` first overload.
+
 
 Parameterized Grammars
 ---------------------
