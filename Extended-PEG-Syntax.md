@@ -292,7 +292,7 @@ Parameterized Rules
 Parameterized rules are another PEG extension, described in [[Parameterized Rules]].
 
 * * * *
-Next lesson: [[Parametrized Rules]]
+Next lesson: [[Parameterized Rules]]
 
 * * * *
 
