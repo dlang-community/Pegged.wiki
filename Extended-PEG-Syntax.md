@@ -13,7 +13,7 @@ Given a parsing expression `e`, `:e` will discard `e`'s parse result. The mother
 ```d
 mixin(grammar("
     Rule1 <- Rule2 :Spaces Rule3
-    
+
     # Rest of grammar ...
 "));
 ```
@@ -27,7 +27,7 @@ JSON:
     JSONObject <  '{' (Pair (',' Pair)*)? '}'
     Pair       <  String ':' Value
     Array      <  '[' (Value (',' Value)* )? ']'
-    
+
     # Rest of JSON grammar...
 ```
 
@@ -44,7 +44,7 @@ JSON(
 			Number (...))))
 ```
 
-And no '{' nor ':' will be in the final output.  
+And no '{' nor ':' will be in the final output.
 
 Dropping Nodes
 --------------
@@ -57,12 +57,12 @@ Keeping Nodes
 If you want to keep literals (or any other parsing expression), the standard way is to make it a rule, as it's done in the JSON grammar:
 
 ```
-    Value  <  String 
-            / Number 
-            / JSONObject 
-            / Array 
-            / True 
-            / False 
+    Value  <  String
+            / Number
+            / JSONObject
+            / Array
+            / True
+            / False
             / Null
     True   <- "true"
     False  <- "false"
@@ -122,13 +122,13 @@ ReturnStatement ["return", "i"]
 Note the subtile difference between
 
 ```
-AddExpr  < ^('+'/'-') Factor 
+AddExpr  < ^('+'/'-') Factor
 ```
 
 and
 
 ```
-AddExpr  <  (^'+'/^'-') Factor 
+AddExpr  <  (^'+'/^'-') Factor
 ```
 
 In the former case the entire choice node (`pegged.peg.or` behind the scenes) is kept in the parse tree. In the latter case, the `or` node will be discarded and only the literal will be kept.
@@ -186,7 +186,7 @@ Range of Chars Extension
 
 The characters `-` (dash), `[` (opening square brackets) and `]` (closing square bracket) have special meaning in char ranges (the `[a-z]` syntax). In **Pegged** they can be escaped with `\` to represent themselves. As usual, `\` is thus `\\`. Use them like this:
 
-* `[-+]` `-` in first position is OK. Already possible in PEG. 
+* `[-+]` `-` in first position is OK. Already possible in PEG.
 
 * `[+\-]` Matches `+` and `-`
 
@@ -242,7 +242,7 @@ That makes `Number` expression a bit more readable.
 Space Arrow and User-Defined Spacing
 ------------------------------------
 
-There is another kind of space-level rule, it's the 'space arrow', just using `< ` (lower-than followed by a space) as an arrow. Instead of then treating the parsing expression as a standard non-space-consuming PEG sequence, it will consume spaces between elements.
+There is another kind of space-level rule, it's the 'space arrow', just using `< ` (lower-than followed by a space) as an arrow. Instead of then treating the parsing expression as a standard non-space-consuming PEG sequence, it will consume spaces before, between and after elements.
 
 So, given:
 
@@ -255,9 +255,34 @@ B <- 'b'
 C <- 'c'
 ```
 
-`Rule1` will parse `"abc"` but not `"a   b c"`, where `Rule2` will parse the two inputs (and will output a parse tree holding only an `A` node, a `B` and a `C` node: no space node.
+`Rule1` will parse `"abc"` but not `"a   b c"`, where `Rule2` will parse the two inputs (and will output a parse tree holding only an `A` node, a `B` and a `C` node: no space node. `Rule2` will also parse `"   ab c    "` up to `d`.
 
 You can select what pattern is considered as blank: define a rule called `Spacing` in your grammar. This is the rule that will be called by **Pegged** for this grammar to consume space when the `< `arrow is used. If no user-defined `Spacing` is provided, **Pegged** use the predefined `spacing` rule that parse blank chars (whitespace, tabulation, etc).
+
+Use `Spacing` to represent a 'unit' space: one unit of space, like `' '` or `'\t'`. The space arrow will take care of applying it as much as necessary (that is: zero or more times). Oh, and do *not* use the space arrow in `Spacing` definition itself.
+
+By using a different `Spacing` rule, you can represent different syntaxes:
+
+```
+Number1 <- digit digit digit
+Number2 <  digit digit digit
+
+Spacing <- spacing / '_'
+```
+
+The previous `Number2` will match "123", but also "1_23" or "12   __3__".
+
+`< ` does not apply the spacing inside `e*`or `e+`. This is to avoid nasty bugs for a user caught unaware by space-consuming. If you need space-consumption
+inside a zero-or-more or one-or-more construct, put `Spacing` explicitly inside the block:
+
+```
+Number1 <- digit+
+Number2 <  (digit Spacing)+
+
+Spacing <- spacing / '_'
+```
+
+`Number1` will match "123" but not "1 23" or "10_000". `Number2` is nearer to what a D lexer would accept: "10_000" is OK.
 
 If you're using **Pegged** to parse a programming language with comments, a nice trick is to put a call to both whitechars and comments rules in `Spacing` (see **Pegged** own grammar for an example). That way, you can put comments anywhere a space can be and they will be recognized and discarded while parsing.
 
