@@ -28,7 +28,7 @@ Gram.A
   |    +--Gram.C
   |
   +--identifier
-  |    
+  |
   +--oneOrMore(Gram.D)
        |
        +--Gram.D
@@ -48,7 +48,7 @@ Gram.A
   +--Gram.D
   |
   +--Gram.D
-```               
+```
 
 Keeping Local Nodes / Rules
 ---------------------------

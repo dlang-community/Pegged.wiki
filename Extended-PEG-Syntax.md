@@ -136,7 +136,7 @@ In the former case the entire choice node (`pegged.peg.or` behind the scenes) is
 Fusing Matches
 --------------
 
-The `~` (tilde) operator concatenates an expression's matches into one string. It was chosen for its proximity with the equivalent D operator. It's useful when an expression would otherwise return a long list of individual matches, whereas you're interested only in the global result:
+The `~` (tilde) operator concatenates an expression's matches in one string. It was chosen for its proximity with the equivalent D operator. It's useful when an expression would otherwise return a long list of individual matchss, whereas you're interested only in the global result:
 
 ```d
 mixin(grammar("
@@ -286,13 +286,39 @@ Spacing <- spacing / '_'
 
 If you're using **Pegged** to parse a programming language with comments, a nice trick is to put a call to both whitechars and comments rules in `Spacing` (see **Pegged** own grammar for an example). That way, you can put comments anywhere a space can be and they will be recognized and discarded while parsing.
 
+Leading Alternation Branch That Never Matches
+---------------------------------------------
+
+It is possible to provide an extra `/` at the beginning of alternation expressions:
+
+```
+Rule1 <- / 'a'
+Rule2 <- / 'a' / 'b'
+Rule3 <- (/ 'a' / 'b')
+```
+
+The lack of terminals or symbols at the beginning of the alternation will never match anything.  In other words: `Rule1` in the above example is actually equivalent to this:
+
+```
+Rule1 <- 'a'
+```
+
+This is provided for the syntactic convenience of being able to place an entire alternation expression in its own indentation level:
+
+```
+MultiLineAlternation <-
+	/ 'a'
+	/ 'b'
+	/ 'c'
+```
+
 Parameterized Rules
 -------------------
 
 Parameterized rules are another PEG extension, described in [[Parameterized Rules]].
 
 * * * *
-Next lesson: [[Parameterized Rules]]
+Next lesson: [[Parametrized Rules]]
 
 * * * *
 
