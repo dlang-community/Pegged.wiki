@@ -36,7 +36,7 @@ unittest
 		Term->
 		{
 			Factor->Primary->Number
-			Add~>
+			Add->
 				Factor->Primary->Number
 		}
 		`);
@@ -85,7 +85,7 @@ Here is another example:
 				Mul~>
 				Primary->Number
 			}
-			Add~>
+			Add->
 			Factor->
 			{
 				Primary->Number
@@ -108,7 +108,7 @@ If the earlier test were to be written like this:
 		Term->
 		{
 			Factor->Primary->Number
-			Add~>
+			Add->
 				Factor->Primary->Number->Bug
 		}
 		`);
