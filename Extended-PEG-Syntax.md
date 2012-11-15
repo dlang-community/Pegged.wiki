@@ -267,7 +267,7 @@ By using a different `Spacing` rule, you can represent different syntaxes:
 Number1 <- digit digit digit
 Number2 <  digit digit digit
 
-Spacing <- spacing / '_'
+Spacing <: (blank / '_')*
 ```
 
 The previous `Number2` will match "123", but also "1_23" or "12   __3__".
@@ -279,7 +279,7 @@ inside a zero-or-more or one-or-more construct, put `Spacing` explicitly inside 
 Number1 <- digit+
 Number2 <  (digit Spacing)+
 
-Spacing <- spacing / '_'
+Spacing <: (blank / '_')*
 ```
 
 `Number1` will match "123" but not "1 23" or "10_000". `Number2` is nearer to what a D lexer would accept: "10_000" is OK.
