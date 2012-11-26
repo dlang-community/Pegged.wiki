@@ -4,7 +4,7 @@ Semantic Actions
 Syntax
 ------
 
-Semantic actions are introduced with the `{ActionName}` syntax, just behind the expression you want to give the action to. When the expression returns from parsing, `ActionName` is called on the expression parse tree. An action can be any callable, as long as it has a name, accepts a `ParseTree` as argument and returns a `ParseTree`.
+Semantic actions are introduced with the `{ActionName}` syntax, just behind the expression you want to give the action to. When the expression returns from parsing, `ActionName` is called on the expression parse tree. An action can be a named callable or a function/delegate literal (anonymous functions), as long as it accepts a `ParseTree` as argument and returns a `ParseTree`.
 
 ```
 Actions:
@@ -16,7 +16,7 @@ Rule4 <- (Expr1 {ActionA} Expr2 {ActionB}) {ActionC}
 
 The previous example demonstrates some ways an action can be declared:
 
-* for `Rule1`, `ActionA` is called once `Expr2` finish parsing and then `ActionB` for `Expr3`.
+* for `Rule1`, `ActionA` is called once `Expr2` has finished parsing and then `ActionB` for `Expr3`.
 
 * for `Rule2`, `ActionA` is called once the 'or' expression returns, be it with an `Expr1` or an `Expr2`. `Expr3` has no associated action.
 
@@ -24,6 +24,22 @@ The previous example demonstrates some ways an action can be declared:
 
 * `Rule4` is an example of nested actions: `ActionA` is called after `Expr1`, `ActionB` after `Expr2` and than `ActionC` on the global sequence output.
 
+### Anonymous Functions as Actions
+
+Actions can be declared as anonymous functions, examples of which include:
+```
+Actions:
+Rule1 <- Expr1 { function ParseTree(ParseTree p) {return p;} } # Verbose form
+Rule2 <- Expr2 { delegate ParseTree(ParseTree p) {return p;} } # Verbose form
+Rule3 <- Expr3 { (p) {return p;} } # Parameter and return-type inferred 
+Rule4 <- Expr4 { p => p.children[0] } # Lambda syntax
+```
+
+These actions can be freely mixed with normal callable actions, e.g.:
+```
+Actions:
+Rule1 <- Expr1 { myAction1, p => p.children[0], myAction2 } # Mixed callable/lambda action list
+```
 
 What Can Be Done With Semantic Actions
 --------------------------------------
