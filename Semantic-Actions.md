@@ -4,7 +4,7 @@ Semantic Actions
 Syntax
 ------
 
-Semantic actions are introduced with the `{ActionName}` syntax, just behind the expression you want to give the action to. When the expression returns from parsing, `ActionName` is called on the expression parse tree. An action can be a named callable or a function/delegate literal (anonymous functions), as long as it accepts a `ParseTree` as argument and returns a `ParseTree`.
+Semantic actions are introduced with the `{ActionName}` syntax, just behind the expression you want to give the action to. When the expression returns from parsing, `ActionName` is called on the expression parse tree. An action can be a named callable or a function/delegate literal (anonymous function), as long as it accepts a `ParseTree` as argument and returns a `ParseTree`.
 
 ```
 Actions:
