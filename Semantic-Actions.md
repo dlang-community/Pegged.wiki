@@ -41,6 +41,8 @@ Actions:
 Rule1 <- Expr1 { myAction1, p => p.children[0], myAction2 } # Mixed callable/lambda action list
 ```
 
+Note: avoid using delimited strings with identifier delimiters (http://dlang.org/lex.html#DelimitedString) inside anonymous function actions, as they may not be correctly parsed (in order to keep the Pegged grammar relatively simple). However delimited strings using nested delimiters (`{} [] <> ()`) are OK. 
+
 What Can Be Done With Semantic Actions
 --------------------------------------
 
