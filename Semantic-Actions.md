@@ -41,6 +41,14 @@ Actions:
 Rule1 <- Expr1 { myAction1, p => p.children[0], myAction2 } # Mixed callable/lambda action list
 ```
 
+When using anonymous functions as actions inside ordered choice rules, it may be necessary to explicitly declare the parameter type to avoid compilation errors involving delegates and nested templates, e.g.:
+```
+Actions:
+Rule1 <- 
+    / Expr1 { (ParseTree a) => doStuff(a) } # instead of { (a) => doStuff(a) }
+    / Expr2 { (ParseTree a) => doOtherStuff(a) } # ditto
+```
+
 Note: avoid using delimited strings with identifier delimiters (http://dlang.org/lex.html#DelimitedString) inside anonymous function actions, as they may not be correctly parsed (in order to keep the Pegged grammar relatively simple). However delimited strings using nested delimiters (`{} [] <> ()`) are OK. 
 
 What Can Be Done With Semantic Actions
