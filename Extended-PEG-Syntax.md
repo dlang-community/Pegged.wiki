@@ -259,7 +259,11 @@ C <- 'c'
 
 You can select what pattern is considered as a blank: define a rule called `Spacing` in your grammar. This is the rule that will be called by **Pegged** to consume spaces in this grammar, when the `< ` arrow is used. If no user-defined `Spacing` is provided, **Pegged** uses the predefined `spacing` rule that parses blank chars (whitespace, tabulation, etc).
 
-Use `Spacing` to represent a 'unit' space: one unit of space, like `' '` or `'\t'`. The space arrow will take care of applying it as much as necessary (that is: zero or more times). 
+Use `Spacing` to represent what you want as a space: most of the time, that should be zero or more unit of space, like `(' ' / '\t')*`. If you want your spaces to be discarded, use the ':' (drop) operator. Thus, a standard Spacing rule is:
+
+```
+Spacing <- :(' ' / '\t' / '\r' / '\n' / '\r\n')*
+```
 
 **Warning!** Do *not* use the space arrow in the `Spacing` rule definition itself.
 
