@@ -259,11 +259,13 @@ C <- 'c'
 
 You can select what pattern is considered as a blank: define a rule called `Spacing` in your grammar. This is the rule that will be called by **Pegged** to consume spaces in this grammar, when the `< ` arrow is used. If no user-defined `Spacing` is provided, **Pegged** uses the predefined `spacing` rule that parses blank chars (whitespace, tabulation, etc).
 
-Use `Spacing` to represent what you want as a space: most of the time, that should be zero or more unit of space, like `(' ' / '\t')*`. If you want your spaces to be discarded, use the ':' (drop) operator. Thus, a standard Spacing rule is:
+Use `Spacing` to represent what you want as a space: most of the time, that should be zero or more unit of space, like `(' ' / '\t')*`. Thus, a standard Spacing rule is:
 
 ```
 Spacing <- :(' ' / '\t' / '\r' / '\n' / '\r\n')*
 ```
+
+The `< ` arrow will automatically discard the `Spacing` parse nodes, considering they do not interest you. 
 
 **Warning!** Do *not* use the space arrow in the `Spacing` rule definition itself.
 
@@ -273,19 +275,18 @@ By using a different `Spacing` rule, you can represent different syntaxes:
 Number1 <- digit digit digit
 Number2 <  digit digit digit
 
-Spacing <- spacing / '_'
+Spacing <- ('_' / ' ')*
 ```
 
 The previous `Number2` will match "123", but also "1_23" or "12   __3__".
 
-`< ` does not apply the spacing inside `e*`or `e+`. This is to avoid nasty bugs for a user caught unaware by space-consuming. If you need space-consumption
-inside a zero-or-more or one-or-more construct, put `Spacing` explicitly inside the block:
+`< ` does not apply the spacing inside `e*`or `e+`. This is to avoid nasty bugs for a user caught unaware by space-consuming. If you need space-consumption inside a zero-or-more or one-or-more construct, put `Spacing` explicitly inside the block:
 
 ```
 Number1 <- digit+
 Number2 <  (digit Spacing)+
 
-Spacing <- spacing / '_'
+Spacing <- ('_' / blank)*
 ```
 
 `Number1` will match "123" but not "1 23" or "10_000". `Number2` is nearer to what a D lexer would accept: "10_000" is OK.
