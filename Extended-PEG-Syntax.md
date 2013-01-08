@@ -242,7 +242,7 @@ That makes `Number` expression a bit more readable.
 Space Arrow and User-Defined Spacing
 ------------------------------------
 
-There is another kind of space-level rule, it's the 'space arrow', just using `< ` (lower-than followed by a space) as an arrow. Instead of then treating the parsing expression as a standard non-space-consuming PEG sequence, it will consume spaces before, between and after elements.
+There is another kind of space-level rule, it's the 'space arrow': just using `< ` (lower-than followed by a space) as an arrow. Instead of then treating the parsing expression as a standard non-space-consuming PEG sequence, it will consume spaces before, between and after elements.
 
 So, given:
 
@@ -257,9 +257,11 @@ C <- 'c'
 
 `Rule1` will parse `"abc"` but not `"a   b c"`, where `Rule2` will parse the two inputs (and will output a parse tree holding only an `A` node, a `B` and a `C` node: no space node. `Rule2` will also parse `"   ab c    "` up to `d`.
 
-You can select what pattern is considered as blank: define a rule called `Spacing` in your grammar. This is the rule that will be called by **Pegged** for this grammar to consume space when the `< `arrow is used. If no user-defined `Spacing` is provided, **Pegged** use the predefined `spacing` rule that parse blank chars (whitespace, tabulation, etc).
+You can select what pattern is considered as a blank: define a rule called `Spacing` in your grammar. This is the rule that will be called by **Pegged** to consume spaces in this grammar, when the `< ` arrow is used. If no user-defined `Spacing` is provided, **Pegged** uses the predefined `spacing` rule that parses blank chars (whitespace, tabulation, etc).
 
-Use `Spacing` to represent a 'unit' space: one unit of space, like `' '` or `'\t'`. The space arrow will take care of applying it as much as necessary (that is: zero or more times). Oh, and do *not* use the space arrow in `Spacing` definition itself.
+Use `Spacing` to represent a 'unit' space: one unit of space, like `' '` or `'\t'`. The space arrow will take care of applying it as much as necessary (that is: zero or more times). 
+
+**Warning!** Do *not* use the space arrow in the `Spacing` rule definition itself.
 
 By using a different `Spacing` rule, you can represent different syntaxes:
 
