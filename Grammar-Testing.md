@@ -4,11 +4,11 @@ Grammar Testing
 Warning: The syntax and interface for this are still very new and are thus
 likely to receive design changes in the future.
 
-Grammars can be tested using the `GrammarTester` class in the `pegged.grammartester` module.  Here is an example:
+Grammars can be tested using the `GrammarTester` class in the `pegged.tester.grammartester` module.  Here is an example:
 
 ```d
 import pegged.grammar;
-import pegged.grammartester;
+import pegged.tester.grammartester;
 
 mixin(grammar(`
 Arithmetic:
