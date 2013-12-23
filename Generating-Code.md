@@ -68,7 +68,7 @@ case "Pegged.Expression":
 	break;
 ```
 
-When there is a choice node, its children are the different sub-rules. The final code must look something like `or!(Expr1, Expr2, Expr3)`, which is exactly what the foreach loop build, invoking `PEGtoCode` again on the children nodes. There is a slight simplification for 1-element choices: no need to create `or!(Expr)`, just return `Expr`. Note that the way the **Pegged** grammar is built, any lone top level expression is seen as 1-element choice (and then a 1-element sequence), so this simplification is used quite frequently.
+When there is a choice node, its children are the different sub-rules. The final code must look something like `or!(Expr1, Expr2, Expr3)`, which is exactly what the foreach loop build, invoking `generateCode` again on the children nodes. There is a slight simplification for 1-element choices: no need to create an `or!(Expr)`, just return `Expr`. Note that the way the **Pegged** grammar is built, any lone top level expression is seen as 1-element choice (and then a 1-element sequence), so this simplification is used quite frequently.
 
 The same goes for sequences:
 
