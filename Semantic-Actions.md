@@ -181,7 +181,7 @@ Actions are called when a rule finishes parsing, successfully or not. Note that 
 Rule1 <- A {foo} B {bar} C {baz}
 ```
 
-If `A` succeeds, `foo` is called on its result. If `B` then fail, `bar` is still called on its resulting parse tree. Unless `bar` changes `B.success` to `true` (a legal, but dangerous move), `B {bar}` will fail and `C {baz}` is not tested by **Pegged**.
+If `A` succeeds, `foo` is called on its result. If `B` then fails, `bar` is still called on its resulting parse tree. Unless `bar` changes `B.success` to `true` (a legal, but dangerous move), `B {bar}` will fail and `C {baz}` is not tested by **Pegged**.
 
 A previous version of **Pegged** called actions only on successful parses. This forbade 'recovery rules', that'd accept a failed parse attempt and correct it to make it OK. So I'm testing letting rules be called after any parse result.
 
