@@ -42,7 +42,7 @@ enum p5 = MyGrammar2.Rule3.parse(input); // NOK!
 What is Really Implemented
 --------------------------
 
-After playing for a while with the previous idea, I found out it was not so handy on real grammars. What I implemented is named grammars. A grammar can have a name, which is an identifier on the first line, followed by a colon:
+After playing for a while with the previous idea, I found out it was not so handy on real grammars. What I implemented are named grammars. A grammar can have a name, which is an identifier on the first line, followed by a colon:
 
 ```
 MyGramm:
