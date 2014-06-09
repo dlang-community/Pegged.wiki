@@ -80,7 +80,7 @@ You might have seen that in the first example, rules were PascalCased, whereas t
 class <- ...
 ```
 
-This won't fly and the compiler will shout loudly if you try. FWIW, I use `PascalCase` for my own grammars. [[Predefined Rules]] are all lowercase, as they are functions (following the D convention in this).
+This won't fly and the compiler will shout loudly if you try. FWIW, I use `PascalCase` for my own grammars. [[Predefined Parsers]] are all lowercase, as they are functions (following the D convention in this).
 
 * * * *
 
