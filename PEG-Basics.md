@@ -1,7 +1,7 @@
 PEG Basics
 ==========
 
-Parsing Expressions Grammars (PEG) are a recent addition to the grammar and parsing world. They were proposed by Bryan Ford in 2004 (see [Wikipedia](http://en.wikipedia.org/wiki/Parsing_expression_grammar).
+Parsing Expressions Grammars (PEG) are a recent addition to the grammar and parsing world. They were proposed by Bryan Ford in 2004 (see [Wikipedia](http://en.wikipedia.org/wiki/Parsing_expression_grammar)).
 
 Mostly, they describe a way to _read_ inputs and destructure them into rules instead of explaining how to produce strings, as other grammars do. Bryan Ford created them with programming languages in mind and, as such, they are well suited to describe computer/machine grammars (DSL, JSON, the D grammar, even the PEG grammar itself).
 
