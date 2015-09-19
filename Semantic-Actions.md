@@ -59,7 +59,7 @@ What are actions good for? They offer the user an opportunity to act on the pars
 ```d
 PT cutChildren(PT)(PT p)
 {
-    p.children == null;
+    p.children = null;
     return p;
 }
 ```
