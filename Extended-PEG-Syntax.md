@@ -278,7 +278,7 @@ Number2 <  digit digit digit
 Spacing <- ('_' / ' ')*
 ```
 
-The previous `Number2` will match "123", but also "1_23" or "12   __3__".
+The previous `Number2` will match `"123"`, but also `"1_23"` or `"12   __3__"`.
 
 `< ` does not apply the spacing inside `e*`or `e+`. This is to avoid nasty bugs for a user caught unaware by space-consuming. If you need space-consumption inside a zero-or-more or one-or-more construct, put `Spacing` explicitly inside the block:
 
@@ -289,7 +289,7 @@ Number2 <  (digit Spacing)+
 Spacing <- ('_' / blank)*
 ```
 
-`Number1` will match "123" but not "1 23" or "10_000". `Number2` is nearer to what a D lexer would accept: "10_000" is OK.
+`Number1` will match `"123"` but not `"1 23"` or `"10_000"`. `Number2` is nearer to what a D lexer would accept: `"10_000"` is OK.
 
 If you're using **Pegged** to parse a programming language with comments, a nice trick is to put a call to both whitechars and comments rules in `Spacing` (see **Pegged** own grammar for an example). That way, you can put comments anywhere a space can be and they will be recognized and discarded while parsing.
 
