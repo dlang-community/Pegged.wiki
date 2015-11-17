@@ -11,7 +11,7 @@ For example:
 
 ```d
 asModule("arithmetic","arithmetic",
-Arithmetic:
+"Arithmetic:
     Expr     <- Factor AddExpr*
     AddExpr  <- ('+'/'-') Factor
     Factor   <- Primary MulExpr*
