@@ -319,6 +319,17 @@ MultiLineAlternation <-
 	/ 'c'
 ```
 
+Case Insensitive Literals
+-------------------------
+
+Some languages, such as HTML and Pascal, have case insensitive keywords.  Appending an `i` to the literal causes the input and the literal to be compared case-insensitively, using std.uni.icmp. Thus, the rule
+
+```
+Keyword <- "writeln"i
+```
+
+will match `writeln`, `WriteLn`, `WRITELN`, etc.
+
 Parameterized Rules
 -------------------
 
