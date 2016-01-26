@@ -44,7 +44,7 @@ Large grammars:
 
 Grammars that have hundreds of rules:
 
-* [dgrammar.d](https://github.com/PhilippeSigaud/Pegged/blob/master/pegged/examples/dgrammar.d). It's a first pass through the http://dlang.org online spec. It's about 500 rules long! **Pegged** generates the module in a few seconds alright, but the resulting module is a bit slow to load wile linking (as in, 1-2 secs). It's probably buggy, though I corrected dozens of errors.
+* [dgrammar.d](https://github.com/PhilippeSigaud/Pegged/blob/master/pegged/examples/dgrammar.d). It's a first pass through the http://dlang.org online spec. It's about 500 rules long! **Pegged** generates the module in a few seconds alright, but the resulting module is a bit slow to load while linking (as in, 1-2 secs). It's probably buggy, though I corrected dozens of errors.
 
 
 To Be Added:
