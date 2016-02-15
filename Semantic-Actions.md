@@ -107,7 +107,7 @@ PT opening(PT)(PT p)
 PT closing(PT)(PT p)
 {
     if (nameStack.back != p.matches[0])
-        p.success = false; // Make the rule fail
+        p.successful = false; // Make the rule fail
     else
         nameStack.popBack;
     return p;
@@ -129,9 +129,9 @@ XML:
 Now, let's test it:
 
 ```d
-assert( XML("<a> Hello <b> World </b> ! </a>").success);
-assert(!XML("<a> Hello <b> World </c> ! </a>").success); // <b> closed by a </c>
-assert(!XML("<a> Hello <b> World </a> ! </b>").success); // <a> and <b> incorrectly nested
+assert( XML("<a> Hello <b> World </b> ! </a>").successful);
+assert(!XML("<a> Hello <b> World </c> ! </a>").successful); // <b> closed by a </c>
+assert(!XML("<a> Hello <b> World </a> ! </b>").successful); // <a> and <b> incorrectly nested
 ```
 
 As you can see, correctly nested nodes get parsed, but not incorrectly closed and nested nodes. This means actions do validation *while parsing* and, if the parsing is successful, you can be sure the input is a correctly nested collection of nodes and that the parse tree is also correct for any following function to act upon.
@@ -181,7 +181,7 @@ Actions are called when a rule finishes parsing, successfully or not. Note that 
 Rule1 <- A {foo} B {bar} C {baz}
 ```
 
-If `A` succeeds, `foo` is called on its result. If `B` then fails, `bar` is still called on its resulting parse tree. Unless `bar` changes `B.success` to `true` (a legal, but dangerous move), `B {bar}` will fail and `C {baz}` is not tested by **Pegged**.
+If `A` succeeds, `foo` is called on its result. If `B` then fails, `bar` is still called on its resulting parse tree. Unless `bar` changes `B.successful` to `true` (a legal, but dangerous move), `B {bar}` will fail and `C {baz}` is not tested by **Pegged**.
 
 A previous version of **Pegged** called actions only on successful parses. This forbade 'recovery rules', that'd accept a failed parse attempt and correct it to make it OK. So I'm testing letting rules be called after any parse result.
 
@@ -212,8 +212,8 @@ For now, **Pegged** has no predefined actions. Here is the minimum list I want t
 * discardChildren (nullifies the `children` field of a parse tree)
 * discardMatches (nullifies the `matches` field of a parse tree)
 * fuseMatches (concatenates a parse tree's matches together)
-* failure (parsetree.success = false)
-* success (parsetree.success = true)
+* failure (parsetree.successful = false)
+* success (parsetree.successful = true)
 * discard (discards anything the parse tree achieved: reset `.end` to be equal to `.begin`, discards the matches and the children)
 
 Possible Extensions
