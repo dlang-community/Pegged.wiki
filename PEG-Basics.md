@@ -17,7 +17,7 @@ Using the PEG formalism, the terminals (parsing expressions that do not depend o
 
 - `.` (dot) is an expression matching any character. It does _not_ match the empty string.
 
-- As a notation shortcut, regex-like char ranges are there : `[abc]` will match 'a' or 'b' or 'c'. If offered "abc" as input, it will match the first 'a' and then stop. `[a-z]` is a range of chars and will match any char in 'a', 'b', 'c', ..., 'z'. [0-9] will match any decimal digit. You can combine ranges in one expression, like this: [a-zA-Z0-9_]: any lowercase or uppercase English letter or any digit or an underscore.
+- As a notation shortcut, regex-like char ranges are there : `[abc]` will match 'a' or 'b' or 'c'. If offered "abc" as input, it will match the first 'a' and then stop. `[a-z]` is a range of chars and will match any char in 'a', 'b', 'c', ..., 'z'. `[0-9]` will match any decimal digit. You can combine ranges in one expression, like this: `[a-zA-Z0-9_]`: any lowercase or uppercase English letter or any digit or an underscore.
 
 Note that parsing expressions begin their parsing at the first character in the input. They do not 'skip' chars to find a match, as regular expressions do.
 
