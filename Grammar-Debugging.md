@@ -1,0 +1,3 @@
+**(Under construction)**
+
+Sometimes it is difficult to see why your grammar fails to parse a certain input, and you would wish to see inside what's going on. Pegged allows you to do just that after enabling the built-in tracer. Beware that tracing can produce a lot of output, especially with large grammars, so read on to learn about conditional tracing. Try not to trace non-memoizing parsers, as it is little practical to analyse gigabytes of tracing. In other words: don't trace compile-time generated parsers because they don't support memoization.
