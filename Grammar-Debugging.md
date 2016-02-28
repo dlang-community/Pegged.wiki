@@ -170,7 +170,7 @@ Note that the tracing happens inside the PEG primitives that are used by the gen
 ----------
 
 * * * *
-Next lesson: [[Testing Grammars]]
+Next lesson: [[Grammar Testing]]
 
 * * * *
 
