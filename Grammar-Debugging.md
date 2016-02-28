@@ -166,3 +166,12 @@ The file `TraceLog.txt` is generated with the following contents:
 Each line starts with a sequence of numerals indicating the depth at which a rule is evaluated. This is followed by a line and column indication of the position in the input. The trace message itself shows what rule is currently being considered on which fragment of the input, and whether the match succeeded or failed.
 
 Note that the tracing happens inside the PEG primitives that are used by the generated function templates that make up the parser. That is why the trace messages may appear alien at first, but on a closer look you should be able to recognise the identifiers from your grammar and deduce which expression is at work on each line.
+
+----------
+
+* * * *
+Next lesson: [[Testing Grammars]]
+
+* * * *
+
+[[Pegged Tutorial]]
