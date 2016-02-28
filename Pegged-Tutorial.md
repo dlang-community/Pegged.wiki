@@ -36,4 +36,6 @@ The following pages will show you how to use **Pegged** to create grammars and p
 
 16) [[Optimizations]]
 
-17) [[Grammar Testing]]
+17) [[Grammar Debugging]]
+
+18) [[Grammar Testing]]
