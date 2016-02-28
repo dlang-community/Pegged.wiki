@@ -80,7 +80,7 @@ Not only will that make the grammar more readable, it'll also make it more effic
 ----------
 
 * * * *
-Next lesson: [[Testing Grammars]]
+Next lesson: [[Grammar Debugging]]
 
 * * * *
 
