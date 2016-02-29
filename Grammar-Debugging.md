@@ -39,7 +39,7 @@ tail -f TraceLog.txt
 
 ## Summary
 
-Tracing is off by default. Call `traceAll();` to trace everything. Exclusion of Pegged built-ins is supported using `setTraceConditionFunction`, which can also be used to exclude specific parts if you write the condition for it. Tracing of compile time generated parsers is supported but not recommended, as they do not memoize. The thing that is not supported is tracing of compile time generated parse trees (if you have `enum p = MyParser(input);` then change it `auto p = MyParser(input);`).
+Tracing is off by default. Call `traceAll();` to trace everything. Exclusion of Pegged built-ins is supported using `setTraceConditionFunction`, which can also be used to exclude specific parts if you write the condition for it. Tracing of compile time generated parsers is supported but not recommended, as they do not memoize. The thing that is not supported is tracing of compile time generated parse trees (if you have `enum p = MyParser(input);` then change it to `auto p = MyParser(input);`).
 
 ## Example
 
