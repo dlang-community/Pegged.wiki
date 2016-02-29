@@ -37,6 +37,10 @@ This writes the trace to `TraceLog.txt`. If you are on a Posix system, you can f
 tail -f TraceLog.txt
 ```
 
+## Summary
+
+Tracing is off by default. Call `traceAll();` to trace everything. Exclusion of Pegged built-ins is supported using `setTraceConditionFunction`, which can also be used to exclude specific parts if you write the condition for it. Tracing of compile time generated parsers is supported but not recommended, as they do not memoize. The thing that is not supported is tracing of compile time generated parse trees (if you have `enum p = MyParser(input);` then change it `auto p = MyParser(input);`).
+
 ## Example
 
 Let's say we have followed the example from [[Grammars as D Modules|Grammars-as-D-Modules]] and generated `arithmetic.d` by running `rdmd` on a file with the following contents:
