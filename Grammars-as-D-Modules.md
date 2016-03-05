@@ -4,7 +4,7 @@ Grammars a D Modules
 Before being mixed-in, a grammar output by `grammar` is just a string. If you do not want to generate your grammar anew each time your module is compiled, save the grammar code as a D module and import it. I found I needed this frequently enough to put the functionality in **Pegged**:
 
 ```d
-asModule("moduleName", "my/project/hierarchy/fileName", myGrammar);
+asModule("moduleName", "my/project/hierarchy/fileName", myGrammar, optHeader);
 ```
 
 For example:
@@ -36,6 +36,7 @@ enum parseTree = Arithmetic(input);
 ```
 
 That should speed up the compiling, since the grammar is already generated.
+Also you can use optional header for instance for importing your own modules with semantic actions.
 
 As another example **Pegged**'s own parser, the one used by `grammar` to parse the grammar-as-a-string the user provides, is generated like this:
 
