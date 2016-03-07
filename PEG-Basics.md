@@ -48,7 +48,7 @@ Rules are named parsing expressions, that can be used in other parsing expressio
 
 So: `as <- 'a'*` is a rule named `as` that matches zero or more 'a' chars. `abSequence <- ('a' / 'b')*` is a rule matching any sequence of zero or more chars, with 'a' or 'b' as elements. It will parse 'aaaa', but also 'ababbaab' and so on.
 
-Here is a rule matching C-like identifiers: `Identifier <- [a-zA-Z_] [a-zA_Z0-9_]*`
+Here is a rule matching C-like identifiers: `Identifier <- [a-zA-Z_] [a-zA-Z0-9_]*`
 
 And here is a rule matching end-of-input: `endOfInput <- !.`. Indeed, it fails if there is any char left in the input, and succeeds otherwise).
 
