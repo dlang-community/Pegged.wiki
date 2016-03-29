@@ -34,3 +34,9 @@ Arithmetic  [0, 17]["1", "+", "2", "-", "(", "3", "*", "x", "-", "5", ")", "*", 
 ```
 
 As you can see, even with a simple grammar, a parse tree can become a big beast quite rapidly. See [[Extended PEG Syntax]] to learn how to tell **Pegged** to drop branches from the tree.
+
+In addition to dumping a parse tree to a string as shown above, you can generate an HTML file containing an expandable tree view. This makes inspecting large parse trees a lot easier. For example:
+```d
+    toHTML(Arithmetic("1 + 2 - (3*x-5)*6"), "output");
+```
+will generate the file `output.html` in your working directory. Make sure to open it in a browser that supports the [HTML5 `details` element](http://www.w3schools.com/tags/tag_details.asp).
