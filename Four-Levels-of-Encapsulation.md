@@ -1,3 +1,5 @@
+**_This page is outdated and has lost its relevance since about 2012._**
+
 The Four Levels of Encapsulation
 ================================
 
