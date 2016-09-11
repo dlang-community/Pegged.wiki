@@ -1,3 +1,5 @@
+**_This page describes a feature that was removed from Pegged on September 1, 2012!_**
+
 Parsing Levels
 ==============
 
