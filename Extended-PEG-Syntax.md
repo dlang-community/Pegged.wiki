@@ -3,7 +3,7 @@ Extended PEG Syntax
 
 As we saw in [[PEG Basics]] and [[Declaring a Grammar]], **Pegged** implements the entire PEG syntax, exactly as it was defined by its author.
 
-Now, I felt the need to extend this a little bit. At that time, semantic actions were not implemented in **Pegged** so now that they are, these extensions are not strictly necessary, but they are useful shortcuts.
+Now, I felt the need to extend this a little bit. At that time, semantic actions were not implemented in **Pegged** so now that they are, some of these extensions are not strictly necessary, but they are useful shortcuts.
 
 Discarding a Node
 -----------------
