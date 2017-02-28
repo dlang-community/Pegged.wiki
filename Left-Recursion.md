@@ -71,6 +71,15 @@ Another example: two rules that are mutually left-recursive.
 Bounded Left-Recursion
 ======================
 
-The traditional approach to deal with left-recursion is at the grammar level, by rewriting the rules (without changing the language). This puts a large burden on the grammar writer, changes the structure of the grammar and obscures intentions, changes the parse trees, and changes associativity. I won't go into details here.
+The traditional approach to deal with left-recursion is at the grammar level, by cleverly splitting up and rearranging the rules (without changing the language). This puts a large burden on the grammar writer, changes the structure of the grammar and obscures intentions, changes the parse trees, and changes associativity. I won't go into details here, but this requires the grammar writer to be aware of all left-recursions, however hidden and indirect. And this process gets harder the more rules are involved, I doubt it is even possible to eliminate all left-recursions from multiple interlocking left-recursive cycles like the above.
+
+Luckily, an alternative has been discovered: bounded recursion [1, 2]. It involves two critical concepts:
+ 1. A way to control recursion step by step.
+ 2. A condition for when to stop recursion.
 
 
+References
+----------
+[1] Sergio Medeiros, Fabio Mascarenhas, Roberto Ieruésalimschy, *Left Recursion in Parsing Expression Grammars*, Programming Languages, Volume 7554 of the series Lecture Notes in Computer Science pp 27-41, 2012. http://www.inf.puc-rio.br/~roberto/docs/sblp2012.pdf
+
+[2] Nicolas Laurent, Kim Mens, *Parsing Expression Grammars Made Practical*, Proceedings of the 2015 ACM SIGPLAN International Conference on Software Language Engineering, pp 167-172. http://arxiv.org/pdf/1509.02439v1.pdf
