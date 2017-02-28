@@ -77,6 +77,32 @@ Luckily, an alternative has been discovered: bounded recursion [1, 2]. It involv
  1. A way to control recursion step by step.
  2. A condition for when to stop recursion.
 
+Recursion Control
+-----------------
+
+Let's simplify things a bit, and assume that the recursive rule at the top of this page can be implemented as
+```D
+ParseTree E(ParseTree p)
+{
+    PareTree result = E(p);
+    /* ... */
+    return result;
+}
+```
+This of course recurses with no end. Now, extend this with keeping track of the position in the input, and keeping a log or memoization table of the results of previous recursions:
+```D
+ParseTree E(ParseTree p, size_t position)
+{
+    static ParseTree[size_t] results;    // Known results for successfully parsed positions
+    PareTree result = E(p, position);
+    results[position] = result;
+    /* ... */
+    if result.successful
+        position++;
+    return result;
+}
+```
+
 
 References
 ----------
