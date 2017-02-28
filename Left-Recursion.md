@@ -77,6 +77,25 @@ Luckily, an alternative has been discovered: bounded recursion [1, 2]. It involv
  1. A way to control recursion step by step.
  2. A condition for when to stop recursion.
 
+Let's look at the second concept first.
+
+Stopping Condition
+------------------
+
+Medeiros et al. [1] show is that when in left-recursion, the part of the input that can be matched increases with every recursion, but only up to a certain depth. Recursing beyond thiss depth matches a shorter part, before increasing again up to the maximum. So, recursion should stop when the length of the match stops to grow. 
+
+Writing things out by hand will clarify, using the recursive rule from before
+```
+E <- E '+n' / 'n'
+```
+Using superscript for recursion depth, `E`<sup>*n*</sup> is the *n*th recursion, which looks like
+
+
+`E`<sup>*n*</sup>` <- E`<sup>*n-1*</sup>` '+n' / 'n'`
+
+We can make `E` recourse no more than *n* times if we define `E`<sup>0</sup> to fail. You then get the following progression:
+
+
 Recursion Control
 -----------------
 
