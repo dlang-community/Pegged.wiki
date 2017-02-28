@@ -55,6 +55,7 @@ It can yet be more complicated. For inputs like `nlm-n+(aaa)n`, this grammar has
 1. `E <- F <- E`
 2. `G <- H <- G`
 3. `E <- F <- G <- E`
+
 Meaning that there is more than one way to left-recurse at the same input.
 
 Another example: two rules that are mutually left-recursive.
