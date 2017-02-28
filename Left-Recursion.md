@@ -95,6 +95,17 @@ Using superscript for recursion depth, `E`<sup>*n*</sup> is the *n*th recursion,
 
 We can make `E` recourse no more than *n* times if we define `E`<sup>0</sup> to fail. You then get the following progression:
 
+`E`<sup>*0*</sup>` <- fail`
+
+`E`<sup>*1*</sup>` <- E`<sup>*0*</sup>` '+n' / 'n'` = `'n'`
+
+`E`<sup>*2*</sup>` <- E`<sup>*1*</sup>` '+n' / 'n'` = `'n' '+n' / 'n'`
+
+`E`<sup>*3*</sup>` <- E`<sup>*2*</sup>` '+n' / 'n'` = `('n' '+n' / 'n') '+n' / 'n'`
+
+...
+
+`E`<sup>*n*</sup>` <- E`<sup>*n-1*</sup>` '+n' / 'n'`
 
 Recursion Control
 -----------------
