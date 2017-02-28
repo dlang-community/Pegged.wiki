@@ -110,6 +110,7 @@ Features
 
 More advanced features, outside the standard PEG perimeter are there to bring more power in the mix:
 
+* Full support for [[Left-Recursion]] in grammars.
 * **Parameterized rules**: `"List(E, Sep) <- E (Sep E)*"` is possible. The previous rule defines a parameterized parser taking two other parsers (namely, `E` and `Sep`) to match a `Sep`-separated list of `E`'s.  Entire grammars can be parameterized, too. See [Parameterized Rules](https://github.com/PhilippeSigaud/Pegged/wiki/Parameterized-Rules) to see what's possible.
 * **Semantic actions** can be added to any rule in a grammar. Once a rule has matched, its associated action is called on the rule output and passed as final result to other parsers further up the grammar. Do what you want to the parse tree. If the passed actions are delegates, they can access external variables. See [Semantic Actions](https://github.com/PhilippeSigaud/Pegged/wiki/Semantic-Actions).
 
