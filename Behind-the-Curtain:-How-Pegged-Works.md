@@ -139,7 +139,7 @@ And presto, you have your own *grammar-to-make-grammars* to play with. This mean
 The Parsing Engine
 ------------------
 
-Right now, what `pegged/grammar.d` generates is a standard top-down, recursive-descent parser with memoization and no backtracking, since it's the most natural parser for PEGs. Changing the parser generator would allow **Pegged** to accept an LL(1) or LALR(1) grammar, for example, and generate the corresponding parser. On my TODO list, there is trying GLR and LALR(1). Of course, in that case, the PEG formalism is lost, as PEG and LALR(1) grammars are not the same. **Pegged** would then become a more general parser generator and not a PEG parser generator. We will see.
+Right now, what `pegged/grammar.d` generates is a top-down, recursive-descent parser with memoization and no backtracking, since it's the most natural parser for PEGs. In addition it is extended to deal with [[Left-Recursion]] in grammars. Changing the parser generator would allow **Pegged** to accept an LL(1) or LALR(1) grammar, for example, and generate the corresponding parser. On my TODO list, there is trying GLR and LALR(1). Of course, in that case, the PEG formalism is lost, as PEG and LALR(1) grammars are not the same. **Pegged** would then become a more general parser generator and not a PEG parser generator. We will see.
 
 * * * *
 
