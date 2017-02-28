@@ -67,7 +67,6 @@ Another example: two rules that are mutually left-recursive.
 ```
 1. `L <- P <- L`
 2. `P <- P`
-```
 
 Bounded Left-Recursion
 ======================
