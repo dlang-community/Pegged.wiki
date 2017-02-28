@@ -328,7 +328,7 @@ The traditional PEG alternation `/` implements prioritised choice, meaning that 
 Rule1 <- ( 'aaa' / 'aaab' ) 'cc'
 ```
 
-When `Rule1` is tried on the input `aaabcc` it fails, because after `aaa` matches, only `cc` is tried on `bcc`, which fails. The obvious solution here is to swap the literals in the alternation, so the longest literal is tried first. There are languages however where you don't know which option will produce the longest match. Then you would want to evaluate all rules in an alternation, compare the length of their matches and proceed with the option that consumes the most input. You can achieve this in Pegged by using `|` instead of `/`:
+When `Rule1` is tried on the input `aaabcc` it fails, because after `aaa` matches, only `cc` is tried on `bcc`, which fails. The obvious solution here is to swap the literals in the alternation, so the longest literal is tried first. There are languages however where you don't know which option will produce the longest match. Then you would want to evaluate all rules in an alternation, compare the length of their matches and proceed with the option that consumes the most input. You can achieve this in **Pegged** by using `|` instead of `/`:
 
 ```
 Rule1 <- ( 'aaa' | 'aaab' ) 'cc'
@@ -339,7 +339,7 @@ This will cussessfully parse `aaabcc`.
 Case Insensitive Literals
 -------------------------
 
-Some languages, such as HTML and Pascal, have case insensitive keywords.  Appending an `i` to the literal causes the input and the literal to be compared case-insensitively, using std.uni.icmp. Thus, the rule
+Some languages, such as HTML and Pascal, have case insensitive keywords.  Appending an `i` to the literal causes the input and the literal to be compared case-insensitively, using `std.uni.icmp`. Thus, the rule
 
 ```
 Keyword <- "writeln"i
