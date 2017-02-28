@@ -1,0 +1,1 @@
+Traditional PEG does not support left-recursion in grammars. **Pegged** *does* support all sorts of left-recursion, so you don't need to worry about it. The remainder of this page will explain what left-recursion is, and how **Pegged** detects and deals with it.
