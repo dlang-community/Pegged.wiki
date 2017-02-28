@@ -68,3 +68,10 @@ Another example: two rules that are mutually left-recursive.
 1. `L <- P <- L`
 2. `P <- P`
 ```
+
+Bounded Left-Recursion
+======================
+
+The traditional approach to deal with left-recursion is at the grammar level, by rewriting the rules (without changing the language). This puts a large burden on the grammar writer, changes the structure of the grammar and obscures intentions, changes the parse trees, and changes associativity. I won't go into details here.
+
+
