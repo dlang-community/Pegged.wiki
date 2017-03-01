@@ -117,7 +117,7 @@ ParseTree E(ParseTree p)
     return result;
 }
 ```
-This of course recurses with no end. Now, instead of a recursive call loop, allow only one recursive call by means of global data and implement the loop as a controlled while loop:
+This of course recurses with no end. Now (closely following [2]) instead of a recursive call loop, allow only one recursive call by means of a check on global data and implement the loop as a controlled while loop:
 ```D
 ParseTree E(ParseTree p)
 {
