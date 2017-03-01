@@ -153,9 +153,19 @@ You should be able to see how this implements the manual progression that we did
 
 Note that the function `E` is not actually called recursively *i* times when `E` is evaluated with a recursive bound of *i*. The bound is increased step by step, while the previous step is kept readily available. So complexity is linear.
 
+Implementation
+--------------
+
 In **Pegged** the principle above is extended in two ways:
  1. `prev` is replaced by an associative array so that `E` can be evaluated at various positions in the input.
  1. Ordinary memoization of rules that are part of the same cycle is temporarily blocked, so they don't interfere with the recursive progression.
+
+It is important that this controlled left-recursion is not implemented in every rule. Only one rule in a left-recursive cycle needs this, and it should not be a rule at which several cycles intersect. The module [pegged/introspection.d](https://github.com/PhilippeSigaud/Pegged/blob/master/pegged/introspection.d) is used prior to parser construction to analyse the grammar and detect left-recursive cycles, then identify rules that will get a bounded left-recursion implementation, as well as the rules for which memoization needs to be prevented during left-recursion. All this happens by default without the user noticing.
+
+Caveat
+------
+
+Currently, memoization is not supported at compile time. For the same reason, compile time parser construction is not supported if the grammar is left-recursive. A warning will be issued in that case, recommending to generate the parser `asModule`, which is more efficient most of the time anyway.
 
 References
 ----------
