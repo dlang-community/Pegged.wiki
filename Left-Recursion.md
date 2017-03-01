@@ -92,7 +92,7 @@ Let's indicate recursion depth between parentheses, where `E(i)` is the *i*<sup>
 ```
 E(i) <- E(i-1) '+n' / 'n'
 ```
-We can make `E` recourse no more than *i* times if we define `E(0)` to fail. You then get the following progression:
+We can make `E` recurse no more than *i* times if we define `E(0)` to fail. You then get the following progression:
 
 `E(0) <- fail`
 
