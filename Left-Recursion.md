@@ -122,20 +122,20 @@ This of course recurses with no end. Now, instead of a recursive call loop, allo
 ParseTree E(ParseTree p)
 {
     static ParseTree prev = none;             // No recursion has happened.
-    if (prev != none)                         // We are recursing. Instead of evaluating E anew,
-        return prev;                          //     return the memoized result.
+    if (prev != none)                         // We are recursing. Don't evaluate E anew
+        return prev;                          //     return the memoized result instead.
     ParseTree current = fail;                 // E(0).
     prev = current;                           // Stop on next recursive call. 
-    while (true)                              // Controlled loop, try E with increasing recursion bound.
-    {
+    while (true)                              // Controlled loop, try E with increased
+    {                                         //      recursion bound.
         PareTree result = E(p) ~ "+n" || "n"; // This is E(n) <- E(n-1) "+n" / "n"
-        if (result.length > current.length)   // The match length is growing, continue the loop.
+        if (result.length > current.length)   // The match length is growing, continue.
         {
-            prev = result;                    // Memoize the result, this is E(n-1) when we recurse.
+            prev = result;                    // Memoize E(n-1) for when we recurse.
             current = result;
         }
-        else                                  // Optimum bound exceeded, current is the best match.
-        {
+        else                                  // Optimum bound exceeded, current is
+        {                                     //       the best match.
             prev = none;                      // Clean up.
             return current;                   // Done.
         }
