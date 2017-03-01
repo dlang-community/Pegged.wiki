@@ -142,7 +142,20 @@ ParseTree E(ParseTree p)
     }
 }
 ```
+You should be able to see how this implements the manual progression that we did above:
+ 1. When `E` is evaluated for the first time, `E(0)` (`prev`) is set to `fail` before we get to the while loop.
+ 1. In the while loop, `E(1)` (`result`) is produced. The recursive call to `E` returns `E(0)` immediately. So `E(1)` = `"n"`.
+ 1. The match length of `"n"` is longer than the match length of `fail` which is 0, so `E(1)` is memoized and the loop continues.
+ 1. Round two in the loop produces `E(2)` (`result`). Again, the recursive call to `E` returns `E(1)` immediately. So `E(2)` = `"n+n" || "n"`.
+ 1. `E(2)` matches the input `"n+n"`, and its length is longer than that of `"n"`, so `E(2)` is memoized and the loop continues.
+ 1. Round three in the loop produces `E(3)`. `E(2)` is obtained immediately, so `E(3)` = `("n+n" || "n") "+n" || "n"`.
+ 1. Although `E(3)` matches the input with `"n"`, its length is not longer than the match of `E(2)`. Therefore `E(2)` is returned which ends the loop.
 
+Note that the function `E` is not actually called recursively *i* times when `E` is evaluated with a recursive bound of *i*. The bound is increased step by step, while the previous step is kept readily available. So complexity is linear.
+
+In **Pegged** the principle above is extended in two ways:
+ 1. `prev` is replaced by an associative array so that `E` can be evaluated at various positions in the input.
+ 1. Ordinary memoization of rules that are part of the same cycle is temporarily blocked, so they don't interfere with the recursive progression.
 
 References
 ----------
