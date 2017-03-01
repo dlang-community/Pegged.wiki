@@ -334,7 +334,7 @@ When `Rule1` is tried on the input `aaabcc` it fails, because after `aaa` matche
 Rule1 <- ( 'aaa' | 'aaab' ) 'cc'
 ```
 
-This will cussessfully parse `aaabcc`.
+This will successfully parse `aaabcc`.
 
 Case Insensitive Literals
 -------------------------
