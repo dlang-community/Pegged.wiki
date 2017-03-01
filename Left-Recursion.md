@@ -82,7 +82,7 @@ Let's look at the second concept first.
 Stopping Condition
 ------------------
 
-Medeiros et al. [1] show is that when in left-recursion, the part of the input that can be matched increases with every recursion, but only up to a certain depth. Recursing beyond thiss depth matches a shorter part, before increasing again up to the maximum. So, recursion should stop when the length of the match stops to grow. 
+Medeiros et al. [1] show is that when in left-recursion, the part of the input that can be matched increases with every recursion, but only up to a certain depth. Recursing beyond this depth matches a shorter part, before increasing again up to the maximum. So, recursion should stop when the length of the match stops to grow. 
 
 Writing things out by hand will clarify, using the recursive rule from before
 ```
@@ -103,9 +103,9 @@ We can make `E` recourse no more than *n* times if we define `E`<sup>0</sup> to 
 
 `E`<sup>*3*</sup>` <- E`<sup>*2*</sup>` '+n' / 'n'` = `('n' '+n' / 'n') '+n' / 'n'`
 
-...
+Etcetera.
 
-`E`<sup>*n*</sup>` <- E`<sup>*n-1*</sup>` '+n' / 'n'`
+When applied to an input string of `n+n`, `E`<sup>*1*</sup>` will only match the first `n`, `E`<sup>*2*</sup>` will match the complete input `n+n`, but `E`<sup>*3*</sup>` will again only match the first `n`. So in this case recursion should stop after `E`<sup>*2*</sup>`. You can continue this yourself and you'll see that on longer inputs like `n+n+n` an extra `+n` is matched for each recursion, until again only the first `n` can be matched when the optimum recursion depth is exceeded.
 
 Recursion Control
 -----------------
