@@ -88,48 +88,58 @@ Writing things out by hand will clarify, using the recursive rule from before
 ```
 E <- E '+n' / 'n'
 ```
-Using superscript for recursion depth, `E`<sup>*n*</sup> is the *n*th recursion, which looks like
+Let's indicate recursion depth between parentheses, where `E(i)` is the *i*<sup>th</sup> recursion, so
+```
+E(i) <- E(i-1) '+n' / 'n'
+```
+We can make `E` recourse no more than *i* times if we define `E(0)` to fail. You then get the following progression:
 
+`E(0) <- fail`
 
-`E`<sup>*n*</sup>` <- E`<sup>*n-1*</sup>` '+n' / 'n'`
+`E(1) <- E(0) '+n' / 'n'` = `'n'`
 
-We can make `E` recourse no more than *n* times if we define `E`<sup>0</sup> to fail. You then get the following progression:
+`E(2) <- E(1) '+n' / 'n'` = `'n' '+n' / 'n'`
 
-`E`<sup>*0*</sup>` <- fail`
-
-`E`<sup>*1*</sup>` <- E`<sup>*0*</sup>` '+n' / 'n'` = `'n'`
-
-`E`<sup>*2*</sup>` <- E`<sup>*1*</sup>` '+n' / 'n'` = `'n' '+n' / 'n'`
-
-`E`<sup>*3*</sup>` <- E`<sup>*2*</sup>` '+n' / 'n'` = `('n' '+n' / 'n') '+n' / 'n'`
+`E(3) <- E(2) '+n' / 'n'` = `('n' '+n' / 'n') '+n' / 'n'`
 
 Etcetera.
 
-When applied to an input string of `n+n`, `E`<sup>*1*</sup>` will only match the first `n`, `E`<sup>*2*</sup>` will match the complete input `n+n`, but `E`<sup>*3*</sup>` will again only match the first `n`. So in this case recursion should stop after `E`<sup>*2*</sup>`. You can continue this yourself and you'll see that on longer inputs like `n+n+n` an extra `+n` is matched for each recursion, until again only the first `n` can be matched when the optimum recursion depth is exceeded.
+When applied to an input string of `n+n`, `E(1)` will only match the first `n`, `E(2)` will match the complete input `n+n`, but `E(3)` will again only match the first `n`. So in this case recursion should stop after `E(2)`. You can continue this yourself and you'll see that on longer inputs like `n+n+n` an extra `+n` is matched for each recursion, until again only the first `n` can be matched when the optimum recursion depth is exceeded.
 
 Recursion Control
 -----------------
 
-Let's simplify things a bit, and assume that the recursive rule at the top of this page can be implemented as
+Let's simplify things a bit, and assume that the recursive rule above can be implemented (pseudo code) as
 ```D
 ParseTree E(ParseTree p)
 {
-    PareTree result = E(p);
-    /* ... */
+    PareTree result = E(p) ~ "+n" || "n";
     return result;
 }
 ```
-This of course recurses with no end. Now, extend this with keeping track of the position in the input, and keeping a log or memoization table of the results of previous recursions:
+This of course recurses with no end. Now, instead of a recursive call loop, allow only one recursive call by means of global data and implement the loop as a controlled while loop:
 ```D
-ParseTree E(ParseTree p, size_t position)
+ParseTree E(ParseTree p)
 {
-    static ParseTree[size_t] results;    // Known results for successfully parsed positions
-    PareTree result = E(p, position);
-    results[position] = result;
-    /* ... */
-    if result.successful
-        position++;
-    return result;
+    static ParseTree prev = none;             // No recursion has happened.
+    if (prev != none)                         // We are recursing. Instead of evaluating E anew,
+        return prev;                          //     return the memoized result.
+    ParseTree current = fail;                 // E(0).
+    prev = current;                           // Stop on next recursive call. 
+    while (true)                              // Controlled loop, try E with increasing recursion bound.
+    {
+        PareTree result = E(p) ~ "+n" || "n"; // This is E(n) <- E(n-1) "+n" / "n"
+        if (result.length > current.length)   // The match length is growing, continue the loop.
+        {
+            prev = result;                    // Memoize the result, this is E(n-1) when we recurse.
+            current = result;
+        }
+        else                                  // Optimum bound exceeded, current is the best match.
+        {
+            prev = none;                      // Clean up.
+            return current;                   // Done.
+        }
+    }
 }
 ```
 
