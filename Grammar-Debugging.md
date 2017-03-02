@@ -1,4 +1,4 @@
-Sometimes it is difficult to see why your grammar fails to parse a certain input, and you would wish to see inside what's going on. Pegged allows you to do just that after enabling the built-in tracer. Beware that tracing can produce a lot of output, especially with large grammars, so read on to learn about conditional tracing. Try not to trace non-memoizing parsers, as these may explode your trace file and contain a lot of repetition. In other words: avoid tracing compile-time generated parsers because they don't support memoization, generate the [[parser as a module|Grammars-as-D-Modules]] instead. Tracing is done at run time, so any parses done at compile time are not traced.
+Sometimes it is difficult to see why your grammar fails to parse a certain input, and you would wish to see inside what's going on. Since v0.3.2, **Pegged** allows you to do just that after enabling the built-in tracer. Beware that tracing can produce a lot of output, especially with large grammars, so read on to learn about conditional tracing. Try not to trace non-memoizing parsers, as these may explode your trace file and contain a lot of repetition. In other words: avoid tracing compile-time generated parsers because they don't support memoization, generate the [[parser as a module|Grammars-as-D-Modules]] instead. Tracing is done at run time, so any parses done at compile time are not traced.
 
 The tracer is implemented in `peg.d`, under the `version (tracer)` conditional. So to enable the tracer it is important that `peg.d` is included in the compilation and that `-version="tracer"` is given as compile option.
 
@@ -6,14 +6,14 @@ Tracing can be switched on and off dynamically, either by calling the global swi
 ```d
 version (tracer)
 {
-    setTraceConditionFunction(ruleName => ruleName.startsWith("MyGrammar"));
+    setTraceConditionFunction(function(string ruleName, const ref ParseTree p) {return ruleName.startsWith("MyGrammar");});
 }
 ```
 If you need to analyse a more elaborate parse and want to only start tracing when `RuleOfInterest` is tried, you can use the following condition function:
 ```d
 version (tracer)
 {
-    bool cond(string ruleName)
+    bool cond(string ruleName, const ref ParseTree p)
     {
         static startTrace = false;
         if (ruleName.startsWith("MyGrammar.RuleOfInterest"))
@@ -23,8 +23,13 @@ version (tracer)
     setTraceConditionFunction(&cond);
 }
 ```
+Or if you only want to start the trace after a certain position has been reached, replace the condition above with something like
+```d
+        if (p.begin > 4000)
+            startTrace = true;
+```
 
-The tracing itself is implemented using `std.experimental.logger` from Phobos, which means you can use its API to customise the logging. As traces can get very large, it is most practical to write the trace to a file. The default loggers decorate the messages with a time stamp and location information etcetera, which is not of interest in our case. Therefore, Pegged provides a specialisation of `FileLogger` called `TraceLogger` that just prints the trace message in the file. It is used like this:
+The tracing itself is implemented using `std.experimental.logger` from Phobos, which means you can use its API to customise the logging. As traces can get very large, it is most practical to write the trace to a file. The default loggers decorate the messages with a time stamp and location information etcetera, which is not of interest in our case. Therefore, **Pegged** provides a specialisation of `FileLogger` called `TraceLogger` that just prints the trace message in the file. It is used like this:
 ```d
 version (tracer)
 {
@@ -92,7 +97,7 @@ and compile with
 ```
 rdmd -Ipath/to/Pegged -version="tracer" test.d
 ```
-Because we are not linking with a precompiled Pegged, `peg.d` is dragged into the compilation through the inclusion of modules, so that the tracer is compiled in.
+Because we are not linking with a precompiled **Pegged**, `peg.d` is dragged into the compilation through the inclusion of modules, so that the tracer is compiled in.
 
 The file `TraceLog.txt` is generated with the following contents:
 ```
