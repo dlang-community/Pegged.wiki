@@ -39,4 +39,4 @@ In addition to dumping a parse tree to a string as shown above, you can generate
 ```d
     toHTML(Arithmetic("1 + 2 - (3*x-5)*6"), "output");
 ```
-will generate the file `output.html` in your working directory. Make sure to open it in a browser that supports the [HTML5 `details` tag](http://www.w3schools.com/tags/tag_details.asp).
+will generate the file `output.html` in your working directory. Make sure to open it in a browser that supports the [HTML5 `details` tag](http://www.w3schools.com/tags/tag_details.asp). Any failed rules are indicated in red, and the complete section of the input that is matched by a rule shows on mouse-over.
