@@ -37,7 +37,7 @@ We've seen that direct left-recursion happens when `E` calls into itself on the 
         F <- G H / J
         J <- K / E L
 ```
-This causes this left-recursive cycle: `E <- F <- J <- E` on an input that doesn't match `G H` and `K`.
+This causes this left-recursive cycle: `E <- F <- J <- E` on an input that doesn't match `G H` and `K`. Indirect left-recursion can also be hidden, of course.
 
 Interlocking cycles
 -------------------
