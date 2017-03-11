@@ -1,6 +1,9 @@
 **Pegged** shows you the rules that fail when you print out the parse tree or dump it to HTML and inspect it in our browser (see [[Parse-Result]]), but sometimes it is difficult to see *why* your grammar fails to parse a certain input, and you would wish to see inside what's going on. Since v0.3.2, **Pegged** allows you to do just that after enabling the built-in tracer. Beware that tracing can produce a lot of output, especially with large grammars, so read on to learn about conditional tracing. Try not to trace non-memoizing parsers, as these may explode your trace file and contain a lot of repetition. In other words: avoid tracing compile-time generated parsers because they don't support memoization, generate the [[parser as a module|Grammars-as-D-Modules]] instead. Tracing is done at run time, so any parses done at compile time are not traced.
 
-The tracer is implemented in `peg.d`, under the `version (tracer)` conditional. So to enable the tracer it is important that `peg.d` is included in the compilation and that `-version="tracer"` is given as compile option.
+The tracer is implemented in `peg.d`, under the `version (tracer)` conditional. So to enable the tracer it is important that `peg.d` is included in the compilation and that `-version="tracer"` is given as compile option. If you use `dub` for compilation, this can be accomplished by selecting the `tracer` configuration:
+```
+dub build --config=tracer
+```
 
 Tracing can be switched on and off dynamically, either by calling the global switches `traceAll()` and `traceNothing()`, or by registering a trace condition method. The default is `traceNothing()`. Using `traceAll()` will cause every rule to be traced, also the built-in Pegged rules. To restrict tracing to the rules generated from `MyGrammar`, you can set a trace condition using a lambda like
 ```d
