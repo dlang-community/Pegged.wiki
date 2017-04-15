@@ -158,9 +158,9 @@ Implementation
 
 In **Pegged** the principle above is extended in two ways:
  1. `prev` is replaced by an associative array so that `E` can be evaluated at various positions in the input.
- 1. Ordinary memoization of rules that are part of the same cycle is temporarily blocked, so they don't interfere with the recursive progression.
+ 1. Ordinary memoization of left-recursive rules is temporarily blocked, so they don't interfere with the recursive progression.
 
-It is important that this controlled left-recursion is not implemented in every rule. Only one rule in a left-recursive cycle needs this, and it should not be a rule at which several cycles intersect. The module [pegged/introspection.d](https://github.com/PhilippeSigaud/Pegged/blob/master/pegged/introspection.d) is used prior to parser construction to analyse the grammar and detect left-recursive cycles, then identify rules that will get a bounded left-recursion implementation, as well as the rules for which memoization needs to be prevented during left-recursion. All this happens by default without the user noticing.
+It is important that this controlled left-recursion is not implemented in every rule. Only one rule in a left-recursive cycle needs this. The module [pegged/introspection.d](https://github.com/PhilippeSigaud/Pegged/blob/master/pegged/introspection.d) is used prior to parser construction to analyse the grammar and detect left-recursive cycles, then identify rules that will get a bounded left-recursion implementation, as well as the rules for which memoization needs to be prevented during left-recursion. All this happens by default without the user noticing.
 
 Caveat
 ------
