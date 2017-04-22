@@ -124,10 +124,30 @@ Wiki  [0, 154]["This is the Title", "A", "very", "important introductory text.",
 ```
 If you need to inspect larger parse trees, then this text-based output may be too bulky. Since v0.3.2, **Pegged** supports easy HTML5 output that presents the tree with all nodes collapsed, and you may expand the nodes of interest. Just do this:
 ```d
-        import pegged.tohtml;
-        toHTML(Wiki(input), "filename");
+import pegged.tohtml;
+toHTML(Wiki(input), "filename");
 ```
 You'll need a browser that supports the HTML5 [&lt;details>](https://www.w3schools.com/tags/tag_details.asp) tag. Any failed rules are indicated in red, and the complete section of the input that is matched by a rule shows on mouse-over.
+
+By default the details are always collapsed. To expand them fully use the `Expand.ifMatch` value as template parameter:
+
+```d
+import pegged.tohtml;
+toHTML!(Expand.ifMatch)(Wiki(input), "filename");
+```
+
+To expand only certain details, specify sub strings that are contained in the name of the matching rules:
+
+```d
+import pegged.tohtml;
+toHTML!(Expand.ifMatch, "Element", "List")(Wiki(input), "filename");
+```
+To expand everything but certain details, use the `Expand.ifNotMatch` value instead
+
+```d
+import pegged.tohtml;
+toHTML!(Expand.ifNotMatch, "Emph")(Wiki(input), "filename");
+```
 
 Now, to generate the wanted LaTeX code, we will switch on the nodes names and use a D inner function to recurse on the tree elements:
 
