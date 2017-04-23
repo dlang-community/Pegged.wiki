@@ -37,6 +37,31 @@ As you can see, even with a simple grammar, a parse tree can become a big beast 
 
 In addition to dumping a parse tree to a string as shown above, you can generate an HTML file containing an expandable tree view. This makes inspecting large parse trees a lot easier. For example:
 ```d
-    toHTML(Arithmetic("1 + 2 - (3*x-5)*6"), "output");
+toHTML(Arithmetic("1 + 2 - (3*x-5)*6"), "output");
 ```
-will generate the file `output.html` in your working directory. Make sure to open it in a browser that supports the [HTML5 `details` tag](http://www.w3schools.com/tags/tag_details.asp). Any failed rules are indicated in red, and the complete section of the input that is matched by a rule shows on mouse-over. To see an example of this, have a look at [pegged/examples/extended_pascal/example.html](https://cdn.rawgit.com/PhilippeSigaud/Pegged/ade2aa5d/pegged/examples/extended_pascal/example.html).
+will generate the file `output.html` in your working directory. Make sure to open it in a browser that supports the [HTML5 `details` tag](http://www.w3schools.com/tags/tag_details.asp).
+
+By default the details are always collapsed. To expand them fully use the `Expand.ifMatch` value as template parameter:
+
+```d
+import pegged.tohtml;
+ParseTree tree = Arithmetic("1 + 2 - (3*x-5)*6");
+toHTML!(Expand.ifMatch)(tree, "output.html");
+```
+
+To expand only certain details, specify sub strings that are contained in the name of the matching rules:
+
+```d
+import pegged.tohtml;
+ParseTree tree = Arithmetic("1 + 2 - (3*x-5)*6");
+toHTML!(Expand.ifMatch, ".Primary", ".Term")(tree, "output.html");
+```
+To expand everything but certain details, use the `Expand.ifNotMatch` value instead
+
+```d
+import pegged.tohtml;
+ParseTree tree = Arithmetic("1 + 2 - (3*x-5)*6");
+toHTML!(Expand.ifNotMatch, ".Number")(tree, "output.html");
+```
+
+Any failed rules are indicated in red, and the complete section of the input that is matched by a rule shows on mouse-over. To see an example of this, have a look at [pegged/examples/extended_pascal/example.html](https://cdn.rawgit.com/PhilippeSigaud/Pegged/ade2aa5d/pegged/examples/extended_pascal/example.html).
