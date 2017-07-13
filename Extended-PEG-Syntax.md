@@ -136,7 +136,7 @@ In the former case the entire choice node (`pegged.peg.or` behind the scenes) is
 Fusing Matches
 --------------
 
-The `~` (tilde) operator concatenates an expression's matches in one string. It was chosen for its proximity with the equivalent D operator. It's useful when an expression would otherwise return a long list of individual matchss, whereas you're interested only in the global result:
+The `~` (tilde) operator concatenates an expression's matches in one string. It was chosen for its proximity with the equivalent D operator. It's useful when an expression would otherwise return a long list of individual matches, whereas you're interested only in the global result:
 
 ```d
 mixin(grammar("
