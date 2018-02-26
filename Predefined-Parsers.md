@@ -17,7 +17,7 @@ hexDigit    <- [0-9a-fA-F]
 endOfInput  <- !.   # alias: eoi
 
 # whitespace
-endofLine   <- '\r\n' / '\n' / '\r'  # alias: eol
+endOfLine   <- '\r\n' / '\n' / '\r'  # alias: eol
 space       <- ' ' / '\t'
 tab         <- '\t'
 blank       <- space / endOfLine
