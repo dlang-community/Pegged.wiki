@@ -11,7 +11,7 @@ alpha       <- [a-z]
 Alpha       <- [A-Z]
 digit       <- [0-9]
 digits      <~ digit+
-hexdigit    <- [0-9a-fA-F]
+hexDigit    <- [0-9a-fA-F]
 
 # End of Input
 endOfInput  <- !.   # alias: eoi
