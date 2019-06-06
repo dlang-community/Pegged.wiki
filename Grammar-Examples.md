@@ -14,7 +14,7 @@ These grammars have about a dozen rules (say, from 5 to 20 rules):
 
 * [strings.d](https://github.com/PhilippeSigaud/Pegged/blob/master/pegged/examples/strings.d). Parses double-quoted strings. An example of how to do escaping and looking for an end marker.
 
-* [parameterized.d](https://github.com/PhilippeSigaud/Pegged/blob/master/pegged/examples/parameterized.d). Examples of parameterized rules, as described on the [[Parametrized Rules]] page.
+* [parameterized.d](https://github.com/PhilippeSigaud/Pegged/blob/master/pegged/examples/parameterized.d). Examples of parameterized rules, as described on the [[Parameterized Rules]] page.
 
 * [csv.d](https://github.com/PhilippeSigaud/Pegged/blob/master/pegged/examples/csv.d). Comma-separated values, in files.
 
