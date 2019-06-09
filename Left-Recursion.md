@@ -113,7 +113,7 @@ Let's simplify things a bit, and assume that the recursive rule above can be imp
 ```D
 ParseTree E(ParseTree p)
 {
-    PareTree result = E(p) ~ "+n" || "n";
+    ParseTree result = E(p) ~ "+n" || "n";
     return result;
 }
 ```
@@ -121,23 +121,23 @@ This of course recurses with no end. Now (closely following [2]) instead of a re
 ```D
 ParseTree E(ParseTree p)
 {
-    static ParseTree prev = none;             // No recursion has happened.
-    if (prev != none)                         // We are recursing. Don't evaluate E anew
-        return prev;                          //     return the memoized result instead.
-    ParseTree current = fail;                 // E(0).
-    prev = current;                           // Stop on next recursive call. 
-    while (true)                              // Controlled loop, try E with increased
-    {                                         //      recursion bound.
-        PareTree result = E(p) ~ "+n" || "n"; // This is E(n) <- E(n-1) "+n" / "n"
-        if (result.length > current.length)   // The match length is growing, continue.
+    static ParseTree prev = none;              // No recursion has happened.
+    if (prev != none)                          // We are recursing. Don't evaluate E anew
+        return prev;                           //     return the memoized result instead.
+    ParseTree current = fail;                  // E(0).
+    prev = current;                            // Stop on next recursive call. 
+    while (true)                               // Controlled loop, try E with increased
+    {                                          //      recursion bound.
+        ParseTree result = E(p) ~ "+n" || "n"; // This is E(n) <- E(n-1) "+n" / "n"
+        if (result.length > current.length)    // The match length is growing, continue.
         {
-            prev = result;                    // Memoize E(n-1) for when we recurse.
+            prev = result;                     // Memoize E(n-1) for when we recurse.
             current = result;
         }
-        else                                  // Optimum bound exceeded, current is
-        {                                     //       the best match.
-            prev = none;                      // Clean up.
-            return current;                   // Done.
+        else                                   // Optimum bound exceeded, current is
+        {                                      //       the best match.
+            prev = none;                       // Clean up.
+            return current;                    // Done.
         }
     }
 }
