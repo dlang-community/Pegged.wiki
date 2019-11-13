@@ -1,7 +1,7 @@
 PEG Basics
 ==========
 
-Parsing Expressions Grammars (PEG) are a recent addition to the grammar and parsing world. They were proposed by Bryan Ford in 2004 (see [Wikipedia](http://en.wikipedia.org/wiki/Parsing_expression_grammar)).
+Parsing Expressions Grammars (PEG) are a recent addition to the grammar and parsing world. They were proposed by Bryan Ford in 2004 (see [Wikipedia](https://en.wikipedia.org/wiki/Parsing_expression_grammar)).
 
 Mostly, they describe a way to _read_ inputs and destructure them into rules instead of explaining how to produce strings, as other grammars do. Bryan Ford created them with programming languages in mind and, as such, they are well suited to describe computer/machine grammars (DSL, JSON, the D grammar, even the PEG grammar itself).
 
@@ -44,7 +44,7 @@ Choice has a lower priority than sequence, so `a b / c` is `(a b) / c`. As is co
 Defining Rules
 --------------
 
-Rules are named parsing expressions, that can be used in other parsing expression, thereby allowing direct or indirect recursion. Rules are defined by a name (any C-like identifier will do), a leftward arrow, written like this: `<-` and a parsing expression.
+Rules are named parsing expressions, and can be used in other parsing expressions, thereby allowing direct or indirect recursion. Rules are defined by a name (any C-like identifier will do), a leftward arrow, written like this: `<-` and a parsing expression.
 
 So: `as <- 'a'*` is a rule named `as` that matches zero or more 'a' chars. `abSequence <- ('a' / 'b')*` is a rule matching any sequence of zero or more chars, with 'a' or 'b' as elements. It will parse 'aaaa', but also 'ababbaab' and so on.
 
@@ -70,7 +70,7 @@ Rule can call themselves, recursively:
 Parens <- '(' Parens ')' / identifier
 ```
 
-is a rule matching any identifier, optionally enclosed inside matching parenthesis. It will match "abc", but also "(abc)", "((abc))", but not "((abc)". Given "(abc))" it matches "(abc)", letting the last ')' unconsumed in the input. This is one place where PEGs shine compared to regular expressions which cannot parse recursive inputs like this.
+is a rule matching any identifier, optionally enclosed inside matching parenthesis. It will match "abc", but also "(abc)", "((abc))", but not "((abc)". Given "(abc))" it matches "(abc)", leaving the last ')' unconsumed in the input. This is one place where PEGs shine compared to regular expressions which cannot parse recursive inputs like this.
 
 By the way, if you want to force a parsing expression to match the entire input, just put the previously seen `endOfInput` at the end of its definition. `Parens <- ('(' Parens ')' / Identifier) endOfInput` will fail on "(abc))".
 
