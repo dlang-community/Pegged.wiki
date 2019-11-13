@@ -32,7 +32,7 @@ enum firstLine = line(input[0]);
 pragma(msg, firstLine.matches); // CT message
 ```
 
-As you can see in the above example, the parsing, matching, input deconstruction and parse tree assembly are all done at compile-time without any problem, thanks to D powerful CT evaluation capabilities. See [[Generating Code]] for what can be done with it.
+As you can see in the above example, the parsing, matching, input deconstruction and parse tree assembly are all done at compile-time without any problem, thanks to D's powerful CT evaluation capabilities. See [[Generating Code]] for what can be done with it.
 
 The downside is that it's much slower than runtime parsing (between one and two orders of magnitude slower, in my own tests). But then, it's already calculated once the code is run, so the question is more: 'where do you spend more time? Compiling or running?'.
 
@@ -50,7 +50,7 @@ Calling a Rule
 
 Though this is not usual, you can call a grammar rule directly, by qualifying its name with the grammar's name.
 
-```
+```d
 ParseTree p = Input.date("01-01-1970");
 
 writeln(p);
@@ -74,12 +74,12 @@ Input.date  [0, 10]["0", "1", "-", "0", "1", "-", "1", "9", "7", "0"]
 
 First, this works (wew!).
 
-Second, by using the 'concatenate' operator (`~`) in `date` definition, we would have a more readable and usable result (namely `Input.date  [0,10]["01-10-1970"]`). PEG extensions are described in [[Extended PEG Syntax]].
+Second, if we used the 'concatenate' operator (`~`) in the definition of `date`, we would have a more readable and usable result (namely `Input.date  [0,10]["01-10-1970"]`). PEG extensions are described in [[Extended PEG Syntax]].
 
 Then, please notice how the parse tree contains nodes from the `Input` grammar (`Input.digit`) and nodes from **Pegged** (`literal`). If you want to get a standard, decimated parse tree, call the grammar's `decimateTree` method:
 
-```
-ParseTree p = Input.decimateTree(Input.date("01-01-1970")));
+```d
+ParseTree p = Input.decimateTree(Input.date("01-01-1970"));
 writeln(p);
 ```
 
