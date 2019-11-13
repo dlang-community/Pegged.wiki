@@ -20,7 +20,7 @@ Arithmetic:
     Variable <- identifier"
 ```
 
-This is the grammar seen in the previous lesson, entered in the same way PEGs are defined in Ford's article. To generate the **Pegged** mutually recursive parsers, import `pegged.grammar` and call the `grammar()` function on the string and mix it in your code. By the way, multi-lines rules are OK and you can format your grammar as you wish. **Pegged** will be able to extract the rules from the grammar definition.
+This is the grammar seen in the previous lesson, entered in the same way PEGs are defined in Ford's article. To generate the **Pegged** mutually recursive parsers, import `pegged.grammar` and call the `grammar()` function on the string and mix it in your code. By the way, multi-line rules are OK and you can format your grammar as you wish. **Pegged** will be able to extract the rules from the grammar definition.
 
 ```d
 import pegged.grammar;
@@ -41,7 +41,7 @@ Arithmetic:
 "));
 ```
 
-As said in the main page, this will create the `Expr`, `AddExpr`, `Factor` parsers and so on. If you know how to write a parsing expression, you know how to write a grammar in **Pegged**. The operators presented previously are there and line comments can be created with the '#' character (once more, this is as was done by Bryan Ford in its article).
+As said in the main page, this will create the `Expr`, `AddExpr`, `Factor` parsers and so on. If you know how to write a parsing expression, you know how to write a grammar in **Pegged**. The operators presented previously are there and line comments can be created with the '#' character (once more, this is as was done by Bryan Ford in his article).
 
 ```d
 import pegged.grammar;
@@ -74,13 +74,13 @@ Input:
 Rule Names
 ----------
 
-You might have seen that in the first example, rules were PascalCased, whereas they are mixed (mainly lowercase) in the `Input` example. There is no particular rule or convention for this. You can use 'lowercase', 'camelCase', 'PascalCase' or 'SHOUTING' as grammar and/or rule names. But, as will be explained in [[Behind the Curtain: How Pegged Works]], **Pegged** grammars are structs and rules are (mostly) methods. So the only rule for naming is: *you shall not use D keywords*.
+You might have seen that in the first example, rules were PascalCased, whereas they are mixed (mainly lowercase) in the `Input` example. There is no particular rule or convention for this. You can use 'lowercase', 'camelCase', 'PascalCase' or 'SHOUTING' as grammar and/or rule names. But, as will be explained in [[Behind the Curtain: How Pegged Works]], **Pegged** grammars are structs and rules are (mostly) methods. So the only rule for naming is: *you shall not use [D keywords](https://dlang.org/spec/lex.html#keywords)*.
 
 ```d
 class <- ...
 ```
 
-This won't fly and the compiler will shout loudly if you try. FWIW, I use `PascalCase` for my own grammars. [[Predefined Parsers]] are all lowercase, as they are functions (following the D convention in this).
+This won't fly and the compiler will shout loudly if you try. For what it's worth, I use `PascalCase` for my own grammars. [[Predefined Parsers]] are all lowercase, as they are functions (following the D convention in this).
 
 * * * *
 
