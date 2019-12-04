@@ -4,7 +4,7 @@ Behind the Curtain: How Pegged Works
 Plumbing
 --------
 
-Basically, **Pegged** constructs [expression templates](http://www10.informatik.uni-erlangen.de/~pflaum/pflaum/ProSeminar/exprtmpl.html) to associate parsers together according to PEG rules. Every PEG terminal or operator is a function or a template, in standard D code, the global code for a rule being crafted by the `grammar` function in `pegged.grammar`.
+Basically, **Pegged** constructs [expression templates](https://pdfs.semanticscholar.org/8f41/dfd51e4da3543ae27263fc1f469a05096730.pdf) to associate parsers together according to PEG rules. Every PEG terminal or operator is a function or a template, in standard D code, the global code for a rule being crafted by the `grammar` function in `pegged.grammar`.
 
 For your information, here is a table to associate the PEG syntax and the D building blocks:
 
