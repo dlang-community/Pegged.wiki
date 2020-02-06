@@ -76,7 +76,7 @@ See also [[Tree Decimation]].
 
 * * * *
 
-Next lesson: [[Behind the Curtain: How Pegged Works]]
+Next lesson: [[How Pegged Works]]
 
 * * * *
 
