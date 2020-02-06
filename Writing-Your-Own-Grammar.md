@@ -54,7 +54,7 @@ Where `Atom` is the atomic element in a boolean expression: identifiers, entire 
 
 -----------
 
-Next Lesson: [[Behind the Curtain: How Pegged Works]]
+Next Lesson: [[How Pegged Works]]
 
 -----------
 
