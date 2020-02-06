@@ -32,7 +32,7 @@ The following pages will show you how to use **Pegged** to create grammars and p
 
 14) [[Writing Your Own Grammar]]
 
-15) [[Behind the Curtain: How Pegged Works]]
+15) [[How Pegged Works]]
 
 16) [[Optimizations]]
 
