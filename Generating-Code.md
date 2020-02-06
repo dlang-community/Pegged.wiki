@@ -21,7 +21,7 @@ Suffix       <- Primary (OPTION / ZEROORMORE / ONEORMORE / Action)*
 
 A `Grammar` is a bunch of `Definition`s up to the end of the input (to let nothing unparsed and provoke an error if something is left unparsed. A `Definition` is a name, an `Arrow` and an `Expression` and so on. Pretty standard stuff for you, now. Let's see how that can be used to create code.
 
-As said in [[Behind the Curtain: How Pegged Works]], the basic PEG parsers are structs and functions like `and` (sequences), `or` (choices) or `literal` (literals). A PEG expression like:
+As said in [[How Pegged Works]], the basic PEG parsers are structs and functions like `and` (sequences), `or` (choices) or `literal` (literals). A PEG expression like:
 
 ```
 A <- B C D+ E?
