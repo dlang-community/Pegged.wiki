@@ -1,5 +1,5 @@
-Behind the Curtain: How Pegged Works
-====================================
+How Pegged Works
+================
 
 Plumbing
 --------
