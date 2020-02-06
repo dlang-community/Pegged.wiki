@@ -47,7 +47,7 @@ Until(Expr, Pred) <- (!Pred Expr)*
 AllUntil(Pred)    <~ Until(., Pred)
 ```
 
-**Pegged** parsers are structs (see [[Behind the Curtain: How Pegged Works]]). As you may gather, parameterized rules are just struct templates. Hence, they can be directly invoked by the user, like this:
+**Pegged** parsers are structs (see [[How Pegged Works]]). As you may gather, parameterized rules are just struct templates. Hence, they can be directly invoked by the user, like this:
 
 ```d
 auto p = AllUntil!(EOL)("Hello
