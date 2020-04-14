@@ -213,6 +213,34 @@ It's all there is to it:
 
 In fact, I keep finding myself writing this kind of code. I might be seeing a pattern emerge, there.
 
+Indexing Operators
+------------------
+
+`ParseTree` forwards any indexing operators to its `children`, so that the following two snippets are equivalent:
+```d
+        switch(p.name)
+        {
+            case "Wiki":
+                return parseToCode(p.children[0]);
+            case "Wiki.Document":
+                string result = "\\documentclass{article}\n\\begin{document}\n";
+                foreach(child; p.children)
+                    result ~= parseToCode(child);
+        }
+```
+```d
+        switch(p.name)
+        {
+            case "Wiki":
+                return parseToCode(p[0]);
+            case "Wiki.Document":
+                string result = "\\documentclass{article}\n\\begin{document}\n";
+                foreach(child; p[])
+                    result ~= parseToCode(child);
+        }
+```
+So you don't need to refer to `children` everywhere in your traversal code, you can index and slice the `ParseTree` directly.
+
 More Than Just Pushing Strings
 ------------------------------
 
