@@ -127,7 +127,7 @@ If you need to inspect larger parse trees, then this text-based output may be to
 import pegged.tohtml;
 toHTML(Wiki(input), "filename");
 ```
-You'll need a browser that supports the HTML5 [&lt;details>](https://www.w3schools.com/tags/tag_details.asp) tag. Any failed rules are indicated in red, and the complete section of the input that is matched by a rule shows on mouse-over. (See [this page](https://github.com/PhilippeSigaud/Pegged/wiki/Parse-Result) to learn more about the options specific to `toHMTL()`)
+You'll need a browser that supports the HTML5 [&lt;details>](https://www.w3schools.com/tags/tag_details.asp) tag. Any failed rules are indicated in red, and the complete section of the input that is matched by a rule shows on mouse-over. See [[Parse Result]] to learn more about the options specific to `toHMTL()`.
 
 Now, to generate the wanted LaTeX code, we will switch on the nodes names and use a D inner function to recurse on the tree elements:
 
