@@ -1,7 +1,7 @@
 Parsing error message
-===============
+=====================
 
-To obtains the parsing error message, and not the full tree in **Pegged**, just call `failMsg` property of ParseTree:
+To obtain the parsing error message instead of the full parse tree in **Pegged**, just call the `failMsg` member function of `ParseTree`:
 
 ```d
 import pegged.grammar;
@@ -26,11 +26,10 @@ writeln(parseTree.failMsg); // Shows: Failure at line 3, col 3, after "c\n   c\n
 ```
 
 
-Customize error message
+Custom error message
 --------------------
 
-`failMsg` can accept two optional parameters to customize the generated string. The first is a delegate function that allows to customize the fail message. The second is the string returned at success.
-
+The `failMsg` member function of `ParseTree` can accept two optional parameters to customize the generated message. The first parameter is a delegate function that allows you to customize the message for when the parse fails. The second parameter is the string returned when the parse succeeds:
 
 ```d
 import pegged.grammar;
@@ -59,7 +58,7 @@ string msg = parseTree.failMsg((Position pos, string left, string right, const P
 writeln(msg); // Now shows : Failure at line 3, col 3.
 ```
 
-For reference, the default error formatting function it's like this : 
+For reference, this is the default error formatting function:
 
 ```d
 /**
