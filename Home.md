@@ -46,7 +46,7 @@ auto parseTree2 = Arithmetic(" 0 + 123 - 456 ");
 assert(parseTree2.matches == ["0", "+", "123", "-", "456"]);
 ```
 
-Even for such a simple grammar and such a simple expression, the resulting parse tree is a bit long to be shown here. See [the result here](../Parse-Result)
+Even for such a simple grammar and such a simple expression, the resulting parse tree is a bit long to be shown here. See [[Parse Result]].
 
 By default, the grammars do not silently consume spaces, as this is the standard behaviour for PEGs. There is an opt-out though, with the simple `< ` arrow instead of `<-` (you can see it in the previous example).
 
@@ -75,7 +75,7 @@ This should give you a `/docs/wiki` directory full of markdown files, right from
 Tutorial and docs
 -----------------
 
-Here is a growing [tutorial](../Pegged-Tutorial). All the wiki pages are also present (as Markdown files) in the `docs` directory.
+Here is a growing [[tutorial|Pegged Tutorial]]. All the wiki pages are also present (as Markdown files) in the `docs` directory.
 
 As a Library
 ------------
