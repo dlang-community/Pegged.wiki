@@ -92,24 +92,22 @@ The only modules you need are `pegged.peg`, `pegged.grammar` and `pegged.parser`
 Features
 --------
 
-* The complete set of operators described [here](http://en.wikipedia.org/wiki/Parsing_expression_grammar) are implemented, with the 'traditional' PEG syntax. See [Peg Basics](../PEG-Basics).
-* **Pegged** can parse its input at compile time and generate a complete parse tree at compile time. In a word: compile-time string (read: D code) transformation and generation. See [Generating Code](../Generating-Code) for example.
-* You can parse at runtime also, you lucky you. ([Using the Parse Tree](../Using-the-Parse-Tree))
+* The complete set of operators described [here](http://en.wikipedia.org/wiki/Parsing_expression_grammar) are implemented, with the 'traditional' PEG syntax. See [[Peg Basics]].
+* **Pegged** can parse its input at compile time and generate a complete parse tree at compile time. In a word: compile-time string (read: D code) transformation and generation. See [[Generating Code]] for example.
+* You can parse at runtime also, you lucky you. ([[Using the Parse Tree]])
 * Use a standard and readable PEG syntax as a DSL, not a bunch of templates that hide the parser in noise.
-* But you can use expression templates if you want, as parsers are all available as such. **Pegged** is implemented as an expression template, and what's good for the library writer is sure OK for the user too. ([How Pegged Works](../How-Pegged-Works))
-* Some useful additional operators are there too: a way to discard matches (thus dumping them from the parse tree), to push captures on a stack, to accept matches that are equal to another match: see [Extended 
-***
-PEG Syntax](../Extended-PEG-Syntax).
-* Adding new parsers is easy. See [User-Defined Parsers](../User-Defined-Parsers) to see how to do that.
-* Grammars are composable: you can put different `mixin(grammar(rules));` in a module and then grammars and rules can refer to one another. That way, you can have utility grammars providing their functionalities to other grammars. [Grammar Composition](../Grammar-Composition)
-* That's why **Pegged** comes with some pre-defined grammars (JSON, C, XML, CSV, D, the PEG grammar itself, etc). See [Grammar Examples](../Grammar-Examples).
-* Grammars can be dumped in a file to create a module. Use the `asModule(string moduleName, string gram)` function in `pegged.grammar` to do that. See [Grammars as Modules](../Grammars-as-D-Modules).
+* But you can use expression templates if you want, as parsers are all available as such. **Pegged** is implemented as an expression template, and what's good for the library writer is sure OK for the user too. ([[How Pegged Works]])
+* Some useful additional operators are there too: a way to discard matches (thus dumping them from the parse tree), to push captures on a stack, to accept matches that are equal to another match: see [[Extended PEG Syntax]].
+* Adding new parsers is easy. See [[User-Defined Parsers]] to see how to do that.
+* Grammars are composable: you can put different `mixin(grammar(rules));` in a module and then grammars and rules can refer to one another. That way, you can have utility grammars providing their functionalities to other grammars. See [[Grammar Composition]].
+* That's why **Pegged** comes with some pre-defined grammars (JSON, C, XML, CSV, D, the PEG grammar itself, etc). See [[Grammar Examples]].
+* Grammars can be dumped in a file to create a module. Use the `asModule(string moduleName, string gram)` function in `pegged.grammar` to do that. See [[Grammars as D Modules]].
 
 More advanced features, outside the standard PEG perimeter are there to bring more power in the mix:
 
 * Full support for [[Left-Recursion]] in grammars.
-* **Parameterized rules**: `"List(E, Sep) <- E (Sep E)*"` is possible. The previous rule defines a parameterized parser taking two other parsers (namely, `E` and `Sep`) to match a `Sep`-separated list of `E`'s.  Entire grammars can be parameterized, too. See [Parameterized Rules](../Parameterized-Rules) to see what's possible.
-* **Semantic actions** can be added to any rule in a grammar. Once a rule has matched, its associated action is called on the rule output and passed as final result to other parsers further up the grammar. Do what you want to the parse tree. If the passed actions are delegates, they can access external variables. See [Semantic Actions](../Semantic-Actions).
+* **Parameterized rules**: `"List(E, Sep) <- E (Sep E)*"` is possible. The previous rule defines a parameterized parser taking two other parsers (namely, `E` and `Sep`) to match a `Sep`-separated list of `E`'s.  Entire grammars can be parameterized, too. See [[Parameterized Rules]] to see what's possible.
+* **Semantic actions** can be added to any rule in a grammar. Once a rule has matched, its associated action is called on the rule output and passed as final result to other parsers further up the grammar. Do what you want to the parse tree. If the passed actions are delegates, they can access external variables. See [[Semantic Actions]].
 
 
 Limitations
