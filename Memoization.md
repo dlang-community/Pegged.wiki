@@ -24,7 +24,7 @@ This option also exists for `asModule`:
 asModule!(Memoization.no)("mymod", myGrammar);
 ```
 
-There is a catch, though: testing different memoization implementations, the most efficient one was found to be D's built-in associative arrays, which is what is used by **Pegged** right now. But AAs do not work at compile-time. So right now, memoization is disabled at compile-time even with the `Memoization.yes` option to allow **Pegged** parsers to function at compile-time.
+There is a catch, though: testing different memoization implementations, the most efficient one was found to be D's built-in associative arrays, which is what is used by **Pegged** right now. But AAs do not work at compile-time (this may have changed, they did not at the time of implementation). So right now, memoization is disabled at compile-time even with the `Memoization.yes` option to allow **Pegged** parsers to function at compile-time.
 
 Next step: [[Grammars as D Modules]]
 
