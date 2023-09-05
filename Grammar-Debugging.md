@@ -37,7 +37,7 @@ The tracing itself is implemented using `std.experimental.logger` from Phobos, w
 version (tracer)
 {
     import std.experimental.logger;
-    sharedLog = new TraceLogger("TraceLog.txt");
+    sharedLog = cast(shared) new TraceLogger("TraceLog.txt");
 }
 ```
 This writes the trace to `TraceLog.txt`. If you are on a Posix system, you can follow the parsing as it happens using
