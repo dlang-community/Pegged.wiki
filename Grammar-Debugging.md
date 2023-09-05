@@ -32,11 +32,11 @@ Or if you only want to start the trace after a certain position has been reached
             startTrace = true;
 ```
 
-The tracing itself is implemented using `std.experimental.logger` from Phobos, which means you can use its API to customise the logging. As traces can get very large, it is most practical to write the trace to a file. The default loggers decorate the messages with a time stamp and location information etcetera, which is not of interest in our case. Therefore, **Pegged** provides a specialisation of `FileLogger` called `TraceLogger` that just prints the trace message in the file. It is used like this:
+The tracing itself is implemented using `std.logger` from Phobos, which means you can use its API to customise the logging. As traces can get very large, it is most practical to write the trace to a file. The default loggers decorate the messages with a time stamp and location information etcetera, which is not of interest in our case. Therefore, **Pegged** provides a specialisation of `FileLogger` called `TraceLogger` that just prints the trace message in the file. It is used like this:
 ```d
 version (tracer)
 {
-    import std.experimental.logger;
+    import std.logger;
     sharedLog = cast(shared) new TraceLogger("TraceLog.txt");
 }
 ```
@@ -88,8 +88,8 @@ void main()
 {
     version (tracer)
     {
-        import std.experimental.logger;
-        sharedLog = new TraceLogger("TraceLog.txt");
+        import std.logger;
+        sharedLog = cast(shared) new TraceLogger("TraceLog.txt");
         setTraceConditionFunction(ruleName => ruleName.startsWith("Arithmetic"));
     }
 
