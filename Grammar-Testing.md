@@ -55,6 +55,7 @@ lhs->rhs                    Ordered Branch: the left-hand-side's has one child t
 lhs~>rhs                    Unordered Branch: the left-hand-side has at least one child that matches the right-hand-side.
 lhs->{child ...children...} Ordered Branch: the left-hand-side has the given children, in the given order.
 lhs~>{child ...children...} Unordered Branch: the left-hand-side has the given children, and in any order.
+lhs->{..}                   Consice Branch : the left-hand-side has children, but they are not checked.
 ^Child                      Dereferences the given node in a shallow manner.  Any subsequent arrows will branch from the parent, and not from Child.
 ```
 
@@ -97,6 +98,8 @@ Here is another example:
 ```
 
 The above example demonstrates how the choice of arrows and braces allows deep trees to be described without introducing a large number of indentation or nesting levels.
+
+More examples are available under [example/](https://github.com/PhilippeSigaud/Pegged/blob/master/examples) directory (for example [C grammar testing](https://github.com/PhilippeSigaud/Pegged/blob/master/examples/c/src/pegged/examples/c.d#L288))
 
 When Tests Fail
 ---------------
